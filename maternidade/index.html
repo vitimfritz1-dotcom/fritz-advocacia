@@ -531,6 +531,13 @@ input[type=range]::-moz-range-thumb{width:28px;height:28px;border:0;border-radiu
 .lawbox dd{font-size:13.5px;color:rgba(255,255,255,.55)}
 @media (min-width:600px){.lawbox dl{grid-template-columns:1fr auto;column-gap:16px}.lawbox dd{padding-top:10px;margin-top:10px;border-top:1px solid var(--line-d);text-align:right}.lawbox dt:first-child+dd{border-top:0;margin-top:0}}
 
+
+.hwho{display:flex;align-items:center;gap:12px;margin-top:22px;padding:10px 14px 10px 10px;border-radius:20px;background:var(--white);box-shadow:0 0 0 1px var(--line),var(--sh-1);max-width:420px}
+.hwho img{width:44px;height:44px;border-radius:50%;object-fit:cover;flex:none;box-shadow:0 0 0 2px #fff,0 0 0 3.5px var(--ac-l)}
+.hwho span{font-size:13.5px;line-height:1.35;color:var(--ink-2)}
+.hwho b{display:block;font-size:14.5px;color:var(--ink);letter-spacing:-.01em}
+.sign .sg-av{width:44px;height:44px;border-radius:50%;object-fit:cover;box-shadow:0 0 0 2px rgba(255,255,255,.2)}
+.ph img{object-position:50% 20%}
 @media (prefers-reduced-motion:reduce){
   *,*::before,*::after{animation:none!important;transition:none!important}
   .rv,.link .q{opacity:1!important;transform:none!important;filter:none!important}
@@ -569,6 +576,7 @@ input[type=range]::-moz-range-thumb{width:28px;height:28px;border:0;border-radiu
         <a class="btn btn-p" href="#situacoes">Ver a minha situação<span class="ar"><svg><use href="#dn"/></svg></span></a>
         <a class="btn btn-s" data-wa href="#" target="_blank" rel="noopener"><svg class="wa-i" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M20 3.9A11.8 11.8 0 0 0 1.6 18.2L0 24l6-1.6A11.8 11.8 0 0 0 20 3.9zm-8 18.2a9.9 9.9 0 0 1-5-1.4l-.4-.2-3.6 1 1-3.5-.2-.4A9.9 9.9 0 1 1 12 22.1zm5.4-7.4c-.3-.1-1.8-.9-2-1s-.5-.1-.7.1-.8 1-1 1.2-.3.2-.6.1a8 8 0 0 1-4-3.5c-.3-.5.3-.5.9-1.6.1-.2 0-.4 0-.5l-.9-2.2c-.2-.6-.5-.5-.7-.5h-.6a1.2 1.2 0 0 0-.8.4 3.5 3.5 0 0 0-1.1 2.6 6 6 0 0 0 1.3 3.2 13.8 13.8 0 0 0 5.3 4.7c2 .8 2.7.9 3.7.7a3.1 3.1 0 0 0 2-1.4 2.5 2.5 0 0 0 .2-1.4c-.1-.2-.3-.3-.6-.4z"/></svg>Falar no WhatsApp</a>
       </div>
+      <div class="hwho"><img src="av.webp" alt="Dr. Victor Hugo Fritz" width="44" height="44"><span><b>Dr. Victor Hugo Fritz</b>Eu mesmo leio a sua mensagem e respondo no mesmo dia útil.</span></div>
       <div class="quick">
         <p>Na época do parto, eu…</p>
         <div class="qrow">
@@ -581,7 +589,7 @@ input[type=range]::-moz-range-thumb{width:28px;height:28px;border:0;border-radiu
     </div>
     <div class="hero-chat">
       <div class="chat" id="heroChat" aria-label="Exemplo de conversa">
-        <div class="chat-h"><span class="av"><img src="../perfil-192.webp" alt="" width="40" height="40"></span><span class="nm"><b>Dr. Victor Hugo Fritz<svg><use href="#seal"/></svg></b><small data-st>online</small></span><span class="acts" aria-hidden="true"><span><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="2" y="6" width="14" height="12" rx="2"/><path d="M16 10l6-3v10l-6-3z"/></svg></span></span></div>
+        <div class="chat-h"><span class="av"><img src="av.webp" alt="" width="40" height="40"></span><span class="nm"><b>Dr. Victor Hugo Fritz<svg><use href="#seal"/></svg></b><small data-st>online</small></span><span class="acts" aria-hidden="true"><span><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="2" y="6" width="14" height="12" rx="2"/><path d="M16 10l6-3v10l-6-3z"/></svg></span></span></div>
         <div class="chat-b" data-body><span class="day">Hoje</span></div>
         <div class="chat-f" aria-hidden="true"><span>Mensagem</span><i><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="9" y="3" width="6" height="11" rx="3"/><path d="M5 11a7 7 0 0 0 14 0M12 18v3"/></svg></i></div>
         <button class="replay" data-replay><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M3 12a9 9 0 1 0 3-6.7L3 8"/><path d="M3 3v5h5"/></svg><span class="sr">Ver a conversa de novo</span></button>
@@ -631,7 +639,7 @@ input[type=range]::-moz-range-thumb{width:28px;height:28px;border:0;border-radiu
     </div>
     <div class="sit">
       <div class="chat rv" id="sitChat">
-        <div class="chat-h"><span class="av"><img src="../perfil-192.webp" alt="" width="40" height="40"></span><span class="nm"><b>Dr. Victor Hugo Fritz<svg><use href="#seal"/></svg></b><small data-st>online</small></span></div>
+        <div class="chat-h"><span class="av"><img src="av.webp" alt="" width="40" height="40"></span><span class="nm"><b>Dr. Victor Hugo Fritz<svg><use href="#seal"/></svg></b><small data-st>online</small></span></div>
         <div class="chat-b" data-body></div>
         <button class="replay" data-replay><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M3 12a9 9 0 1 0 3-6.7L3 8"/><path d="M3 3v5h5"/></svg><span class="sr">Ver a conversa de novo</span></button>
       </div>
@@ -696,7 +704,7 @@ input[type=range]::-moz-range-thumb{width:28px;height:28px;border:0;border-radiu
       <div class="ev"><span class="dot"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="11" cy="11" r="7"/><path d="M21 21l-4.3-4.3"/></svg></span><div><p class="when">No mesmo dia útil</p><h3>Eu analiso o seu caso</h3><p>Leio tudo pessoalmente e te digo, com sinceridade, se faz sentido seguir. Se fizer, os honorários ficam combinados por escrito antes de qualquer coisa.</p>
         <div class="card prop" aria-hidden="true"><dl><dt>Serviço</dt><dd>Pedido de salário-maternidade</dd><dt>Honorários</dt><dd>Combinados por escrito, antes de começar</dd></dl><div class="sig"><svg class="vh"><use href="#vf" width="100%" height="100%"/></svg><span class="okk"><svg><use href="#ck"/></svg>Assinado pelo celular</span></div></div></div></div>
       <div class="ev"><span class="dot"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M21.4 11.1l-9.2 9.2a6 6 0 0 1-8.5-8.5l9.2-9.2a4 4 0 0 1 5.7 5.7l-9.2 9.2a2 2 0 0 1-2.8-2.8l8.5-8.5"/></svg></span><div><p class="when">Quando for melhor para você</p><h3>Você me manda os documentos</h3><p>Foto pelo celular mesmo. Eu confiro tudo antes de enviar ao INSS.</p>
-        <div class="chat mini" id="docChat"><div class="chat-h"><span class="av"><img src="../perfil-192.webp" alt="" width="40" height="40"></span><span class="nm"><b>Dr. Victor Hugo Fritz<svg><use href="#seal"/></svg></b><small data-st>online</small></span></div><div class="chat-b" data-body></div><button class="replay" data-replay><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M3 12a9 9 0 1 0 3-6.7L3 8"/><path d="M3 3v5h5"/></svg><span class="sr">Ver a conversa de novo</span></button></div></div></div>
+        <div class="chat mini" id="docChat"><div class="chat-h"><span class="av"><img src="av.webp" alt="" width="40" height="40"></span><span class="nm"><b>Dr. Victor Hugo Fritz<svg><use href="#seal"/></svg></b><small data-st>online</small></span></div><div class="chat-b" data-body></div><button class="replay" data-replay><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M3 12a9 9 0 1 0 3-6.7L3 8"/><path d="M3 3v5h5"/></svg><span class="sr">Ver a conversa de novo</span></button></div></div></div>
       <div class="ev"><span class="dot"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M22 12h-4l-3 9L9 3l-3 9H2"/></svg></span><div><p class="when">Logo depois</p><h3>Eu dou entrada no INSS</h3><p>Monto o pedido com os documentos certos, protocolo e acompanho por você.</p>
         <div class="card" aria-hidden="true"><ul class="trk"><li><i><svg><use href="#ck"/></svg></i>Documentos conferidos</li><li><i><svg><use href="#ck"/></svg></i>Pedido protocolado no INSS</li><li class="now"><i></i>Em análise pelo INSS</li></ul></div></div></div>
       <div class="ev"><span class="dot"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="5" width="18" height="16" rx="3"/><path d="M3 10h18M8 3v4M16 3v4M9 15l2 2 4-4"/></svg></span><div><p class="when">Até 30 dias</p><h3>O INSS decide</h3><p>Por lei, o INSS tem 30 dias para decidir. Se atrasar, o benefício é liberado de forma provisória. Eu te aviso de cada passo.</p></div></div>
@@ -709,7 +717,7 @@ input[type=range]::-moz-range-thumb{width:28px;height:28px;border:0;border-radiu
 <!-- 6 -->
 <section class="sec dark" id="quem" data-ch="Quem cuida">
   <div class="wrap q-g">
-    <figure class="ph rv"><img src="../victor-480.webp" alt="Dr. Victor Hugo Fritz" width="480" height="600" loading="lazy"><figcaption><b>Dr. Victor Hugo Fritz</b>Advogado previdenciário e trabalhista</figcaption></figure>
+    <figure class="ph rv"><img src="victor-explica.webp" alt="Dr. Victor Hugo Fritz explicando um caso" width="720" height="900" loading="lazy"><figcaption><b>Dr. Victor Hugo Fritz</b>Advogado, OAB/MG 254.499</figcaption></figure>
     <div>
       <p class="eyebrow rv"><i></i>Quem cuida do seu pedido</p>
       <h2 class="rv"><span class="ln"><span>Um advogado de verdade,</span></span><span class="ln soft"><span>do começo ao fim.</span></span></h2>
@@ -795,7 +803,7 @@ input[type=range]::-moz-range-thumb{width:28px;height:28px;border:0;border-radiu
     <h2 class="rv"><span class="ln"><span>O tempo com o seu bebê</span></span><span class="ln soft"><span>não volta.</span></span></h2>
     <p class="sub rv">O pedido pode ser feito até 5 anos depois do parto. Responda a ficha ou me chame direto: eu mesmo respondo, no mesmo dia útil.</p>
     <div class="cta rv"><a class="btn btn-p" href="#ficha">Responder a ficha<span class="ar"><svg><use href="#ar"/></svg></span></a><a class="btn btn-s" data-wa href="#" target="_blank" rel="noopener"><svg class="wa-i" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M20 3.9A11.8 11.8 0 0 0 1.6 18.2L0 24l6-1.6A11.8 11.8 0 0 0 20 3.9zm-8 18.2a9.9 9.9 0 0 1-5-1.4l-.4-.2-3.6 1 1-3.5-.2-.4A9.9 9.9 0 1 1 12 22.1zm5.4-7.4c-.3-.1-1.8-.9-2-1s-.5-.1-.7.1-.8 1-1 1.2-.3.2-.6.1a8 8 0 0 1-4-3.5c-.3-.5.3-.5.9-1.6.1-.2 0-.4 0-.5l-.9-2.2c-.2-.6-.5-.5-.7-.5h-.6a1.2 1.2 0 0 0-.8.4 3.5 3.5 0 0 0-1.1 2.6 6 6 0 0 0 1.3 3.2 13.8 13.8 0 0 0 5.3 4.7c2 .8 2.7.9 3.7.7a3.1 3.1 0 0 0 2-1.4 2.5 2.5 0 0 0 .2-1.4c-.1-.2-.3-.3-.6-.4z"/></svg>Falar no WhatsApp</a></div>
-    <div class="sign"><svg class="vh" aria-hidden="true"><use href="#vf" width="100%" height="100%"/></svg><span>Dr. Victor Hugo Fritz<br>Advogado, OAB/MG 254.499</span></div>
+    <div class="sign"><img class="sg-av" src="av.webp" alt="" width="44" height="44"><svg class="vh" aria-hidden="true"><use href="#vf" width="100%" height="100%"/></svg><span>Dr. Victor Hugo Fritz<br>Advogado, OAB/MG 254.499</span></div>
   </div>
 </section>
 </main>
@@ -903,7 +911,7 @@ showSit('mei');
 
 
 /* conversa dos documentos */
-const DOCS=[['me','Oi, Dr. Victor Hugo! Seguem os documentos 📎'],['file','RG e CPF.jpg','1,2 MB'],['file','Certidão de nascimento.pdf','420 KB'],['file','Comprovante de endereço.jpg','860 KB'],['th','Recebi tudo, obrigado! **Está tudo certo.** Já vou dar entrada no seu pedido no INSS.'],['me','Muito obrigada! 🙏']];
+const DOCS=[['me','Oi, Dr. Victor Hugo! Seguem os documentos 📎'],['file','RG e CPF.jpg','1,2 MB'],['file','Certidão de nascimento.pdf','420 KB'],['file','Comprovante de endereço.jpg','860 KB'],['th','Recebi tudo! **Está tudo certo.** Já vou dar entrada no seu pedido no INSS e te aviso de cada passo.'],['me','Combinado! 🙏']];
 autoplay(document.getElementById('docChat'),()=>DOCS);
 
 /* prazo de 5 anos */
@@ -968,7 +976,7 @@ const past=()=>A.ev!=='gest';
 const Q={
  ev:{t:'O que aconteceu?',o:[['parto','Tive bebê'],['gest','Estou grávida'],['adoc','Adotei uma criança','Ou tenho a guarda para adoção'],['perda','Tive uma perda na gestação']]},
  quando:{t:()=>A.ev==='adoc'?'Quando foi a adoção ou a guarda?':A.ev==='perda'?'Quando aconteceu?':'Quando o bebê nasceu?',h:'O pedido pode ser feito até 5 anos depois.',o:[['m1','Há menos de 1 ano'],['m5','Entre 1 e 5 anos'],['m6','Há mais de 5 anos']]},
- trab:{t:()=>past()?'Na época, como era o seu trabalho?':'Hoje, como é o seu trabalho?',h:'Escolha a opção mais parecida. Se tiver dúvida, marque “Não sei dizer”.',o:[['clt','Carteira assinada','Inclui empregada doméstica'],['dem',()=>past()?'Tinha sido demitida ou parado de trabalhar':'Fui demitida ou parei de trabalhar','Estava sem trabalho no momento'],['mei','MEI ou pagava o INSS por conta própria','Carnê, DAS ou como autônoma'],['rur','Trabalhava na roça','Lavoura, pesca ou criação, sozinha ou em família'],['casa','Não trabalhava e nunca paguei o INSS'],['ns','Não sei dizer']]},
+ trab:{t:()=>past()?'Na época, como era o seu trabalho?':'Hoje, como é o seu trabalho?',h:'Escolha a opção mais parecida. Se tiver dúvida, marque “Não sei dizer”.',o:[['clt','Carteira assinada','Inclui empregada doméstica'],['dem',()=>past()?'Tinha sido demitida ou tinha parado de trabalhar':'Fui demitida ou parei de trabalhar','Estava sem trabalho no momento'],['mei','MEI ou pagava o INSS por conta própria','Carnê, DAS ou como autônoma'],['rur','Trabalhava na roça','Lavoura, pesca ou criação, sozinha ou em família'],['casa','Não trabalhava e nunca paguei o INSS'],['ns','Não sei dizer']]},
  dem:{t:()=>past()?'Quanto tempo antes do parto você parou de trabalhar ou de pagar o INSS?':'Há quanto tempo você parou de trabalhar ou de pagar o INSS?',h:'Depois que você para de contribuir, o INSS continua te protegendo por um tempo. É o chamado período de graça: em regra 12 meses, podendo chegar a 24 ou 36.',o:[['d12','Até 12 meses'],['d24','Entre 1 e 2 anos'],['d36','Mais de 2 anos'],['dns','Não lembro']]},
  cltp:{t:()=>past()?'A empresa pagou o seu salário durante a licença?':'Você continua trabalhando na empresa?',h:'Para quem tem carteira assinada, quem paga o salário-maternidade é a própria empresa, que depois desconta do INSS.',o:()=>past()?[['cp','Sim, recebi normalmente'],['cn','Não, a empresa não pagou'],['cd','Fui demitida durante a gravidez']]:[['ca','Sim, continuo trabalhando'],['cd','Fui demitida durante a gravidez']]},
  meip:{t:'Como estavam os seus pagamentos do INSS (DAS ou carnê)?',h:'Desde 2024 não é preciso ter 10 pagamentos. Basta estar coberta pelo INSS na época do parto.',o:[['pe','Estavam em dia'],['pp','Paguei, mas parei há um tempo'],['pn','Nunca paguei'],['pns','Não sei']]},
@@ -1090,7 +1098,7 @@ function sentences(){
 }
 function result(){
   const E=evaluate(),t=VT[E.v];
-  const msg='Olá, Dr. Victor Hugo! '+(A.nome?'Meu nome é '+A.nome+'. ':'')+'Preenchi a ficha do salário-maternidade no seu site.\n\n'+sentences().join(' ')+(A.txt?'\n\nEm poucas palavras: '+A.txt:'')+'\n\nPelo resultado da ficha, '+t[4]+'\n\nGostaria de saber mais e entender os próximos passos. Obrigada!';
+  const msg='Olá, Dr. Victor Hugo! '+(A.nome?'Meu nome é '+A.nome+'. ':'')+'Preenchi a ficha do salário-maternidade no seu site.\n\n'+sentences().join(' ')+(A.txt?'\n\nEm poucas palavras: '+A.txt:'')+'\n\nPelo resultado da ficha, '+t[4]+'\n\nGostaria de saber mais e entender os próximos passos. Aguardo o seu retorno.';
   bar.style.width='100%';stepL.textContent='Resultado';
   const d=new Date().toLocaleDateString('pt-BR');
   body.innerHTML='<div class="q-in"><div class="res-h"><b>Resultado da ficha</b><span>'+d+'</span></div>'+
