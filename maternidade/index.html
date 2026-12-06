@@ -538,6 +538,15 @@ input[type=range]::-moz-range-thumb{width:28px;height:28px;border:0;border-radiu
 .hwho b{display:block;font-size:14.5px;color:var(--ink);letter-spacing:-.01em}
 .sign .sg-av{width:44px;height:44px;border-radius:50%;object-fit:cover;box-shadow:0 0 0 2px rgba(255,255,255,.2)}
 .ph img{object-position:50% 20%}
+
+@media (max-width:899px){
+  .q-g{gap:22px}
+  .ph{display:flex;align-items:center;gap:16px;max-width:none;padding:10px;border-radius:26px;background:rgba(255,255,255,.06);box-shadow:inset 0 0 0 1px var(--line-d)}
+  .ph picture{flex:none}
+  .ph img{width:96px;height:120px;aspect-ratio:auto;border-radius:18px;object-position:50% 20%}
+  .ph figcaption{position:static;padding:0;background:none;border:0;backdrop-filter:none;-webkit-backdrop-filter:none;font-size:14px}
+  .ph figcaption b{font-size:19px;margin-bottom:2px}
+}
 @media (prefers-reduced-motion:reduce){
   *,*::before,*::after{animation:none!important;transition:none!important}
   .rv,.link .q{opacity:1!important;transform:none!important;filter:none!important}
@@ -717,7 +726,7 @@ input[type=range]::-moz-range-thumb{width:28px;height:28px;border:0;border-radiu
 <!-- 6 -->
 <section class="sec dark" id="quem" data-ch="Quem cuida">
   <div class="wrap q-g">
-    <figure class="ph rv"><img src="victor-explica.webp" alt="Dr. Victor Hugo Fritz explicando um caso" width="720" height="900" loading="lazy"><figcaption><b>Dr. Victor Hugo Fritz</b>Advogado, OAB/MG 254.499</figcaption></figure>
+    <figure class="ph rv"><picture><source media="(max-width:899px)" srcset="victor-card.webp"><img src="victor-explica.webp" alt="Dr. Victor Hugo Fritz" width="720" height="900" loading="lazy"></picture><figcaption><b>Dr. Victor Hugo Fritz</b>Advogado, OAB/MG 254.499</figcaption></figure>
     <div>
       <p class="eyebrow rv"><i></i>Quem cuida do seu pedido</p>
       <h2 class="rv"><span class="ln"><span>O mesmo advogado,</span></span><span class="ln soft"><span>do começo ao fim.</span></span></h2>
@@ -728,18 +737,7 @@ input[type=range]::-moz-range-thumb{width:28px;height:28px;border:0;border-radiu
         <li><span class="ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M14 3H6a2 2 0 0 0-2 2v14a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V9z"/><path d="M14 3v6h6"/></svg></span><span><b>Honorários por escrito</b><span>Explicados e combinados antes de começar.</span></span></li>
         <li><span class="ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="4" y="10" width="16" height="11" rx="2"/><path d="M8 10V7a4 4 0 0 1 8 0v3"/></svg></span><span><b>Seus dados com cuidado</b><span>Os documentos são usados só no seu pedido, como manda a LGPD.</span></span></li>
       </ul>
-      <div class="lawbox rv d2">
-        <p class="lb-h"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3v18M5 7h14M7 7l-3 7a3 3 0 0 0 6 0zM17 7l-3 7a3 3 0 0 0 6 0z"/></svg>Tudo nesta página tem base na lei</p>
-        <dl>
-          <dt>120 dias de benefício</dt><dd>Lei 8.213/1991, art. 71</dd>
-          <dt>Adoção, crianças até 12 anos</dt><dd>Lei 8.213/1991, art. 71-A</dd>
-          <dt>Sem carência</dt><dd>STF, ADIs 2.110 e 2.111; IN INSS 188/2025</dd>
-          <dt>Empregada doméstica recebe do INSS</dt><dd>Lei 8.213/1991, art. 73</dd>
-          <dt>Proteção após parar de contribuir</dt><dd>Lei 8.213/1991, art. 15</dd>
-          <dt>Prazo de 5 anos</dt><dd>Lei 8.213/1991, art. 103, parágrafo único</dd>
-          <dt>30 dias para o INSS decidir</dt><dd>Lei 15.415/2026</dd>
-        </dl>
-      </div>
+
     </div>
   </div>
 </section>
