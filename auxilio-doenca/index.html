@@ -712,6 +712,34 @@ h2 .soft>span{--fill:0%;background:linear-gradient(90deg,var(--ink) var(--fill),
 .cz small{font-size:13.5px;color:var(--ink-3)}
 .cz-s{font-size:12px;color:var(--ink-3);margin-top:10px}
 @media (min-width:860px){.cz-g{grid-template-columns:repeat(3,1fr)}}
+
+.tv-p{border-radius:28px;background:var(--white);padding:18px 16px 10px;box-shadow:0 0 0 1px var(--line),var(--sh-1);transition:background .5s,color .5s}
+.tv-h{display:flex;align-items:center;gap:14px;padding:4px 2px 16px;border-bottom:1px solid var(--line)}
+.tv-h b{display:block;font-size:16px;font-weight:600}
+.tv-h small{display:block;font-size:14px;color:var(--ac);margin-top:2px;font-weight:500}
+.tv-p.full .tv-h small{color:var(--ac)}
+.tv-q{font-size:13.5px;font-weight:600;color:var(--ink-3);margin:16px 2px 4px}
+.tv{display:flex;gap:13px;align-items:flex-start;padding:13px 2px;border-bottom:1px solid var(--line)}
+.tv:last-child{border-bottom:0}
+.tv-c{flex:none;width:28px;height:28px;border-radius:50%;display:grid;place-items:center;box-shadow:inset 0 0 0 1.5px var(--line-2);color:#fff;transition:background .35s var(--ease),box-shadow .35s}
+.tv-c svg{width:15px;height:15px;opacity:0;transform:scale(.3);transition:opacity .2s,transform .45s var(--spring)}
+.tv.on .tv-c{background:var(--ac);box-shadow:none}.tv.on .tv-c svg{opacity:1;transform:none}
+.tv b{display:block;font-size:15.5px;font-weight:600;line-height:1.35}
+.tv small{display:block;font-size:14px;color:var(--ink-2);line-height:1.45;margin-top:3px}
+.tv em{display:block;font-style:normal;font-size:14px;font-weight:600;color:var(--ac);margin-top:6px;opacity:.35;transition:opacity .4s}
+.tv.on em{opacity:1}
+.at-doc.scan::after{content:"";position:absolute;left:0;right:0;height:70px;top:-70px;background:linear-gradient(180deg,transparent,rgba(20,149,138,.16) 70%,rgba(20,149,138,.55) 98%,transparent);animation:scanY 1.4s var(--ease) infinite;pointer-events:none}
+@keyframes scanY{to{top:100%}}
+
+.top-f{display:inline-flex!important;align-items:center;gap:7px;width:auto!important;padding:0 14px 0 11px!important;background:var(--ac)!important;border-radius:999px;font-size:14px;font-weight:600}
+.top-f svg{width:18px;height:18px}.top-f span{display:inline!important}
+.wa-alt{margin-top:14px;font-size:14px;color:var(--ink-3);text-align:center}
+.wa-alt a{color:inherit;text-decoration:underline;text-underline-offset:3px}
+.final .wa-alt{color:rgba(255,255,255,.6)}
+
+.go[disabled]{opacity:.45;pointer-events:none}
+.wa-go.soft{background:var(--g1)!important;color:var(--ink)!important;box-shadow:inset 0 0 0 1px var(--line-2)!important}
+.wa-go.soft svg{color:var(--wa)}
 @media (prefers-reduced-motion:reduce){
   *,*::before,*::after{animation:none!important;transition:none!important}
   .rv,.link .q{opacity:1!important;transform:none!important;filter:none!important}
@@ -740,7 +768,7 @@ h2 .soft>span{--fill:0%;background:linear-gradient(90deg,var(--ink) var(--fill),
 <header class="top" id="top">
   <div class="wrap">
     <a class="brand" href="#topo" aria-label="Início"><svg class="vh" aria-hidden="true"><use href="#vf" width="100%" height="100%"/></svg><span><b>Dr. Victor Hugo Fritz</b><small>Advogado, OAB/MG 254.499</small></span></a>
-    <a class="top-wa" data-wa href="#" target="_blank" rel="noopener"><svg class="wa-i" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M20 3.9A11.8 11.8 0 0 0 1.6 18.2L0 24l6-1.6A11.8 11.8 0 0 0 20 3.9zm-8 18.2a9.9 9.9 0 0 1-5-1.4l-.4-.2-3.6 1 1-3.5-.2-.4A9.9 9.9 0 1 1 12 22.1zm5.4-7.4c-.3-.1-1.8-.9-2-1s-.5-.1-.7.1-.8 1-1 1.2-.3.2-.6.1a8 8 0 0 1-4-3.5c-.3-.5.3-.5.9-1.6.1-.2 0-.4 0-.5l-.9-2.2c-.2-.6-.5-.5-.7-.5h-.6a1.2 1.2 0 0 0-.8.4 3.5 3.5 0 0 0-1.1 2.6 6 6 0 0 0 1.3 3.2 13.8 13.8 0 0 0 5.3 4.7c2 .8 2.7.9 3.7.7a3.1 3.1 0 0 0 2-1.4 2.5 2.5 0 0 0 .2-1.4c-.1-.2-.3-.3-.6-.4z"/></svg><span>WhatsApp</span></a>
+    <a class="top-wa top-f" href="#ficha" aria-label="Responder a ficha"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9 4h6v3H9z"/><path d="M15 5h2a2 2 0 0 1 2 2v12a2 2 0 0 1-2 2H7a2 2 0 0 1-2-2V7a2 2 0 0 1 2-2h2"/><path d="M9 13l2 2 4-4"/></svg><span>Meu caso</span></a>
   </div>
 </header>
 
@@ -751,20 +779,20 @@ h2 .soft>span{--fill:0%;background:linear-gradient(90deg,var(--ink) var(--fill),
     <div class="h-txt">
       <p class="hook"><span class="hk-i"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M22 12h-4l-3 9L9 3l-3 9H2"/></svg></span>Precisou se afastar do trabalho?</p>
       <h1>Seu atestado pode virar <span class="hl">renda do INSS.</span></h1>
-      <p class="sub">Pelo Atestmed, o auxílio-doença pode ser concedido só com a análise do atestado, sem perícia presencial, para afastamentos de até 90 dias.</p>
+      <p class="sub">Se o médico te afastou por mais de 15 dias, o INSS pode te pagar enquanto você se recupera. Pelo Atestmed, o pedido é analisado só com o atestado, sem ir à perícia, para afastamentos de até 90 dias.</p>
     </div>
     <div class="stage" id="stage">
       <div class="halo" aria-hidden="true"><i></i><i></i><i></i></div>
       <img class="por" src="victor-cut.webp" alt="Dr. Victor Hugo Fritz" width="680" height="885" fetchpriority="high">
       <div class="plate"><b>Dr. Victor Hugo Fritz</b><span>Advogado, OAB/MG 254.499</span></div>
       <div class="fc f-val" aria-label="Por mês, a partir de R$ 1.621 em 2026"><small>Por mês, a partir de</small><strong data-hcount="1621">R$ 1.621</strong><span class="vc-m vc-3" aria-hidden="true"><i></i><i></i><i></i></span></div>
-      <div class="fc f-ck"><span class="fi"><svg><use href="#ck"/></svg></span>Sem perícia presencial</div>
+      <div class="fc f-ck"><span class="fi"><svg><use href="#ck"/></svg></span>Análise só com o atestado</div>
       <div class="fc f-wa"><span class="fi wa"><svg class="wa-i" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M20 3.9A11.8 11.8 0 0 0 1.6 18.2L0 24l6-1.6A11.8 11.8 0 0 0 20 3.9zm-8 18.2a9.9 9.9 0 0 1-5-1.4l-.4-.2-3.6 1 1-3.5-.2-.4A9.9 9.9 0 1 1 12 22.1zm5.4-7.4c-.3-.1-1.8-.9-2-1s-.5-.1-.7.1-.8 1-1 1.2-.3.2-.6.1a8 8 0 0 1-4-3.5c-.3-.5.3-.5.9-1.6.1-.2 0-.4 0-.5l-.9-2.2c-.2-.6-.5-.5-.7-.5h-.6a1.2 1.2 0 0 0-.8.4 3.5 3.5 0 0 0-1.1 2.6 6 6 0 0 0 1.3 3.2 13.8 13.8 0 0 0 5.3 4.7c2 .8 2.7.9 3.7.7a3.1 3.1 0 0 0 2-1.4 2.5 2.5 0 0 0 .2-1.4c-.1-.2-.3-.3-.6-.4z"/></svg></span>Tudo pelo WhatsApp</div>
     </div>
     <div class="h-act">
       <div class="cta">
         <a class="btn btn-p" href="#ficha">Ver se eu tenho direito<span class="ar"><svg><use href="#ar"/></svg></span></a>
-        <a class="btn btn-s" data-wa href="#" target="_blank" rel="noopener"><svg class="wa-i" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M20 3.9A11.8 11.8 0 0 0 1.6 18.2L0 24l6-1.6A11.8 11.8 0 0 0 20 3.9zm-8 18.2a9.9 9.9 0 0 1-5-1.4l-.4-.2-3.6 1 1-3.5-.2-.4A9.9 9.9 0 1 1 12 22.1zm5.4-7.4c-.3-.1-1.8-.9-2-1s-.5-.1-.7.1-.8 1-1 1.2-.3.2-.6.1a8 8 0 0 1-4-3.5c-.3-.5.3-.5.9-1.6.1-.2 0-.4 0-.5l-.9-2.2c-.2-.6-.5-.5-.7-.5h-.6a1.2 1.2 0 0 0-.8.4 3.5 3.5 0 0 0-1.1 2.6 6 6 0 0 0 1.3 3.2 13.8 13.8 0 0 0 5.3 4.7c2 .8 2.7.9 3.7.7a3.1 3.1 0 0 0 2-1.4 2.5 2.5 0 0 0 .2-1.4c-.1-.2-.3-.3-.6-.4z"/></svg>Falar no WhatsApp</a>
+        <a class="btn btn-s" href="#valor">Simular quanto eu receberia</a>
       </div>
       <div class="quick"><p>Vale para quem…</p>
       <div class="qrow hq"><button class="qchip" data-tab="clt"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="7" width="18" height="13" rx="2"/><path d="M9 7V5a2 2 0 0 1 2-2h2a2 2 0 0 1 2 2v2"/></svg>tem carteira assinada</button><button class="qchip" data-tab="mei"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 9l1.5-5h15L21 9M4 9v11h16V9M3 9h18M9 20v-6h6v6"/></svg>é MEI ou autônomo</button><button class="qchip" data-tab="acid"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3l9 16H3z"/><path d="M12 10v4M12 17h.01"/></svg>sofreu um acidente</button><button class="qchip" data-tab="des"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 8v13H3V8M1 3h22v5H1zM10 12h4"/></svg>está sem trabalho</button></div>
@@ -781,13 +809,13 @@ h2 .soft>span{--fill:0%;background:linear-gradient(90deg,var(--ink) var(--fill),
     <p class="eyebrow rv"><i></i>A sua situação</p>
     <h2 class="rv"><span class="ln"><span>Isso acontece com muita gente.</span></span><span class="ln soft"><span>Veja a sua situação.</span></span></h2>
     <div class="causes rv">
-      <p class="cz-t">O que mais afasta as pessoas do trabalho, segundo o INSS:</p>
+      <p class="cz-t">Alguns dos motivos que mais afastam do trabalho:</p>
       <div class="cz-g">
         <div class="cz"><span class="cz-i"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><path d="M12 2v20M8 5h8M7 9h10M8 13h8M9 17h6"/></svg></span><b>Coluna, ossos e articulações</b><small>Hérnia de disco, tendinite, dores crônicas</small></div>
         <div class="cz"><span class="cz-i"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><path d="M14 4l6 6-10 10H4v-6z"/><path d="M12 6l6 6"/></svg></span><b>Fraturas e lesões</b><small>Quedas, acidentes de trânsito, cirurgias</small></div>
         <div class="cz"><span class="cz-i"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><path d="M9.5 3a4.5 4.5 0 0 0-4.4 5.4A4 4 0 0 0 6 16h1v4h6v-3h2a3 3 0 0 0 3-3v-2l2-1-2-3a6 6 0 0 0-8.5-5z"/></svg></span><b>Saúde mental</b><small>Ansiedade, depressão, esgotamento</small></div>
       </div>
-      <p class="cz-s">Principais causas de afastamento entre os auxílios concedidos em 2025.</p>
+      
     </div>
     <div class="tabs" role="tablist" aria-label="Situações">
       <button class="tab" role="tab" data-tab="clt"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="7" width="18" height="13" rx="2"/><path d="M9 7V5a2 2 0 0 1 2-2h2a2 2 0 0 1 2 2v2"/></svg>Tenho carteira</button><button class="tab" role="tab" data-tab="mei"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 9l1.5-5h15L21 9M4 9v11h16V9M3 9h18M9 20v-6h6v6"/></svg>Sou MEI ou autônomo</button><button class="tab" role="tab" data-tab="acid"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3l9 16H3z"/><path d="M12 10v4M12 17h.01"/></svg>Sofri um acidente</button><button class="tab" role="tab" data-tab="grave"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20.8 5.6a5 5 0 0 0-7.1 0L12 7.3l-1.7-1.7a5 5 0 1 0-7.1 7.1L12 21.5l8.8-8.8a5 5 0 0 0 0-7.1z"/></svg>Doença grave</button><button class="tab" role="tab" data-tab="des"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 8v13H3V8M1 3h22v5H1zM10 12h4"/></svg>Estou sem trabalho</button><button class="tab" role="tab" data-tab="neg"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M8 12h8"/></svg>Foi negado</button>
@@ -803,13 +831,13 @@ h2 .soft>span{--fill:0%;background:linear-gradient(90deg,var(--ink) var(--fill),
   </div>
 </section>
 
-<div class="link"><span class="rail"></span><span class="q">Meu atestado serve?<i><svg><use href="#dn"/></svg></i></span></div>
+<div class="link"><span class="rail"></span><span class="q">Por que alguns pedidos são negados?<i><svg><use href="#dn"/></svg></i></span></div>
 
 <!-- 3 -->
-<section class="sec" id="atestado" data-ch="O atestado">
+<section class="sec" id="atestado" data-ch="Antes de enviar">
   <div class="wrap">
-    <p class="eyebrow rv"><i></i>O atestado</p>
-    <h2 class="rv"><span class="ln"><span>No Atestmed, o atestado é tudo.</span></span><span class="ln soft"><span>Confira se o seu está completo.</span></span></h2>
+    <p class="eyebrow rv"><i></i>Antes de enviar</p>
+    <h2 class="rv"><span class="ln"><span>O INSS só vê o papel.</span></span><span class="ln soft"><span>Por isso eu confiro tudo antes.</span></span></h2>
     <div class="at rv">
       <div class="at-doc" aria-hidden="true">
         <span class="at-wm">MODELO</span>
@@ -821,18 +849,15 @@ h2 .soft>span{--fill:0%;background:linear-gradient(90deg,var(--ink) var(--fill),
         <div class="at-sig" data-p="ass"><span class="pin">5</span><i></i><b>Dr. Exemplo da Silva</b><small>CRM 00000/MG</small></div>
         <span class="at-ok" data-p="leg"><span class="pin">6</span>Legível e sem rasura</span>
       </div>
-      <div class="at-ck">
-        <p class="at-q">O seu atestado tem…</p>
-        <button class="ak" data-p="nome" aria-pressed="false"><span class="bx"><svg><use href="#ck"/></svg></span><span><b>O seu nome completo</b></span></button>
-        <button class="ak" data-p="cid" aria-pressed="false"><span class="bx"><svg><use href="#ck"/></svg></span><span><b>O CID ou o diagnóstico</b><small>O código da doença, ou o nome dela escrito</small></span></button>
-        <button class="ak" data-p="dias" aria-pressed="false"><span class="bx"><svg><use href="#ck"/></svg></span><span><b>Quantos dias de afastamento</b><small>Em número de dias</small></span></button>
-        <button class="ak" data-p="data" aria-pressed="false"><span class="bx"><svg><use href="#ck"/></svg></span><span><b>A data em que foi feito</b></span></button>
-        <button class="ak" data-p="ass" aria-pressed="false"><span class="bx"><svg><use href="#ck"/></svg></span><span><b>Assinatura e registro do médico</b><small>Com o número do CRM (ou CRO, se for dentista)</small></span></button>
-        <button class="ak" data-p="leg" aria-pressed="false"><span class="bx"><svg><use href="#ck"/></svg></span><span><b>Letra legível, sem rasura</b></span></button>
-        <div class="at-res" id="atRes"><span class="ringw sm"><svg class="ring" viewBox="0 0 120 120" aria-hidden="true"><circle class="bg" cx="60" cy="60" r="52"/><circle class="fg" id="atRing" cx="60" cy="60" r="52"/></svg><b id="atN">0/6</b></span><p id="atMsg">Toque nos itens que o seu atestado já tem.</p></div>
+      <div class="tv-p" id="tvP">
+        <div class="tv-h"><span class="ringw sm"><svg class="ring" viewBox="0 0 120 120" aria-hidden="true"><circle class="bg" cx="60" cy="60" r="52"/><circle class="fg" id="atRing" cx="60" cy="60" r="52"/></svg><b id="atN">0%</b></span><span><b>Conferência antes do envio</b><small id="atMsg">Esperando o seu atestado</small></span></div>
+        <p class="tv-q">Onde os pedidos costumam travar</p>
+        <div class="tv"><span class="tv-c"><svg><use href="#ck"/></svg></span><span><b>Uma informação faltando no atestado</b><small>No Atestmed o INSS só vê o papel. Se falta algo, o pedido volta negado.</small><em>Eu confiro cada item antes de enviar.</em></span></div>
+        <div class="tv"><span class="tv-c"><svg><use href="#ck"/></svg></span><span><b>Contribuições que não aparecem</b><small>Nem sempre o INSS tem registrado tudo o que você trabalhou ou pagou.</small><em>Eu confiro o seu histórico no INSS.</em></span></div>
+        <div class="tv"><span class="tv-c"><svg><use href="#ck"/></svg></span><span><b>A data em que a doença começou</b><small>Ela decide se você tinha direito naquela época e desde quando recebe.</small><em>Eu vejo isso com os seus laudos.</em></span></div>
       </div>
     </div>
-    <p class="pz-law rv">Itens exigidos pelo INSS para a análise documental (Portaria Conjunta MPS/INSS nº 13/2026).</p>
+    <p class="pz-law rv">No Atestmed, a Perícia Médica Federal decide só com os documentos enviados (Portaria Conjunta MPS/INSS nº 13/2026).</p>
   </div>
 </section>
 
@@ -865,7 +890,7 @@ h2 .soft>span{--fill:0%;background:linear-gradient(90deg,var(--ink) var(--fill),
       </div>
       <p class="sim-note" id="sNote"></p>
     </div>
-    <p class="sim-disc rv">Estimativa para 2026. O valor exato depende da média das suas contribuições no INSS.</p>
+    <p class="sim-disc rv">Estimativa com os valores de 2026. O valor exato depende da média das suas contribuições, não pode passar da média dos seus últimos 12 salários, e o INSS pode conceder menos dias do que o atestado indica.</p>
     <div class="mid-cta rv"><a class="btn btn-p" href="#ficha">Ver se eu tenho direito<span class="ar"><svg><use href="#ar"/></svg></span></a></div>
   </div>
 </section>
@@ -886,9 +911,9 @@ h2 .soft>span{--fill:0%;background:linear-gradient(90deg,var(--ink) var(--fill),
         <div class="chat mini" id="docChat"><div class="chat-h"><span class="av"><img src="av.webp" alt="" width="40" height="40"></span><span class="nm"><b>Dr. Victor Hugo Fritz<svg><use href="#seal"/></svg></b><small data-st>online</small></span></div><div class="chat-b" data-body></div><button class="replay" data-replay><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M3 12a9 9 0 1 0 3-6.7L3 8"/><path d="M3 3v5h5"/></svg><span class="sr">Ver a conversa de novo</span></button></div><p class="ill" style="text-align:left">Conversa ilustrativa</p></div></div>
       <div class="ev"><span class="dot"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M22 12h-4l-3 9L9 3l-3 9H2"/></svg></span><div><p class="when">Em seguida</p><h3>Eu faço o pedido pelo Atestmed</h3><p>A Perícia Médica Federal analisa o atestado e os documentos, sem você precisar ir até uma agência.</p>
         <div class="card" aria-hidden="true"><ul class="trk"><li><i><svg><use href="#ck"/></svg></i>Atestado conferido</li><li><i><svg><use href="#ck"/></svg></i>Pedido feito pelo Atestmed</li><li class="now"><i></i>Em análise pela Perícia Médica Federal</li></ul></div></div></div>
-      <div class="ev"><span class="dot"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="5" width="18" height="16" rx="3"/><path d="M3 10h18M8 3v4M16 3v4"/></svg></span><div><p class="when">Se precisar de mais tempo</p><h3>Eu cuido da prorrogação</h3><p>Se o afastamento precisar ser maior, a prorrogação é pedida nos 15 dias antes do fim do benefício, com perícia presencial. <b>Eu te aviso na hora certa.</b></p></div></div>
+      <div class="ev"><span class="dot"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="5" width="18" height="16" rx="3"/><path d="M3 10h18M8 3v4M16 3v4"/></svg></span><div><p class="when">Se precisar de mais tempo</p><h3>Eu cuido da prorrogação</h3><p>Se o médico indicar mais tempo, o pedido de prorrogação tem prazo certo. <b>Eu acompanho as datas e cuido disso para você.</b></p></div></div>
     </div>
-    <div class="mid-cta rv"><a class="btn btn-wa" data-wa href="#" target="_blank" rel="noopener"><svg class="wa-i" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M20 3.9A11.8 11.8 0 0 0 1.6 18.2L0 24l6-1.6A11.8 11.8 0 0 0 20 3.9zm-8 18.2a9.9 9.9 0 0 1-5-1.4l-.4-.2-3.6 1 1-3.5-.2-.4A9.9 9.9 0 1 1 12 22.1zm5.4-7.4c-.3-.1-1.8-.9-2-1s-.5-.1-.7.1-.8 1-1 1.2-.3.2-.6.1a8 8 0 0 1-4-3.5c-.3-.5.3-.5.9-1.6.1-.2 0-.4 0-.5l-.9-2.2c-.2-.6-.5-.5-.7-.5h-.6a1.2 1.2 0 0 0-.8.4 3.5 3.5 0 0 0-1.1 2.6 6 6 0 0 0 1.3 3.2 13.8 13.8 0 0 0 5.3 4.7c2 .8 2.7.9 3.7.7a3.1 3.1 0 0 0 2-1.4 2.5 2.5 0 0 0 .2-1.4c-.1-.2-.3-.3-.6-.4z"/></svg>Falar no WhatsApp</a><span>Resposta no mesmo dia útil.</span></div>
+    <div class="mid-cta rv"><a class="btn btn-p" href="#ficha">Ver se o meu caso se encaixa<span class="ar"><svg><use href="#ar"/></svg></span></a><span>Resposta no mesmo dia útil.</span></div>
   </div>
 </section>
 
@@ -919,10 +944,10 @@ h2 .soft>span{--fill:0%;background:linear-gradient(90deg,var(--ink) var(--fill),
 <section class="sec g1" id="docs" data-ch="Documentos">
   <div class="wrap">
     <p class="eyebrow rv"><i></i>Documentos</p>
-    <h2 class="rv"><span class="ln"><span>O que normalmente se usa.</span></span><span class="ln soft"><span>Marque o que você já tem.</span></span></h2>
+    <h2 class="rv"><span class="ln"><span>O que você vai me mandar.</span></span><span class="ln soft"><span>Tudo por foto, pelo celular.</span></span></h2>
     <div class="d-g">
       <div class="dbox rv"><h3>Para todos</h3>
-        <button class="dk" aria-pressed="false"><span class="bx"><svg><use href="#ck"/></svg></span><span><b>RG ou CNH e CPF</b></span></button><button class="dk" aria-pressed="false"><span class="bx"><svg><use href="#ck"/></svg></span><span><b>Atestado médico completo</b><small>Com CID, dias de afastamento, data, assinatura e CRM</small></span></button><button class="dk" aria-pressed="false"><span class="bx"><svg><use href="#ck"/></svg></span><span><b>Laudos e exames que você tiver</b></span></button>
+        <button class="dk" aria-pressed="false"><span class="bx"><svg><use href="#ck"/></svg></span><span><b>RG ou CNH e CPF</b></span></button><button class="dk" aria-pressed="false"><span class="bx"><svg><use href="#ck"/></svg></span><span><b>Atestado médico completo</b><small>O mais recente que você tiver</small></span></button><button class="dk" aria-pressed="false"><span class="bx"><svg><use href="#ck"/></svg></span><span><b>Laudos e exames que você tiver</b></span></button>
       </div>
       <div class="dbox rv d1"><h3>Conforme o seu caso</h3>
         <button class="dk" aria-pressed="false"><span class="bx"><svg><use href="#ck"/></svg></span><span><b>Carteira de trabalho ou contracheque</b><small>Para quem tem carteira assinada</small></span></button><button class="dk" aria-pressed="false"><span class="bx"><svg><use href="#ck"/></svg></span><span><b>Comprovantes do DAS ou do carnê</b><small>Para MEI e autônomo</small></span></button><button class="dk" aria-pressed="false"><span class="bx"><svg><use href="#ck"/></svg></span><span><b>Boletim de ocorrência ou CAT</b><small>Em caso de acidente (a CAT é a comunicação de acidente de trabalho)</small></span></button>
@@ -956,11 +981,11 @@ h2 .soft>span{--fill:0%;background:linear-gradient(90deg,var(--ink) var(--fill),
       <details><summary>Como funciona a primeira conversa?<i></i></summary><p>É pelo WhatsApp, comigo mesmo. Eu entendo o seu caso e te digo, com sinceridade, se faz sentido seguir. Se fizer, explico como funcionam os honorários antes de qualquer coisa, e tudo fica combinado por escrito.</p></details>
       <details><summary>Vou precisar passar por perícia?<i></i></summary><p>Na maioria dos casos, não. Pelo Atestmed, a Perícia Médica Federal analisa o atestado e os documentos. Se eles não forem suficientes, o INSS pode chamar para uma perícia presencial.</p></details>
       <details><summary>Quanto tempo o benefício dura?<i></i></summary><p>O tempo que o atestado indicar e a perícia aceitar. Pela regra atual do INSS, os benefícios concedidos só pela análise de documentos podem somar até 90 dias.</p></details>
-      <details><summary>E se eu precisar de mais tempo?<i></i></summary><p>Dá para pedir prorrogação nos 15 dias antes do fim do benefício. Nesse caso, a perícia é presencial. Eu acompanho as datas e te aviso na hora certa.</p></details>
-      <details><summary>Quem tem carteira recebe desde o primeiro dia?<i></i></summary><p>Não. Para quem tem carteira assinada, os 15 primeiros dias são pagos pela empresa, e o INSS paga a partir do 16º dia. Para MEI, autônomo e quem está sem trabalho, o INSS paga desde o início do afastamento, se o pedido for feito em até 30 dias.</p></details>
+      <details><summary>E se eu precisar de mais tempo?<i></i></summary><p>Dá para pedir prorrogação, dentro de um prazo antes do fim do benefício, e aí a perícia é presencial. Eu acompanho as datas e faço o pedido.</p></details>
+      <details><summary>Quem tem carteira recebe desde o primeiro dia?<i></i></summary><p>Quem trabalha em empresa, não: os 15 primeiros dias são pagos pela empresa, e o INSS paga a partir do 16º dia. Quem faz trabalho doméstico, é MEI, autônomo ou está sem trabalho recebe do INSS desde o início do afastamento. Em todos os casos, se o pedido passar de 30 dias do afastamento, o INSS só paga a partir da data do pedido.</p></details>
       <details><summary>Posso trabalhar enquanto recebo?<i></i></summary><p>Não. O auxílio-doença é para quem está sem condições de trabalhar. Se você voltar a trabalhar, o benefício é cancelado a partir do retorno.</p></details>
       <details><summary>A doença começou antes de eu contribuir. Tenho direito?<i></i></summary><p>Em regra, não. A lei não dá o benefício para doença que já existia antes de você começar a contribuir, a não ser que ela tenha piorado depois e seja essa piora que te impede de trabalhar.</p></details>
-      <details><summary>Já pedi e o INSS negou. Ainda dá?<i></i></summary><p>Muitas vezes, sim. A carta do INSS traz o motivo, e muitas vezes é um detalhe no atestado ou nos documentos. Dá para recorrer em até 30 dias da ciência da decisão. Me mande a carta que eu vejo.</p></details>
+      <details><summary>Já pedi e o INSS negou. Ainda dá?<i></i></summary><p>Muitas vezes, sim. A carta do INSS traz o motivo, e muitas vezes é um detalhe nos documentos. O prazo para recorrer é de 30 dias, então me mande a carta assim que puder.</p></details>
       <details><summary>Você atende a minha cidade?<i></i></summary><p>Sim. O pedido é feito ao INSS pela internet, então atendo pelo WhatsApp pessoas de todo o Brasil.</p></details>
     </div>
   </div>
@@ -970,8 +995,8 @@ h2 .soft>span{--fill:0%;background:linear-gradient(90deg,var(--ink) var(--fill),
 <section class="sec dark final" data-ch="Fim">
   <div class="wrap">
     <h2 class="rv"><span class="ln"><span>Ficou alguma dúvida?</span></span><span class="ln soft"><span>Fale comigo.</span></span></h2>
-    <p class="sub rv">Peça em até 30 dias do início do afastamento para não perder dias de benefício. Responda a ficha ou me chame no WhatsApp: eu mesmo respondo, no mesmo dia útil.</p>
-    <div class="cta rv"><a class="btn btn-p" href="#ficha">Responder a ficha<span class="ar"><svg><use href="#ar"/></svg></span></a><a class="btn btn-s" data-wa href="#" target="_blank" rel="noopener"><svg class="wa-i" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M20 3.9A11.8 11.8 0 0 0 1.6 18.2L0 24l6-1.6A11.8 11.8 0 0 0 20 3.9zm-8 18.2a9.9 9.9 0 0 1-5-1.4l-.4-.2-3.6 1 1-3.5-.2-.4A9.9 9.9 0 1 1 12 22.1zm5.4-7.4c-.3-.1-1.8-.9-2-1s-.5-.1-.7.1-.8 1-1 1.2-.3.2-.6.1a8 8 0 0 1-4-3.5c-.3-.5.3-.5.9-1.6.1-.2 0-.4 0-.5l-.9-2.2c-.2-.6-.5-.5-.7-.5h-.6a1.2 1.2 0 0 0-.8.4 3.5 3.5 0 0 0-1.1 2.6 6 6 0 0 0 1.3 3.2 13.8 13.8 0 0 0 5.3 4.7c2 .8 2.7.9 3.7.7a3.1 3.1 0 0 0 2-1.4 2.5 2.5 0 0 0 .2-1.4c-.1-.2-.3-.3-.6-.4z"/></svg>Falar no WhatsApp</a></div>
+    <p class="sub rv">Se o pedido passar de 30 dias do afastamento, o INSS só paga a partir da data do pedido. Responda a ficha: as suas respostas chegam escritas no meu WhatsApp, e eu mesmo te respondo no mesmo dia útil.</p>
+    <div class="cta rv"><a class="btn btn-p" href="#ficha">Responder a ficha<span class="ar"><svg><use href="#ar"/></svg></span></a></div><p class="wa-alt rv">Prefere escrever? <a data-wa href="#" target="_blank" rel="noopener">Mande o seu caso no WhatsApp</a> com as informações principais.</p>
     <div class="sign"><img class="sg-av" src="av.webp" alt="" width="44" height="44"><svg class="vh" aria-hidden="true"><use href="#vf" width="100%" height="100%"/></svg><span>Dr. Victor Hugo Fritz<br>Advogado, OAB/MG 254.499</span></div>
   </div>
 </section>
@@ -985,18 +1010,18 @@ h2 .soft>span{--fill:0%;background:linear-gradient(90deg,var(--ink) var(--fill),
   </div>
 </footer>
 
-<nav class="dock" id="dock" aria-label="Atalhos"><a class="btn btn-p" href="#ficha">Ver se eu tenho direito</a><a class="dw" data-wa href="#" target="_blank" rel="noopener" aria-label="Falar no WhatsApp"><svg class="wa-i" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M20 3.9A11.8 11.8 0 0 0 1.6 18.2L0 24l6-1.6A11.8 11.8 0 0 0 20 3.9zm-8 18.2a9.9 9.9 0 0 1-5-1.4l-.4-.2-3.6 1 1-3.5-.2-.4A9.9 9.9 0 1 1 12 22.1zm5.4-7.4c-.3-.1-1.8-.9-2-1s-.5-.1-.7.1-.8 1-1 1.2-.3.2-.6.1a8 8 0 0 1-4-3.5c-.3-.5.3-.5.9-1.6.1-.2 0-.4 0-.5l-.9-2.2c-.2-.6-.5-.5-.7-.5h-.6a1.2 1.2 0 0 0-.8.4 3.5 3.5 0 0 0-1.1 2.6 6 6 0 0 0 1.3 3.2 13.8 13.8 0 0 0 5.3 4.7c2 .8 2.7.9 3.7.7a3.1 3.1 0 0 0 2-1.4 2.5 2.5 0 0 0 .2-1.4c-.1-.2-.3-.3-.6-.4z"/></svg></a></nav>
+<nav class="dock" id="dock" aria-label="Atalhos"><a class="btn btn-p" href="#ficha">Ver se eu tenho direito</a></nav>
 
 <script>
 (()=>{
 const PHONE='5532999033101';
 const waURL=t=>'https://wa.me/'+PHONE+'?text='+encodeURIComponent(t);
-document.querySelectorAll('[data-wa]').forEach(a=>a.href=waURL('Olá, Dr. Victor Hugo! Vim pela sua página do auxílio-doença e gostaria de uma orientação sobre o meu caso.'));
+document.querySelectorAll('[data-wa]').forEach(a=>a.href=waURL('Olá, Dr. Victor Hugo! Vim pela sua página do auxílio-doença.\n\nMeu nome:\nO que aconteceu:\nDias de afastamento no atestado:\nComo é o meu trabalho (carteira, MEI, autônomo, sem trabalho):\nJá pedi ao INSS?\n\nPosso mandar o atestado por aqui.'));
 const RM=matchMedia('(prefers-reduced-motion: reduce)').matches;
 const CHK='<svg viewBox="0 0 24 24"><use href="#ck"/></svg>';
 const ICON={ok:CHK,q:'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round"><path d="M12 7v6M12 17h.01"/></svg>',no:'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round"><path d="M7 7l10 10M17 7L7 17"/></svg>',todo:'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"><path d="M8 4h8v16H8zM11 8h2"/></svg>'};
 const ARR='<span class="ar"><svg viewBox="0 0 24 24"><use href="#ar"/></svg></span>';
-const WA=document.querySelector('.top-wa svg').outerHTML;
+const WA='<svg class="wa-i" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M20 3.9A11.8 11.8 0 0 0 1.6 18.2L0 24l6-1.6A11.8 11.8 0 0 0 20 3.9zm-8 18.2a9.9 9.9 0 0 1-5-1.4l-.4-.2-3.6 1 1-3.5-.2-.4A9.9 9.9 0 1 1 12 22.1zm5.4-7.4c-.3-.1-1.8-.9-2-1s-.5-.1-.7.1-.8 1-1 1.2-.3.2-.6.1a8 8 0 0 1-4-3.5c-.3-.5.3-.5.9-1.6.1-.2 0-.4 0-.5l-.9-2.2c-.2-.6-.5-.5-.7-.5h-.6a1.2 1.2 0 0 0-.8.4 3.5 3.5 0 0 0-1.1 2.6 6 6 0 0 0 1.3 3.2 13.8 13.8 0 0 0 5.3 4.7c2 .8 2.7.9 3.7.7a3.1 3.1 0 0 0 2-1.4 2.5 2.5 0 0 0 .2-1.4c-.1-.2-.3-.3-.6-.4z"/></svg>';
 const esc=s=>String(s).replace(/[&<>"]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));
 const fmt=s=>esc(s).replace(/\*\*(.+?)\*\*/g,'<b>$1</b>');
 const wait=ms=>new Promise(r=>setTimeout(r,ms));
@@ -1097,12 +1122,12 @@ function autoplay(chat,getMsgs){
 
 /* situações */
 const SIT={
- clt:{c:[['me','Tenho carteira assinada e o médico me deu 30 dias de atestado. Quem me paga?'],['th','Os **15 primeiros dias quem paga é a empresa**.'],['th','A partir do 16º dia, quem paga é o INSS, pelo auxílio-doença. Dá para pedir só com o atestado, pelo Atestmed.']],h:'Carteira assinada',l:['A empresa paga os 15 primeiros dias','O INSS paga a partir do 16º dia','Em regra, precisa de 12 contribuições (acidente e doença grave dispensam)'],pre:{trab:'clt'}},
- mei:{c:[['me','Sou MEI e vou ficar 40 dias sem trabalhar por causa de uma cirurgia. Tenho direito?'],['th','Pode ter, sim. Para MEI e autônomo, **o INSS paga desde o início do afastamento**, se o pedido for feito em até 30 dias.'],['th','A regra é ter pelo menos 12 contribuições e estar com o INSS em dia.']],h:'MEI ou autônomo',l:['O INSS paga desde o início do afastamento','Peça em até 30 dias para não perder dias','Em regra, precisa de 12 contribuições'],pre:{trab:'mei'}},
+ clt:{c:[['me','Tenho carteira assinada e o médico me deu 30 dias de atestado. Quem me paga?'],['th','Os **15 primeiros dias quem paga é a empresa**.'],['th','A partir do 16º dia, quem paga é o INSS. Eu faço o pedido pelo Atestmed, só com o seu atestado, e você não precisa ir à perícia.']],h:'Carteira assinada',l:['A empresa paga os 15 primeiros dias','O INSS paga a partir do 16º dia','Em regra, precisa de 12 contribuições (acidente e doença grave dispensam)'],pre:{trab:'clt'}},
+ mei:{c:[['me','Sou MEI e vou ficar 40 dias sem trabalhar por causa de uma cirurgia. Tenho direito?'],['th','Pode ter, sim. Para MEI e autônomo, **o INSS paga desde o início do afastamento**, se o pedido for feito em até 30 dias.'],['th','A regra é ter pelo menos 12 contribuições e estar em dia. Eu confiro isso no seu histórico do INSS antes de qualquer coisa.']],h:'MEI ou autônomo',l:['O INSS paga desde o início do afastamento','Passou de 30 dias, o INSS só paga a partir do pedido','Em regra, precisa de 12 contribuições'],pre:{trab:'mei'}},
  acid:{c:[['me','Quebrei o braço numa queda de moto e só tenho 5 meses de carteira. Perdi o direito?'],['th','Não necessariamente. Em caso de **acidente, a lei não exige as 12 contribuições**.'],['th','Basta ter a proteção do INSS na data do acidente e ter mais de 15 dias de afastamento no atestado.']],h:'Acidente',l:['Acidente de qualquer tipo dispensa as 12 contribuições','O afastamento precisa ser maior que 15 dias','Se foi acidente de trabalho, pode haver estabilidade no emprego'],pre:{mot:'acid'}},
  grave:{c:[['me','Descobri um câncer e comecei a pagar o INSS há pouco tempo. Posso receber?'],['th','Algumas doenças graves **dispensam as 12 contribuições**: câncer, AVC e problema grave no coração estão na lista oficial.'],['th','A doença precisa ter começado depois que você passou a contribuir. Eu confiro isso com o seu laudo.']],h:'Doença grave',l:['A lista oficial dispensa as 12 contribuições','Inclui câncer, AVC e gestação de alto risco, entre outras','A doença precisa ter começado depois de você contribuir'],pre:{mot:'grave'}},
- des:{c:[['me','Fui demitida há 6 meses e agora fiquei doente. Ainda tenho direito?'],['th','Pode ter. Depois que você para de contribuir, o INSS continua te protegendo por um tempo: é o **período de graça**.'],['th','Em regra são 12 meses, e pode chegar a 24 ou 36.']],h:'Sem trabalho',l:['A proteção do INSS continua por 12 meses, em regra','Pode chegar a 24 ou 36 meses em alguns casos','O INSS paga desde o início do afastamento'],pre:{trab:'des'}},
- neg:{c:[['me','Mandei meu atestado pelo Meu INSS e foi negado. E agora?'],['th','A carta do INSS traz o motivo. Muitas vezes é **um detalhe no atestado** ou nos documentos.'],['th','Dá para recorrer em até 30 dias da decisão. Me mande a carta que eu vejo o melhor caminho.']],h:'Pedido negado',l:['Recurso em até 30 dias da decisão','Muitas negativas são por detalhe no atestado','Eu vejo o motivo na carta do INSS'],pre:{ped:'neg'}}
+ des:{c:[['me','Fui demitida há 6 meses e agora fiquei doente. Ainda tenho direito?'],['th','Pode ter. Depois que você para de contribuir, o INSS continua te protegendo por um tempo: é o **período de graça**.'],['th','Em regra são 12 meses, e pode chegar a 24 ou 36. Eu confiro no seu histórico se você ainda está nesse prazo.']],h:'Sem trabalho',l:['A proteção do INSS continua por 12 meses, em regra','Pode chegar a 24 ou 36 meses em alguns casos','O INSS paga desde o início do afastamento'],pre:{trab:'des'}},
+ neg:{c:[['me','Mandei meu atestado pelo Meu INSS e foi negado. E agora?'],['th','A carta do INSS traz o motivo. Muitas vezes é **um detalhe no atestado** ou nos documentos.'],['th','O prazo para recorrer é de 30 dias. Me mande a carta que eu vejo o melhor caminho.']],h:'Pedido negado',l:['O prazo para recorrer é de 30 dias','Muitas negativas são por um detalhe nos documentos','Eu leio a carta do INSS e vejo o caminho'],pre:{ped:'neg'}}
 };
 const sitChat=document.getElementById('sitChat'),facts=document.getElementById('facts'),tabs=[...document.querySelectorAll('.tab')];
 let curSit='mei';
@@ -1121,21 +1146,21 @@ showSit('clt');
 const DOCS=[['me','Oi, Dr. Victor Hugo! Seguem os documentos 📎'],['file','Atestado médico.pdf','380 KB'],['file','RG e CPF.jpg','1,2 MB'],['file','Laudo do exame.pdf','640 KB'],['th','Recebi tudo! **O atestado está completo.** Já vou fazer o pedido pelo Atestmed e te aviso de cada passo.'],['me','Combinado! 🙏']];
 autoplay(document.getElementById('docChat'),()=>DOCS);
 
-/* atestado: checagem dos itens */
+/* conferência do atestado (demonstração) */
 (()=>{
-  const items=[...document.querySelectorAll('.ak')],doc=document.querySelector('.at-doc'),ring=document.getElementById('atRing'),n=document.getElementById('atN'),msg=document.getElementById('atMsg'),res=document.getElementById('atRes');
-  const C=326.7,NAMES={nome:'o seu nome',cid:'o CID ou o diagnóstico',dias:'os dias de afastamento',data:'a data',ass:'a assinatura com CRM',leg:'letra legível'};
+  const P=document.getElementById('tvP'),doc=document.querySelector('.at-doc'),ring=document.getElementById('atRing'),n=document.getElementById('atN'),msg=document.getElementById('atMsg');
+  const pins=[...doc.querySelectorAll('[data-p]')],tvs=[...P.querySelectorAll('.tv')],C=326.7;
   ring.style.strokeDasharray=C;ring.style.strokeDashoffset=C;
-  function upd(){
-    const on=items.filter(b=>b.getAttribute('aria-pressed')==='true'),k=on.length;
-    ring.style.strokeDashoffset=C*(1-k/6);n.textContent=k+'/6';res.classList.toggle('full',k===6);
-    doc.querySelectorAll('[data-p]').forEach(el=>el.classList.toggle('on',on.some(b=>b.dataset.p===el.dataset.p)));
-    if(k===0)msg.textContent='Toque nos itens que o seu atestado já tem.';
-    else if(k===6)msg.textContent='O seu atestado parece completo. Eu confiro tudo antes de enviar.';
-    else{const miss=items.filter(b=>b.getAttribute('aria-pressed')!=='true').map(b=>NAMES[b.dataset.p]);msg.textContent='Falta '+miss.slice(0,2).join(' e ')+(miss.length>2?' e mais '+(miss.length-2):'')+'. Peça ao médico para incluir antes de enviar.'}
+  const set=k=>{ring.style.strokeDashoffset=C*(1-k);n.textContent=Math.round(k*100)+'%'};
+  async function run(){
+    pins.forEach(x=>x.classList.remove('on'));tvs.forEach(x=>x.classList.remove('on'));P.classList.remove('full');doc.classList.add('scan');
+    msg.textContent='Conferindo o atestado…';
+    for(let i=0;i<pins.length;i++){await wait(RM?0:420);pins[i].classList.add('on');set((i+1)/pins.length*.5)}
+    tvs[0].classList.add('on');msg.textContent='Conferindo o histórico no INSS…';await wait(RM?0:900);set(.75);tvs[1].classList.add('on');
+    msg.textContent='Conferindo as datas…';await wait(RM?0:900);set(1);tvs[2].classList.add('on');
+    doc.classList.remove('scan');P.classList.add('full');msg.textContent='Pronto para enviar ao INSS';
   }
-  items.forEach(b=>b.addEventListener('click',()=>{b.setAttribute('aria-pressed',b.getAttribute('aria-pressed')==='true'?'false':'true');upd()}));
-  upd();
+  new IntersectionObserver((es,o)=>{if(es[0].isIntersecting){o.disconnect();run()}},{threshold:.35}).observe(P);
 })();
 /* simulador */
 const brl=v=>'R$ '+v.toLocaleString('pt-BR',{minimumFractionDigits:v%1?2:0,maximumFractionDigits:2});
@@ -1178,10 +1203,11 @@ let A={},H=[],cur='mot',PRE={};
 const Q={
  mot:{t:'O que aconteceu?',o:[['doenca','Fiquei doente','Ou vou fazer uma cirurgia'],['acid','Sofri um acidente','Em casa, na rua, no trânsito…'],['trab','Foi por causa do trabalho','Acidente no trabalho ou doença causada por ele'],['grave','Tenho uma doença grave','Câncer, AVC, problema grave no coração…']]},
  dias:{t:'Quantos dias de afastamento o médico indicou?',h:'O auxílio-doença é para afastamentos de mais de 15 dias seguidos.',o:[['d15','Até 15 dias'],['d60','De 16 a 60 dias'],['d90','De 61 a 90 dias'],['d91','Mais de 90 dias'],['dns','Ainda não tenho atestado']]},
+ quando:{t:'Quando começou o afastamento?',h:'A data conta: se o pedido passar de 30 dias do afastamento, o INSS só paga a partir do pedido.',o:[['q30','Nos últimos 30 dias'],['q31','Há mais de 30 dias'],['qfut','Ainda vai começar','Uma cirurgia marcada, por exemplo']]},
  trab:{t:'Como é o seu trabalho?',h:'Escolha a opção mais parecida. Se tiver dúvida, marque “Não sei dizer”.',o:[['clt','Carteira assinada em empresa'],['dom','Trabalho doméstico','Com carteira assinada, em casa de família'],['mei','MEI ou autônomo','Pago o INSS por DAS ou carnê'],['des','Estou sem trabalho','Já trabalhei ou contribuí antes'],['nada','Nunca contribuí para o INSS'],['ns','Não sei dizer']]},
  contr:{t:'Há quanto tempo você contribui para o INSS?',h:'A regra pede 12 contribuições. Acidente e as doenças graves da lista oficial dispensam essa exigência.',o:[['c12','Há mais de 12 meses'],['c0','Há menos de 12 meses'],['cns','Não sei']]},
  parou:{t:'Há quanto tempo você parou de contribuir?',h:'Depois que você para de contribuir, o INSS continua te protegendo por um tempo: em regra 12 meses, podendo chegar a 24 ou 36.',o:[['p12','Até 12 meses'],['p24','Entre 1 e 2 anos'],['p36','Mais de 2 anos'],['pns','Não lembro']]},
- atest:{t:'O seu atestado tem CID, dias de afastamento, data, assinatura e CRM?',h:'São os itens que o INSS confere no Atestmed. Se faltar algum, o pedido pode ser negado.',o:[['as','Sim, tem tudo'],['af','Acho que falta alguma coisa'],['ans','Não sei']]},
+ atest:{t:'O atestado já está com você?',h:'Você me manda uma foto pelo WhatsApp e eu confiro cada item antes de enviar ao INSS.',o:[['as','Sim, posso mandar a foto hoje'],['ans','Tenho, mas não sei se está completo'],['af','Tenho, mas não está comigo agora']]},
  ped:{t:'Você já pediu o benefício ao INSS?',o:[['nao','Ainda não pedi'],['neg','Pedi e foi negado'],['ana','Pedi e está em análise'],['rec','Já estou recebendo']]}
 };
 const val=v=>typeof v==='function'?v():v;
@@ -1189,14 +1215,15 @@ const isento=()=>['acid','trab','grave'].includes(A.mot);
 function next(id){
   switch(id){
     case 'mot':return 'dias';
-    case 'dias':return A.dias==='d15'?'fim':'trab';
+    case 'dias':return A.dias==='d15'?'fim':A.dias==='dns'?'trab':'quando';
+    case 'quando':return 'trab';
     case 'trab':return A.trab==='nada'?'fim':A.trab==='des'?'parou':A.trab==='ns'?(A.dias==='dns'?'ped':'atest'):(isento()?(A.dias==='dns'?'ped':'atest'):'contr');
     case 'contr':case 'parou':return A.dias==='dns'?'ped':'atest';
     case 'atest':return 'ped';
     case 'ped':return 'fim';
   }
 }
-function path(){return Math.max(H.length+1,A.dias==='d15'?2:6)}
+function path(){return Math.max(H.length+1,A.dias==='d15'?2:7)}
 const body=document.getElementById('qzBody'),bar=document.getElementById('qzBar'),stepL=document.getElementById('qzStep');
 function render(id,dir){
   cur=id;const tot=path(),n=H.length+1;
@@ -1215,12 +1242,13 @@ function render(id,dir){
   const bk=document.getElementById('bk');if(bk)bk.onclick=()=>render(H.pop(),-1);
 }
 function renderFim(dir){
-  body.innerHTML='<div class="q-in'+(dir<0?' back':'')+'"><h3 class="q-t">Para eu saber com quem estou falando</h3><p class="tip"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="9"/><path d="M12 11v5M12 8h.01"/></svg><span>Nada é enviado agora. O seu nome só entra na mensagem do WhatsApp, que você revisa antes de mandar.</span></p>'+
-  '<label class="f-l" for="fNome">Seu nome <small>(opcional)</small></label><input class="f-i" id="fNome" autocomplete="given-name" maxlength="60" value="'+esc(A.nome||'')+'">'+
+  body.innerHTML='<div class="q-in'+(dir<0?' back':'')+'"><h3 class="q-t">Para eu saber com quem estou falando</h3><p class="tip"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="9"/><path d="M12 11v5M12 8h.01"/></svg><span>Nada é enviado agora. O seu nome só entra na mensagem do WhatsApp, que você lê antes de mandar.</span></p>'+
+  '<label class="f-l" for="fNome">Seu nome</label><input class="f-i" id="fNome" autocomplete="given-name" maxlength="60" value="'+esc(A.nome||'')+'">'+
   '<label class="f-l" for="fTxt">Quer contar algo a mais? <small>(opcional)</small></label><textarea class="f-i" id="fTxt" rows="3" maxlength="400" placeholder="Ex.: operei o joelho no dia 2 e o médico me deu 45 dias.">'+esc(A.txt||'')+'</textarea>'+
-  '<button class="btn btn-p go" id="fGo">Ver o resultado '+ARR+'</button>'+
+  '<button class="btn btn-p go" id="fGo"'+(A.nome?'':' disabled')+'>Ver o resultado '+ARR+'</button>'+
   '<div class="qz-nav"><button class="back-b" id="bk"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M19 12H5M11 6l-6 6 6 6"/></svg>Voltar</button><span></span></div></div>';
   document.getElementById('bk').onclick=()=>render(H.pop(),-1);
+  const fN=document.getElementById('fNome'),fG=document.getElementById('fGo');fN.oninput=()=>{fG.disabled=fN.value.trim().length<2};
   document.getElementById('fGo').onclick=()=>{A.nome=document.getElementById('fNome').value.trim();A.txt=document.getElementById('fTxt').value.trim();H.push('fim');result()};
 }
 
@@ -1236,7 +1264,7 @@ function evaluate(){
   // ligação com o INSS
   switch(A.trab){
     case 'clt':R.push(['ok',L,'Com carteira assinada, você tem a proteção do INSS.']);if(A.dias!=='d15')N.push('Com carteira assinada, os 15 primeiros dias são pagos pela empresa. O INSS paga a partir do 16º dia.');break;
-    case 'dom':R.push(['ok',L,'Com carteira assinada, você tem a proteção do INSS.']);break;
+    case 'dom':R.push(['ok',L,'Com carteira assinada, você tem a proteção do INSS.']);if(A.dias!=='d15')N.push('No trabalho doméstico com carteira, o INSS paga desde o início do afastamento.');break;
     case 'mei':R.push(['ok',L,'Como MEI ou autônomo, você tem a proteção do INSS se estiver com os pagamentos em dia.']);break;
     case 'des':
       if(A.parou==='p12')R.push(['ok',L,'Você parou há até 12 meses. Em regra, a proteção do INSS continua.']);
@@ -1256,14 +1284,15 @@ function evaluate(){
     else if(A.contr==='cns'){up('talvez');R.push(['q',CR,'Dá para conferir no seu histórico do INSS.'])}
   }
   // atestado
-  if(A.atest==='as')R.push(['ok','Atestado completo','Você disse que ele tem todos os itens. Eu confiro antes de enviar.']);
-  else if(A.atest==='af'){up('talvez');R.push(['q','Atestado completo','Falta algum item. Dá para pedir ao médico um atestado completo antes de enviar.'])}
-  else if(A.atest==='ans')R.push(['todo','Atestado completo','Eu confiro com você cada item antes de enviar.']);
+  if(A.atest==='as')R.push(['ok','Atestado em mãos','Você me manda a foto e eu confiro cada item antes de enviar.']);
+  else if(A.atest)R.push(['todo','Atestado','Eu confiro cada item com você antes de enviar ao INSS.']);
+  if(A.quando==='q31')N.push('Como o afastamento começou há mais de 30 dias, o INSS paga a partir da data do pedido. Quanto antes o pedido, menos dias você perde.');
+  if(A.quando==='qfut')N.push('Se o afastamento ainda vai começar, me chame com a data marcada. Assim deixo tudo organizado para o pedido sair no tempo certo.');
   if(A.mot==='trab'&&(A.trab==='clt'||A.trab==='dom'))N.push('Se foi acidente de trabalho ou doença causada por ele, você pode ter estabilidade de 12 meses no emprego depois que voltar. Isso também pode gerar direitos trabalhistas.');
   if(A.mot==='grave')N.push('A lista oficial de doenças que dispensam as 12 contribuições inclui, por exemplo, câncer, AVC, problema grave no coração e gestação de alto risco.');
-  if(A.ped==='neg')N.push('O INSS negou? A carta traz o motivo, e muitas vezes é um detalhe no atestado. Dá para recorrer em até 30 dias da ciência da decisão.');
-  if(A.ped==='ana')N.push('Enquanto o pedido está em análise, acompanhe o Meu INSS: o INSS pode pedir algum documento ou chamar para perícia.');
-  if(A.ped==='rec'){v='rec';N.push('Se você precisar de mais tempo, a prorrogação deve ser pedida nos 15 dias antes do fim do benefício, com perícia presencial.')}
+  if(A.ped==='neg')N.push('O INSS negou? A carta traz o motivo, e muitas vezes é um detalhe nos documentos. O prazo para recorrer é de 30 dias, então me mande a carta assim que puder.');
+  if(A.ped==='ana')N.push('Enquanto o pedido está em análise, o INSS pode pedir documentos ou chamar para perícia, com prazo para responder. Posso acompanhar isso com você.');
+  if(A.ped==='rec'){v='rec';N.push('Se você precisar de mais tempo, a prorrogação tem prazo para ser pedida antes do fim do benefício. Eu posso cuidar disso.')}
   return {v,R,N};
 }
 const VT={
@@ -1279,22 +1308,22 @@ function sentences(){
   const T={clt:'Trabalho com carteira assinada.',dom:'Faço trabalho doméstico com carteira assinada.',mei:'Sou MEI ou autônomo e pago o INSS.',des:'Estou sem trabalho no momento.',nada:'Nunca contribuí para o INSS.',ns:'Não sei dizer como fica a minha situação com o INSS.'};
   const C={c12:'Contribuo para o INSS há mais de 12 meses.',c0:'Contribuo para o INSS há menos de 12 meses.',cns:'Não sei há quanto tempo contribuo para o INSS.'};
   const P={p12:'Parei de contribuir há até 12 meses.',p24:'Parei de contribuir entre 1 e 2 anos atrás.',p36:'Parei de contribuir há mais de 2 anos.',pns:'Não lembro quando parei de contribuir.'};
-  const AT={as:'O meu atestado tem CID, dias de afastamento, data, assinatura e CRM.',af:'Acho que falta alguma coisa no meu atestado.',ans:'Não sei se o meu atestado tem tudo o que o INSS pede.'};
+  const AT={as:'Já estou com o atestado e posso mandar a foto hoje.',af:'Tenho o atestado, mas ele não está comigo agora.',ans:'Tenho o atestado, mas não sei se está completo.'};
+  const QD={q30:'O afastamento começou nos últimos 30 dias.',q31:'O afastamento começou há mais de 30 dias.',qfut:'O afastamento ainda vai começar.'};
   const PD={nao:'Ainda não pedi o benefício ao INSS.',neg:'Pedi o benefício e o INSS negou.',ana:'Pedi o benefício e o pedido está em análise.',rec:'Já estou recebendo o benefício.'};
-  if(A.mot)S.push(M[A.mot]);if(A.dias)S.push(D[A.dias]);if(A.trab)S.push(T[A.trab]);if(A.contr)S.push(C[A.contr]);if(A.parou)S.push(P[A.parou]);if(A.atest)S.push(AT[A.atest]);if(A.ped)S.push(PD[A.ped]);
+  if(A.mot)S.push(M[A.mot]);if(A.dias)S.push(D[A.dias]);if(A.quando)S.push(QD[A.quando]);if(A.trab)S.push(T[A.trab]);if(A.contr)S.push(C[A.contr]);if(A.parou)S.push(P[A.parou]);if(A.atest)S.push(AT[A.atest]);if(A.ped)S.push(PD[A.ped]);
   return S;
 }
 function result(){
   const E=evaluate(),t=VT[E.v];
-  const msg='Olá, Dr. Victor Hugo! '+(A.nome?'Meu nome é '+A.nome+'. ':'')+'Preenchi a ficha do auxílio-doença no seu site.\n\n'+sentences().join(' ')+(A.txt?'\n\nEm poucas palavras: '+A.txt:'')+'\n\nPelo resultado da ficha, '+t[4]+'\n\nGostaria de saber mais e entender os próximos passos. Aguardo o seu retorno.';
+  const msg='Olá, Dr. Victor Hugo! '+(A.nome?'Meu nome é '+A.nome+'. ':'')+'Preenchi a ficha do auxílio-doença no seu site.\n\n'+sentences().join(' ')+(A.txt?'\n\nEm poucas palavras: '+A.txt:'')+'\n\nPelo resultado da ficha, '+t[4]+'\n\n'+(A.atest==='as'?'Posso mandar o atestado e os documentos por aqui. ':'')+'Gostaria de entender os próximos passos. Aguardo o seu retorno.';
   bar.style.width='100%';stepL.textContent='Resultado';
   const d=new Date().toLocaleDateString('pt-BR');
   body.innerHTML='<div class="q-in"><div class="res-h"><b>Resultado da ficha</b><span>'+d+'</span></div>'+
   '<div class="pv-v '+t[0]+'"><span class="pv-b"><i></i>'+t[1]+'</span><p class="pv-t">'+esc(t[2])+'</p><p class="pv-s">'+esc(t[3])+'</p></div>'+
   '<div class="pv-r"><h4>O que a lei pede</h4><ul>'+E.R.map((r,i)=>'<li style="animation-delay:'+(i*.12+.15)+'s"><span class="s-ic s-'+r[0]+'">'+ICON[r[0]]+'</span><span><b>'+esc(r[1])+'</b><span>'+esc(r[2])+'</span></span></li>').join('')+'</ul></div>'+
   (E.N.length?'<div class="pv-n">'+E.N.map(x=>'<p>'+esc(x)+'</p>').join('')+'</div>':'')+
-  '<p class="pv-cta">Para saber mais, fale comigo. As suas respostas já vão escritas na mensagem.</p>'+
-  '<a class="wa-go" id="waGo" href="'+waURL(msg)+'" target="_blank" rel="noopener">'+WA+'Enviar no WhatsApp</a>'+
+  (E.v==='nao'?'<p class="pv-cta">Se quiser que eu confira mesmo assim, as suas respostas já vão escritas na mensagem.</p><a class="wa-go soft" id="waGo2" href="'+waURL(msg)+'" target="_blank" rel="noopener">'+WA+'Quero que confira mesmo assim</a>':'<p class="pv-cta">O próximo passo é comigo. As suas respostas já vão escritas na mensagem, e eu respondo no mesmo dia útil.</p><a class="wa-go" id="waGo" href="'+waURL(msg)+'" target="_blank" rel="noopener">'+WA+'Enviar para o Dr. Victor Hugo</a>')+
   '<details class="pre" open><summary>Ver a mensagem que vai ser enviada <span>▾</span></summary><div class="msg">'+esc(msg)+'</div></details>'+
   '<p class="disc">Este resultado é um primeiro mapa feito a partir das suas respostas, não um parecer. O direito só se confirma com a análise dos documentos.</p>'+
   '<button class="redo" id="redo">Refazer a ficha</button></div>';
