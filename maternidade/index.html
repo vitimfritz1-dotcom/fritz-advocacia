@@ -635,10 +635,42 @@ input[type=range]::-moz-range-thumb{width:28px;height:28px;border:0;border-radiu
 .mid-cta{display:flex;flex-wrap:wrap;align-items:center;gap:10px 16px;margin-top:26px}
 .mid-cta span{font-size:14px;color:var(--ink-3)}
 @media (max-width:520px){.mid-cta .btn{flex:1 1 100%}.mid-cta span{width:100%;text-align:center}}
+
+/* ===== efeitos v10 ===== */
+/* retrato: revelação com feixe de luz */
+.por{animation:porIn 1.4s .1s var(--ease) both}
+@keyframes porIn{from{opacity:0;clip-path:inset(100% 0 0 0);filter:blur(8px) brightness(1.3)}60%{opacity:1}to{opacity:1;clip-path:inset(0 0 0 0);filter:none}}
+.stage::after{content:"";position:absolute;inset:0;z-index:2;pointer-events:none;background:linear-gradient(105deg,transparent 35%,rgba(255,255,255,.55) 48%,transparent 60%);transform:translateX(-120%);animation:sweep 1.6s 1.2s var(--ease) both;mix-blend-mode:soft-light}
+@keyframes sweep{to{transform:translateX(120%)}}
+.halo{animation:haloIn 1.6s var(--ease) both}
+@keyframes haloIn{from{opacity:0;scale:.7}to{opacity:1;scale:1}}
+.por,.halo,.fc,.plate{will-change:translate}
+/* títulos: a segunda linha se “pinta” enquanto você rola */
+h2 .soft>span{--fill:0%;background:linear-gradient(90deg,var(--ink) var(--fill),var(--ink-3) calc(var(--fill) + 8%));-webkit-background-clip:text;background-clip:text;color:transparent}
+.dark h2 .soft>span{background:linear-gradient(90deg,#fff var(--fill),rgba(255,255,255,.45) calc(var(--fill) + 8%));-webkit-background-clip:text;background-clip:text}
+/* apresentação: cartão sobe em 3D */
+.q-g{perspective:1100px}
+.ph{transform-origin:50% 100%;will-change:rotate,scale}
+#quem::before{translate:0 calc(var(--sy,0)*260px)}
+/* simulador: brilho ao mudar */
+.sim-out.pulse::after{content:"";position:absolute;inset:0;border-radius:inherit;box-shadow:inset 0 0 0 2px rgba(240,122,166,.7);animation:pls .9s var(--ease) forwards;pointer-events:none}
+@keyframes pls{from{opacity:1}to{opacity:0;box-shadow:inset 0 0 0 14px rgba(240,122,166,0)}}
+/* resultado “pode ter direito”: anel de luz */
+.pv-v{position:relative;overflow:hidden}
+.pv-v.sim::after{content:"";position:absolute;left:50%;top:50%;width:40px;height:40px;border-radius:50%;translate:-50% -50%;box-shadow:0 0 0 0 rgba(212,64,122,.35);animation:ring 1.4s .2s var(--ease) both;pointer-events:none}
+@keyframes ring{from{box-shadow:0 0 0 0 rgba(212,64,122,.35);opacity:1}to{box-shadow:0 0 0 420px rgba(212,64,122,0);opacity:0}}
+.pv-v.sim .pv-b{animation:pop .6s .3s var(--spring) both}
+/* passos: cada cartão entra deslizando */
+.ev .card,.ev .chat.mini{opacity:0;translate:28px 0;transition:opacity .8s var(--ease),translate .8s var(--ease)}
+.ev.on .card,.ev.on .chat.mini{opacity:1;translate:0 0}
 @media (prefers-reduced-motion:reduce){
   *,*::before,*::after{animation:none!important;transition:none!important}
   .rv,.link .q{opacity:1!important;transform:none!important;filter:none!important}
   .ln>span{transform:none!important}
+  .por{clip-path:none!important;opacity:1!important;filter:none!important}
+  .stage::after{display:none}
+  .ev .card,.ev .chat.mini{opacity:1!important;translate:none!important}
+  h2 .soft>span{--fill:100%}
   .hero h1 .hl{background-size:100% 100%!important}
   .vc-m i::before{transform:none!important}
   .mo i::before{transform:none!important}
@@ -930,8 +962,38 @@ function count(el){if(RM)return;const to=+el.dataset.count,t0=performance.now();
 
 /* eventos para o Pixel (só funcionam quando o Pixel estiver instalado) */
 document.addEventListener('click',e=>{const a=e.target.closest('a[href*="wa.me"]');if(!a||typeof window.fbq!=='function')return;if(a.id==='waGo')fbq('track','Lead',{content_name:'Ficha salário-maternidade'});else fbq('track','Contact',{content_name:'WhatsApp página maternidade'})});
-/* hero: leve paralaxe no retrato */
-(()=>{const por=document.querySelector('.por');if(!por||RM)return;let t=false;addEventListener('scroll',()=>{if(t)return;t=true;requestAnimationFrame(()=>{t=false;const y=scrollY;if(y<900)por.style.transform='translateY('+(y*.12)+'px)'})},{passive:true})})();
+/* ===== efeitos de rolagem (storytelling) ===== */
+(()=>{
+  if(RM)return;
+  const H=innerHeight,stage=document.getElementById('stage');
+  const por=stage.querySelector('.por'),halo=stage.querySelector('.halo'),plate=stage.querySelector('.plate');
+  const fv=stage.querySelector('.f-val'),fk=stage.querySelector('.f-ck'),fw=stage.querySelector('.f-wa');
+  const softs=[...document.querySelectorAll('h2 .soft>span')];
+  const ph=document.querySelector('.ph'),quem=document.getElementById('quem');
+  const clamp=v=>Math.max(0,Math.min(1,v));
+  let mx=0,my=0,tick=false;
+  function frame(){
+    tick=false;const y=scrollY,vh=innerHeight;
+    if(y<vh*1.3){
+      const k=Math.min(y,700);
+      por.style.translate='0 '+(k*.10)+'px';por.style.scale=String(1+k*.00012);
+      halo.style.rotate=(k*.06)+'deg';halo.style.scale=String(1+k*.0004);
+      fv.style.translate=(mx*-14)+'px '+(-k*.16+my*-10)+'px';
+      fk.style.translate=(mx*-22)+'px '+(-k*.26+my*-14)+'px';
+      fw.style.translate=(mx*-30)+'px '+(-k*.34+my*-18)+'px';
+      plate.style.translate=(mx*-8)+'px '+(-k*.06)+'px';
+    }
+    for(const sp of softs){const r=sp.getBoundingClientRect();if(r.bottom<0||r.top>vh)continue;const p=clamp((vh*.88-r.top)/(vh*.42));sp.style.setProperty('--fill',(p*100).toFixed(1)+'%')}
+    if(ph){const r=ph.getBoundingClientRect();if(r.top<vh&&r.bottom>0){const p=clamp((vh-r.top)/(vh*.75));ph.style.rotate='x '+((1-p)*14).toFixed(2)+'deg';ph.style.scale=String(.92+p*.08)}}
+    if(quem){const r=quem.getBoundingClientRect();if(r.top<vh&&r.bottom>0){quem.style.setProperty('--sy',clamp((vh-r.top)/(r.height+vh)).toFixed(3))}}
+  }
+  const req=()=>{if(!tick){tick=true;requestAnimationFrame(frame)}};
+  addEventListener('scroll',req,{passive:true});addEventListener('resize',req);
+  if(matchMedia('(hover:hover) and (pointer:fine)').matches){stage.addEventListener('pointermove',e=>{const r=stage.getBoundingClientRect();mx=(e.clientX-r.left)/r.width-.5;my=(e.clientY-r.top)/r.height-.5;req()});stage.addEventListener('pointerleave',()=>{mx=0;my=0;req()})}
+  frame();
+  /* simulador: brilho quando o valor muda */
+  const so=document.querySelector('.sim-out');if(so){const pulse=()=>{so.classList.remove('pulse');void so.offsetWidth;so.classList.add('pulse')};document.querySelectorAll('.seg button').forEach(b=>b.addEventListener('click',pulse));const r=document.getElementById('sRange');if(r)r.addEventListener('change',pulse)}
+})();
 /* ===== conversa que se escreve sozinha ===== */
 const FILEI='<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M14 3H6a2 2 0 0 0-2 2v14a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V9z"/><path d="M14 3v6h6"/></svg>';
 const TICK='<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M2 12.5l4 4 8-9M10 16.5l1 1 9-10"/></svg>';
