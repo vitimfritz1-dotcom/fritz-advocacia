@@ -16,7 +16,7 @@
 <meta property="og:image:width" content="1200">
 <meta property="og:image:height" content="630">
 <meta name="twitter:card" content="summary_large_image">
-<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='16' fill='%2317111C'/%3E%3Ctext x='32' y='42' font-family='Georgia,serif' font-size='26' fill='%23fff' text-anchor='middle'%3EVF%3C/text%3E%3C/svg%3E">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='16' fill='%230F766E'/%3E%3Ctext x='32' y='42' font-family='Georgia,serif' font-size='26' fill='%23fff' text-anchor='middle'%3EVF%3C/text%3E%3C/svg%3E">
 <link rel="apple-touch-icon" href="../icon.png">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
@@ -24,18 +24,18 @@
 <style>
 :root{
   /* paleta única: neutros frios + um destaque framboesa */
-  --white:#FFFFFF;--g1:#F6F5F8;--g2:#EEECF1;--g3:#E2DFE6;
-  --ink:#17111C;--ink-2:#4C4553;--ink-3:#87818D;
-  --night:#14101A;--night-2:#211A28;
-  --ac:#B4235A;--ac-2:#D4407A;--ac-l:#F7E3EC;--ac-ll:#FCF3F7;--ac-on-dark:#F07AA6;
+  --white:#FFFFFF;--g1:#F4F7F8;--g2:#E9EEF0;--g3:#DCE4E7;
+  --ink:#10191D;--ink-2:#44515A;--ink-3:#7C8A92;
+  --night:#0C171B;--night-2:#15242A;
+  --ac:#0F766E;--ac-2:#14958A;--ac-l:#DDF1EE;--ac-ll:#F1F8F7;--ac-on-dark:#5ED3C4;
   --wa:#1DAA55;
-  --line:rgba(23,17,28,.08);--line-2:rgba(23,17,28,.16);--line-d:rgba(255,255,255,.1);
+  --line:rgba(16,25,29,.08);--line-2:rgba(16,25,29,.16);--line-d:rgba(255,255,255,.1);
   --font:"Instrument Sans",system-ui,-apple-system,"SF Pro Text","Segoe UI",Roboto,sans-serif;
   --ease:cubic-bezier(.22,.8,.2,1);--spring:cubic-bezier(.34,1.4,.5,1);
   --pad:clamp(20px,5.2vw,64px);--max:1120px;
-  --sh-1:0 1px 2px rgba(23,17,28,.05),0 4px 12px rgba(23,17,28,.05);
-  --sh-2:0 1px 2px rgba(23,17,28,.04),0 12px 32px rgba(23,17,28,.08);
-  --sh-3:0 2px 6px rgba(23,17,28,.05),0 30px 70px rgba(23,17,28,.16);
+  --sh-1:0 1px 2px rgba(16,25,29,.05),0 4px 12px rgba(16,25,29,.05);
+  --sh-2:0 1px 2px rgba(16,25,29,.04),0 12px 32px rgba(16,25,29,.08);
+  --sh-3:0 2px 6px rgba(16,25,29,.05),0 30px 70px rgba(16,25,29,.16);
   --sab:env(safe-area-inset-bottom,0px);
 }
 *{box-sizing:border-box;margin:0;padding:0}
@@ -58,7 +58,7 @@ h2 .soft,h1 .soft{color:var(--ink-3)}
 .dark h2 .soft{color:rgba(255,255,255,.5)}
 .eyebrow{display:inline-flex;align-items:center;gap:8px;font-size:14px;font-weight:600;color:var(--ac);margin-bottom:14px}
 .eyebrow i{width:6px;height:6px;border-radius:50%;background:currentColor;box-shadow:0 0 0 4px var(--ac-l)}
-.dark .eyebrow{color:var(--ac-on-dark)}.dark .eyebrow i{box-shadow:0 0 0 4px rgba(240,122,166,.18)}
+.dark .eyebrow{color:var(--ac-on-dark)}.dark .eyebrow i{box-shadow:0 0 0 4px rgba(94,211,196,.18)}
 .sub{color:var(--ink-2);margin-top:16px;max-width:44ch;font-size:17.5px}
 .dark .sub{color:rgba(255,255,255,.7)}
 .sec{position:relative;padding:clamp(64px,10vw,112px) 0}
@@ -86,10 +86,10 @@ h2 .soft,h1 .soft{color:var(--ink-3)}
 .btn{position:relative;display:inline-flex;align-items:center;justify-content:center;gap:10px;min-height:56px;padding:0 26px;border-radius:999px;font-weight:600;font-size:16.5px;letter-spacing:-.01em;white-space:nowrap;transition:transform .3s var(--ease),box-shadow .3s var(--ease),background .3s;-webkit-user-select:none;user-select:none}
 .btn:active{transform:scale(.97)}
 .btn svg{width:18px;height:18px;transition:transform .3s var(--ease)}
-.btn-p{background:var(--ink);color:#fff;box-shadow:0 10px 24px rgba(23,17,28,.22)}
+.btn-p{background:var(--ink);color:#fff;box-shadow:0 10px 24px rgba(16,25,29,.22)}
 .btn-p .ar{display:grid;place-items:center;width:28px;height:28px;border-radius:50%;background:var(--ac);margin-right:-12px}
 .btn-p .ar svg{width:15px;height:15px}
-@media (hover:hover){.btn-p:hover{transform:translateY(-2px);box-shadow:0 16px 32px rgba(23,17,28,.26)}.btn-p:hover .ar svg{transform:translateX(2px)}}
+@media (hover:hover){.btn-p:hover{transform:translateY(-2px);box-shadow:0 16px 32px rgba(16,25,29,.26)}.btn-p:hover .ar svg{transform:translateX(2px)}}
 .btn-s{background:var(--white);color:var(--ink);box-shadow:inset 0 0 0 1px var(--line-2)}
 .btn-s .wa-i{color:var(--wa)}
 .btn-wa{background:var(--wa);color:#fff;box-shadow:0 10px 24px rgba(29,170,85,.28)}
@@ -139,8 +139,8 @@ h2 .soft,h1 .soft{color:var(--ink-3)}
 .chat-b .day{align-self:center;font-size:11.5px;font-weight:600;color:var(--ink-3);background:var(--white);padding:4px 10px;border-radius:999px;margin-bottom:6px;box-shadow:var(--sh-1)}
 .m{position:relative;max-width:82%;padding:10px 13px 8px;border-radius:20px;font-size:14.5px;line-height:1.42;letter-spacing:-.005em;animation:pop .5s var(--spring) both;transform-origin:bottom left}
 .m b{font-weight:600}
-.m.me{align-self:flex-end;background:linear-gradient(160deg,var(--ac-2),var(--ac));color:#fff;border-bottom-right-radius:6px;transform-origin:bottom right;box-shadow:0 6px 16px rgba(180,35,90,.22)}
-.m.th{align-self:flex-start;background:var(--white);border-bottom-left-radius:6px;box-shadow:0 1px 2px rgba(23,17,28,.06)}
+.m.me{align-self:flex-end;background:linear-gradient(160deg,var(--ac-2),var(--ac));color:#fff;border-bottom-right-radius:6px;transform-origin:bottom right;box-shadow:0 6px 16px rgba(15,118,110,.22)}
+.m.th{align-self:flex-start;background:var(--white);border-bottom-left-radius:6px;box-shadow:0 1px 2px rgba(16,25,29,.06)}
 .m+.m.th:not(:first-child){margin-top:0}
 .mt{display:flex;align-items:center;justify-content:flex-end;gap:3px;font-size:10.5px;margin-top:3px;opacity:.6}
 .m.me .mt{opacity:.8}
@@ -148,7 +148,7 @@ h2 .soft,h1 .soft{color:var(--ink-3)}
 .m.me.read .mt svg{color:#fff;opacity:1}
 .m.me:not(.read) .mt svg{opacity:.55}
 @keyframes pop{from{opacity:0;transform:translateY(10px) scale(.92);filter:blur(4px)}to{opacity:1;transform:none;filter:none}}
-.tp{align-self:flex-start;display:flex;gap:4px;padding:13px 15px;border-radius:20px;border-bottom-left-radius:6px;background:var(--white);box-shadow:0 1px 2px rgba(23,17,28,.06);animation:pop .4s var(--spring) both}
+.tp{align-self:flex-start;display:flex;gap:4px;padding:13px 15px;border-radius:20px;border-bottom-left-radius:6px;background:var(--white);box-shadow:0 1px 2px rgba(16,25,29,.06);animation:pop .4s var(--spring) both}
 .tp i{width:7px;height:7px;border-radius:50%;background:var(--ink-3);animation:tp 1.1s infinite}
 .tp i:nth-child(2){animation-delay:.15s}.tp i:nth-child(3){animation-delay:.3s}
 @keyframes tp{0%,60%,100%{opacity:.35;transform:none}30%{opacity:1;transform:translateY(-3px)}}
@@ -190,7 +190,7 @@ h2 .soft,h1 .soft{color:var(--ink-3)}
 .tabs::-webkit-scrollbar{display:none}
 .tab{flex:none;scroll-snap-align:center;display:inline-flex;align-items:center;gap:8px;height:46px;padding:0 18px 0 14px;border-radius:999px;background:var(--white);font-size:15px;font-weight:600;color:var(--ink-2);box-shadow:inset 0 0 0 1px var(--line);transition:background .35s var(--ease),color .35s,box-shadow .35s}
 .tab svg{width:18px;height:18px;color:var(--ink-3);transition:color .35s}
-.tab[aria-selected="true"]{background:var(--ink);color:#fff;box-shadow:0 8px 20px rgba(23,17,28,.18)}
+.tab[aria-selected="true"]{background:var(--ink);color:#fff;box-shadow:0 8px 20px rgba(16,25,29,.18)}
 .tab[aria-selected="true"] svg{color:var(--ac-on-dark)}
 .sit{display:grid;grid-template-columns:minmax(0,1fr);gap:20px;margin-top:18px}.sit>*{min-width:0}
 .sit .chat-b{height:330px}
@@ -217,7 +217,7 @@ h2 .soft,h1 .soft{color:var(--ink-3)}
 .front .tap{display:inline-flex;align-items:center;gap:8px;font-size:14px;font-weight:600;color:var(--ac)}
 .front .tap svg{width:16px;height:16px}
 .back{transform:rotateY(180deg);background:var(--night);color:#fff;box-shadow:var(--sh-2);overflow:hidden}
-.back::before{content:"";position:absolute;width:240px;height:240px;right:-90px;top:-110px;border-radius:50%;background:radial-gradient(closest-side,rgba(212,64,122,.45),transparent)}
+.back::before{content:"";position:absolute;width:240px;height:240px;right:-90px;top:-110px;border-radius:50%;background:radial-gradient(closest-side,rgba(20,149,138,.45),transparent)}
 .back .vd{position:relative;display:inline-flex;align-items:center;gap:8px;font-size:22px;font-weight:600;letter-spacing:-.02em}
 .back .vd i{width:30px;height:30px;border-radius:50%;display:grid;place-items:center;background:var(--ac);font-style:normal;font-size:15px}
 .back .vd.mito i{background:rgba(255,255,255,.14)}
@@ -227,7 +227,7 @@ h2 .soft,h1 .soft{color:var(--ink-3)}
 /* ===== VALOR ===== */
 .v-g{display:grid;gap:14px;margin-top:30px}
 .vbig{position:relative;border-radius:30px;padding:26px;background:var(--night);color:#fff;overflow:hidden;box-shadow:var(--sh-3)}
-.vbig::before{content:"";position:absolute;width:360px;height:360px;right:-140px;top:-170px;border-radius:50%;background:radial-gradient(closest-side,rgba(212,64,122,.5),transparent)}
+.vbig::before{content:"";position:absolute;width:360px;height:360px;right:-140px;top:-170px;border-radius:50%;background:radial-gradient(closest-side,rgba(20,149,138,.5),transparent)}
 .vbig>*{position:relative}
 .vbig small{font-size:14.5px;color:rgba(255,255,255,.66)}
 .vbig strong{display:block;font-weight:600;font-size:clamp(60px,17vw,96px);line-height:1;margin:10px 0 10px;letter-spacing:-.05em;font-variant-numeric:tabular-nums}
@@ -253,7 +253,7 @@ h2 .soft,h1 .soft{color:var(--ink-3)}
 /* ===== LINHA DO TEMPO ===== */
 .tl{position:relative;margin-top:36px;max-width:720px;--p:0}
 .tl::before{content:"";position:absolute;left:21px;top:22px;bottom:22px;width:1.5px;background:var(--g3)}
-.tl::after{content:"";position:absolute;left:21px;top:22px;width:1.5px;height:calc((100% - 44px)*var(--p));background:linear-gradient(180deg,var(--ac-2),var(--ac));box-shadow:0 0 12px rgba(212,64,122,.6)}
+.tl::after{content:"";position:absolute;left:21px;top:22px;width:1.5px;height:calc((100% - 44px)*var(--p));background:linear-gradient(180deg,var(--ac-2),var(--ac));box-shadow:0 0 12px rgba(20,149,138,.6)}
 .ev{position:relative;display:grid;grid-template-columns:44px 1fr;gap:16px;padding-bottom:34px}
 .ev:last-child{padding-bottom:0}
 .ev .dot{position:relative;z-index:1;width:44px;height:44px;border-radius:50%;display:grid;place-items:center;background:var(--white);color:var(--ink-3);box-shadow:inset 0 0 0 1.5px var(--g3);transition:background .5s var(--ease),color .5s,box-shadow .5s}
@@ -279,11 +279,11 @@ h2 .soft,h1 .soft{color:var(--ink-3)}
 .trk li.now{font-weight:600}
 .trk li.now i{background:var(--g2)}
 .trk li.now i::before{content:"";width:8px;height:8px;border-radius:50%;background:var(--ac);animation:pulse 1.6s infinite}
-@keyframes pulse{0%{box-shadow:0 0 0 0 rgba(180,35,90,.5)}70%{box-shadow:0 0 0 8px rgba(180,35,90,0)}100%{box-shadow:0 0 0 0 rgba(180,35,90,0)}}
+@keyframes pulse{0%{box-shadow:0 0 0 0 rgba(15,118,110,.5)}70%{box-shadow:0 0 0 8px rgba(15,118,110,0)}100%{box-shadow:0 0 0 0 rgba(15,118,110,0)}}
 .m-call{margin-top:14px;max-width:340px;border-radius:26px;overflow:hidden;box-shadow:0 0 0 1px var(--line),var(--sh-3)}
 .mv-stage{position:relative;aspect-ratio:4/5;background:var(--night)}
 .mv-stage img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;object-position:46% 0%}
-.mv-stage::after{content:"";position:absolute;inset:0;background:linear-gradient(180deg,transparent 42%,rgba(20,16,26,.35) 60%,rgba(20,16,26,.9))}
+.mv-stage::after{content:"";position:absolute;inset:0;background:linear-gradient(180deg,transparent 42%,rgba(12,23,27,.35) 60%,rgba(12,23,27,.9))}
 .mv-bar{position:absolute;z-index:2;left:16px;right:16px;bottom:16px;display:flex;flex-direction:column;gap:12px;color:#fff}
 .mv-live{display:inline-flex;align-items:center;gap:6px;font-size:12px;font-weight:600;opacity:.85}
 .mv-live i{width:6px;height:6px;border-radius:50%;background:#FF4D5E;animation:pulse 1.6s infinite}
@@ -297,16 +297,16 @@ h2 .soft,h1 .soft{color:var(--ink-3)}
 
 /* ===== QUEM CUIDA ===== */
 #quem{overflow:hidden}
-#quem::before{content:"";position:absolute;width:640px;height:640px;right:-260px;top:-260px;border-radius:50%;background:radial-gradient(closest-side,rgba(212,64,122,.28),transparent)}
+#quem::before{content:"";position:absolute;width:640px;height:640px;right:-260px;top:-260px;border-radius:50%;background:radial-gradient(closest-side,rgba(20,149,138,.28),transparent)}
 #quem .wrap{position:relative}
 .q-g{display:grid;gap:30px;align-items:center}
 .ph{position:relative;max-width:380px;border-radius:30px;overflow:hidden;box-shadow:0 40px 80px rgba(0,0,0,.4)}
 .ph img{width:100%;aspect-ratio:4/5;object-fit:cover;object-position:50% 12%}
-.ph figcaption{position:absolute;left:12px;right:12px;bottom:12px;padding:12px 16px;border-radius:18px;background:rgba(20,16,26,.5);backdrop-filter:blur(16px) saturate(160%);-webkit-backdrop-filter:blur(16px) saturate(160%);border:1px solid rgba(255,255,255,.14);font-size:13px;color:rgba(255,255,255,.75)}
+.ph figcaption{position:absolute;left:12px;right:12px;bottom:12px;padding:12px 16px;border-radius:18px;background:rgba(12,23,27,.5);backdrop-filter:blur(16px) saturate(160%);-webkit-backdrop-filter:blur(16px) saturate(160%);border:1px solid rgba(255,255,255,.14);font-size:13px;color:rgba(255,255,255,.75)}
 .ph figcaption b{display:block;font-size:17px;color:#fff;letter-spacing:-.01em}
 .trust{list-style:none;display:grid;gap:1px;margin-top:24px;border-radius:24px;overflow:hidden;background:var(--line-d)}
 .trust li{display:flex;gap:14px;align-items:flex-start;padding:16px 18px;background:var(--night-2)}
-.trust .ic{flex:none;width:36px;height:36px;border-radius:11px;display:grid;place-items:center;background:rgba(240,122,166,.14);color:var(--ac-on-dark)}
+.trust .ic{flex:none;width:36px;height:36px;border-radius:11px;display:grid;place-items:center;background:rgba(94,211,196,.14);color:var(--ac-on-dark)}
 .trust .ic svg{width:18px;height:18px}
 .trust b{display:block;font-weight:600;font-size:16px;letter-spacing:-.01em}
 .trust span{display:block;font-size:14.5px;color:rgba(255,255,255,.62)}
@@ -420,7 +420,7 @@ h2 .soft,h1 .soft{color:var(--ink-3)}
 
 /* ===== FINAL ===== */
 .final{overflow:hidden;text-align:center}
-.final::before{content:"";position:absolute;width:760px;height:760px;left:50%;top:-420px;transform:translateX(-50%);border-radius:50%;background:radial-gradient(closest-side,rgba(212,64,122,.38),transparent)}
+.final::before{content:"";position:absolute;width:760px;height:760px;left:50%;top:-420px;transform:translateX(-50%);border-radius:50%;background:radial-gradient(closest-side,rgba(20,149,138,.38),transparent)}
 .final .wrap{position:relative}
 .final h2{margin:0 auto;max-width:14ch}
 .final .sub{margin:16px auto 0}
@@ -437,7 +437,7 @@ footer a{color:rgba(255,255,255,.8);text-decoration:underline;text-underline-off
 @media (min-width:860px){footer{padding-bottom:34px}}
 
 /* barra fixa do celular */
-.dock{position:fixed;z-index:75;left:12px;right:12px;bottom:calc(12px + var(--sab));display:flex;gap:8px;padding:7px;border-radius:999px;background:rgba(255,255,255,.8);backdrop-filter:saturate(180%) blur(20px);-webkit-backdrop-filter:saturate(180%) blur(20px);box-shadow:0 0 0 1px var(--line),0 18px 44px rgba(23,17,28,.2);transform:translateY(160%);transition:transform .6s var(--ease)}
+.dock{position:fixed;z-index:75;left:12px;right:12px;bottom:calc(12px + var(--sab));display:flex;gap:8px;padding:7px;border-radius:999px;background:rgba(255,255,255,.8);backdrop-filter:saturate(180%) blur(20px);-webkit-backdrop-filter:saturate(180%) blur(20px);box-shadow:0 0 0 1px var(--line),0 18px 44px rgba(16,25,29,.2);transform:translateY(160%);transition:transform .6s var(--ease)}
 .dock.show{transform:none}
 .dock .btn{flex:1;min-height:50px;font-size:15.5px}
 .dock .dw{flex:none;width:50px;height:50px;border-radius:50%;display:grid;place-items:center;background:var(--wa);color:#fff}
@@ -448,7 +448,7 @@ footer a{color:rgba(255,255,255,.8);text-decoration:underline;text-underline-off
 /* ===== v4 ===== */
 .sr{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap}
 /* capítulo */
-.chap{position:fixed;z-index:72;top:70px;left:50%;display:inline-flex;align-items:center;gap:8px;height:32px;padding:0 14px 0 6px;border-radius:999px;background:rgba(23,17,28,.86);backdrop-filter:blur(14px);-webkit-backdrop-filter:blur(14px);color:#fff;font-size:13px;font-weight:600;letter-spacing:-.01em;transform:translate(-50%,-12px) scale(.96);opacity:0;pointer-events:none;transition:opacity .45s var(--ease),transform .55s var(--spring)}
+.chap{position:fixed;z-index:72;top:70px;left:50%;display:inline-flex;align-items:center;gap:8px;height:32px;padding:0 14px 0 6px;border-radius:999px;background:rgba(16,25,29,.86);backdrop-filter:blur(14px);-webkit-backdrop-filter:blur(14px);color:#fff;font-size:13px;font-weight:600;letter-spacing:-.01em;transform:translate(-50%,-12px) scale(.96);opacity:0;pointer-events:none;transition:opacity .45s var(--ease),transform .55s var(--spring)}
 .chap.show{opacity:1;transform:translate(-50%,0)}
 .chap b{display:grid;place-items:center;min-width:38px;height:22px;padding:0 7px;border-radius:999px;background:var(--ac);font-size:11.5px;font-variant-numeric:tabular-nums}
 /* prazo */
@@ -484,18 +484,18 @@ footer a{color:rgba(255,255,255,.8);text-decoration:underline;text-underline-off
 .sim-q{font-size:16px;font-weight:600;letter-spacing:-.01em}
 .seg{display:flex;flex-wrap:wrap;gap:8px;margin-top:12px}
 .seg button{height:44px;padding:0 16px;border-radius:999px;font-size:14.5px;font-weight:600;color:var(--ink-2);background:var(--g1);transition:background .3s var(--ease),color .3s,box-shadow .3s}
-.seg button[aria-checked="true"]{background:var(--ink);color:#fff;box-shadow:0 8px 18px rgba(23,17,28,.18)}
+.seg button[aria-checked="true"]{background:var(--ink);color:#fff;box-shadow:0 8px 18px rgba(16,25,29,.18)}
 .sim-in{margin-top:22px}
 .sim-lb{display:flex;justify-content:space-between;align-items:baseline;gap:12px;font-size:14.5px;color:var(--ink-2)}
 .sim-lb b{white-space:nowrap;font-size:18px;color:var(--ink);font-variant-numeric:tabular-nums;letter-spacing:-.02em}
 input[type=range]{-webkit-appearance:none;appearance:none;width:100%;height:36px;background:transparent;margin-top:6px;--f:30%}
 input[type=range]::-webkit-slider-runnable-track{height:6px;border-radius:3px;background:linear-gradient(90deg,var(--ac) var(--f),var(--g2) var(--f))}
 input[type=range]::-moz-range-track{height:6px;border-radius:3px;background:linear-gradient(90deg,var(--ac) var(--f),var(--g2) var(--f))}
-input[type=range]::-webkit-slider-thumb{-webkit-appearance:none;width:28px;height:28px;margin-top:-11px;border-radius:50%;background:#fff;box-shadow:0 0 0 1px var(--line-2),0 4px 12px rgba(23,17,28,.22)}
-input[type=range]::-moz-range-thumb{width:28px;height:28px;border:0;border-radius:50%;background:#fff;box-shadow:0 0 0 1px var(--line-2),0 4px 12px rgba(23,17,28,.22)}
+input[type=range]::-webkit-slider-thumb{-webkit-appearance:none;width:28px;height:28px;margin-top:-11px;border-radius:50%;background:#fff;box-shadow:0 0 0 1px var(--line-2),0 4px 12px rgba(16,25,29,.22)}
+input[type=range]::-moz-range-thumb{width:28px;height:28px;border:0;border-radius:50%;background:#fff;box-shadow:0 0 0 1px var(--line-2),0 4px 12px rgba(16,25,29,.22)}
 .sim-ends{display:flex;justify-content:space-between;font-size:12px;color:var(--ink-3)}
 .sim-out{position:relative;margin-top:22px;border-radius:24px;padding:20px;background:var(--night);color:#fff;overflow:hidden;display:grid;grid-template-columns:1fr;gap:12px}
-.sim-out::before{content:"";position:absolute;width:300px;height:300px;right:-120px;top:-150px;border-radius:50%;background:radial-gradient(closest-side,rgba(212,64,122,.5),transparent)}
+.sim-out::before{content:"";position:absolute;width:300px;height:300px;right:-120px;top:-150px;border-radius:50%;background:radial-gradient(closest-side,rgba(20,149,138,.5),transparent)}
 .sim-out>*{position:relative}
 .sim-out small{display:block;font-size:13px;color:rgba(255,255,255,.6)}
 .so-m b{font-size:20px;font-weight:600;letter-spacing:-.02em;font-variant-numeric:tabular-nums}
@@ -508,7 +508,7 @@ input[type=range]::-moz-range-thumb{width:28px;height:28px;border:0;border-radiu
 .chat.mini{margin-top:14px;max-width:400px}
 .chat.mini .chat-h{padding:12px 14px}
 .chat.mini .chat-b{height:340px}
-.m.file{display:flex;align-items:center;gap:11px;width:250px;max-width:86%;padding:10px 12px;background:var(--white);color:var(--ink);box-shadow:0 0 0 1px var(--line),0 4px 12px rgba(23,17,28,.06);border-bottom-right-radius:6px}
+.m.file{display:flex;align-items:center;gap:11px;width:250px;max-width:86%;padding:10px 12px;background:var(--white);color:var(--ink);box-shadow:0 0 0 1px var(--line),0 4px 12px rgba(16,25,29,.06);border-bottom-right-radius:6px}
 .m.file .fi{flex:none;width:38px;height:38px;border-radius:11px;display:grid;place-items:center;background:var(--ac-l);color:var(--ac);transition:background .3s,color .3s}
 .m.file .fi svg{width:18px;height:18px}
 .m.file .fm{flex:1;min-width:0}
@@ -549,7 +549,7 @@ input[type=range]::-moz-range-thumb{width:28px;height:28px;border:0;border-radiu
 }
 
 /* ===== hero v7 ===== */
-.hero{padding:22px 0 56px;background:radial-gradient(90% 55% at 100% 0%,rgba(212,64,122,.13),rgba(212,64,122,0) 65%),radial-gradient(60% 40% at 0% 30%,rgba(180,35,90,.05),transparent 70%),var(--white)}
+.hero{padding:22px 0 56px;background:radial-gradient(90% 55% at 100% 0%,rgba(20,149,138,.13),rgba(20,149,138,0) 65%),radial-gradient(60% 40% at 0% 30%,rgba(15,118,110,.05),transparent 70%),var(--white)}
 .hook{display:inline-flex;align-items:center;gap:10px;font-size:16px;font-weight:600;letter-spacing:-.01em;color:var(--ink)}
 .hk-i{display:grid;place-items:center;width:30px;height:30px;border-radius:50%;background:var(--ac-l);color:var(--ac)}
 .hk-i svg{width:15px;height:15px;animation:beat 2.4s ease-in-out infinite}
@@ -559,8 +559,8 @@ input[type=range]::-moz-range-thumb{width:28px;height:28px;border:0;border-radiu
 @keyframes hl{to{background-size:100% 100%}}
 .hero .sub{font-size:17px;margin-top:14px;max-width:38ch}
 .qrow.hq{margin-top:12px}
-.vcard{position:relative;margin-top:18px;border-radius:26px;padding:18px 18px 16px;background:var(--night);color:#fff;overflow:hidden;box-shadow:0 22px 50px rgba(23,17,28,.22);max-width:460px}
-.vcard::before{content:"";position:absolute;width:300px;height:300px;right:-110px;top:-160px;border-radius:50%;background:radial-gradient(closest-side,rgba(212,64,122,.55),transparent)}
+.vcard{position:relative;margin-top:18px;border-radius:26px;padding:18px 18px 16px;background:var(--night);color:#fff;overflow:hidden;box-shadow:0 22px 50px rgba(16,25,29,.22);max-width:460px}
+.vcard::before{content:"";position:absolute;width:300px;height:300px;right:-110px;top:-160px;border-radius:50%;background:radial-gradient(closest-side,rgba(20,149,138,.55),transparent)}
 .vcard>*{position:relative}
 .vc-top{display:flex;justify-content:space-between;align-items:flex-start;gap:12px}
 .vc-top small{display:block;font-size:13px;color:rgba(255,255,255,.62)}
@@ -588,10 +588,10 @@ input[type=range]::-moz-range-thumb{width:28px;height:28px;border:0;border-radiu
 .hero .sub{margin-top:12px;font-size:17px;max-width:30ch}
 .stage{position:relative;height:330px;margin:6px calc(var(--pad)*-1) 0;isolation:isolate}
 .halo{position:absolute;right:-60px;bottom:-40px;width:380px;height:380px;z-index:-1}
-.halo i{position:absolute;inset:0;border-radius:50%;border:1px solid rgba(180,35,90,.12)}
-.halo i:nth-child(1){background:radial-gradient(closest-side,rgba(212,64,122,.22),rgba(212,64,122,.06) 60%,transparent);border:0;animation:breathe 6s ease-in-out infinite}
+.halo i{position:absolute;inset:0;border-radius:50%;border:1px solid rgba(15,118,110,.12)}
+.halo i:nth-child(1){background:radial-gradient(closest-side,rgba(20,149,138,.22),rgba(20,149,138,.06) 60%,transparent);border:0;animation:breathe 6s ease-in-out infinite}
 .halo i:nth-child(2){inset:40px}
-.halo i:nth-child(3){inset:-40px;border-style:dashed;border-color:rgba(180,35,90,.1);animation:spin 60s linear infinite}
+.halo i:nth-child(3){inset:-40px;border-style:dashed;border-color:rgba(15,118,110,.1);animation:spin 60s linear infinite}
 @keyframes breathe{0%,100%{transform:scale(1)}50%{transform:scale(1.06)}}
 @keyframes spin{to{transform:rotate(360deg)}}
 .por{position:absolute;right:-34px;bottom:0;height:100%;width:auto;-webkit-mask:linear-gradient(180deg,#000 78%,transparent);mask:linear-gradient(180deg,#000 78%,transparent);animation:por 1.1s .1s var(--ease) both;will-change:transform}
@@ -604,7 +604,7 @@ input[type=range]::-moz-range-thumb{width:28px;height:28px;border:0;border-radiu
 .fc .fi svg{width:14px;height:14px}
 .fc .fi.wa{background:#E3F6EA;color:var(--wa)}
 .fc .fi.wa svg{width:16px;height:16px}
-.f-val{top:8px;flex-direction:column;align-items:flex-start;gap:0;width:196px;padding:14px 15px 13px;background:rgba(20,16,26,.9);color:#fff;box-shadow:0 20px 44px rgba(23,17,28,.3);animation-delay:.35s}
+.f-val{top:8px;flex-direction:column;align-items:flex-start;gap:0;width:196px;padding:14px 15px 13px;background:rgba(12,23,27,.9);color:#fff;box-shadow:0 20px 44px rgba(16,25,29,.3);animation-delay:.35s}
 .f-val small{font-size:11.5px;font-weight:500;color:rgba(255,255,255,.62)}
 .f-val strong{font-size:34px;font-weight:600;letter-spacing:-.05em;line-height:1.05;margin-top:2px;font-variant-numeric:tabular-nums}
 .f-val .vc-m{display:grid;grid-template-columns:repeat(4,1fr);gap:4px;width:100%;margin-top:10px}
@@ -653,12 +653,12 @@ h2 .soft>span{--fill:0%;background:linear-gradient(90deg,var(--ink) var(--fill),
 .ph{transform-origin:50% 100%;will-change:rotate,scale}
 #quem::before{translate:0 calc(var(--sy,0)*260px)}
 /* simulador: brilho ao mudar */
-.sim-out.pulse::after{content:"";position:absolute;inset:0;border-radius:inherit;box-shadow:inset 0 0 0 2px rgba(240,122,166,.7);animation:pls .9s var(--ease) forwards;pointer-events:none}
-@keyframes pls{from{opacity:1}to{opacity:0;box-shadow:inset 0 0 0 14px rgba(240,122,166,0)}}
+.sim-out.pulse::after{content:"";position:absolute;inset:0;border-radius:inherit;box-shadow:inset 0 0 0 2px rgba(94,211,196,.7);animation:pls .9s var(--ease) forwards;pointer-events:none}
+@keyframes pls{from{opacity:1}to{opacity:0;box-shadow:inset 0 0 0 14px rgba(94,211,196,0)}}
 /* resultado “pode ter direito”: anel de luz */
 .pv-v{position:relative;overflow:hidden}
-.pv-v.sim::after{content:"";position:absolute;left:50%;top:50%;width:40px;height:40px;border-radius:50%;translate:-50% -50%;box-shadow:0 0 0 0 rgba(212,64,122,.35);animation:ring 1.4s .2s var(--ease) both;pointer-events:none}
-@keyframes ring{from{box-shadow:0 0 0 0 rgba(212,64,122,.35);opacity:1}to{box-shadow:0 0 0 420px rgba(212,64,122,0);opacity:0}}
+.pv-v.sim::after{content:"";position:absolute;left:50%;top:50%;width:40px;height:40px;border-radius:50%;translate:-50% -50%;box-shadow:0 0 0 0 rgba(20,149,138,.35);animation:ring 1.4s .2s var(--ease) both;pointer-events:none}
+@keyframes ring{from{box-shadow:0 0 0 0 rgba(20,149,138,.35);opacity:1}to{box-shadow:0 0 0 420px rgba(20,149,138,0);opacity:0}}
 .pv-v.sim .pv-b{animation:pop .6s .3s var(--spring) both}
 /* passos: cada cartão entra deslizando */
 .ev .card,.ev .chat.mini{opacity:0;translate:28px 0;transition:opacity .8s var(--ease),translate .8s var(--ease)}
@@ -701,6 +701,17 @@ h2 .soft>span{--fill:0%;background:linear-gradient(90deg,var(--ink) var(--fill),
 .at-res.full .ring .bg{stroke:rgba(255,255,255,.12)}
 .pz-law{font-size:12.5px;color:var(--ink-3);margin-top:12px}
 @media (min-width:900px){.at{grid-template-columns:1fr 1fr;align-items:start;gap:34px}.at-doc{padding:30px 28px;font-size:15px}}
+
+.causes{margin-top:24px}
+.cz-t{font-size:15px;font-weight:600;color:var(--ink-2)}
+.cz-g{display:grid;gap:10px;margin-top:12px}
+.cz{display:grid;grid-template-columns:auto 1fr;gap:2px 12px;align-items:center;padding:14px 16px;border-radius:20px;background:var(--white);box-shadow:0 0 0 1px var(--line),var(--sh-1)}
+.cz-i{grid-row:1/3;width:42px;height:42px;border-radius:13px;display:grid;place-items:center;background:var(--ac-l);color:var(--ac)}
+.cz-i svg{width:21px;height:21px}
+.cz b{font-size:16px;font-weight:600;letter-spacing:-.01em}
+.cz small{font-size:13.5px;color:var(--ink-3)}
+.cz-s{font-size:12px;color:var(--ink-3);margin-top:10px}
+@media (min-width:860px){.cz-g{grid-template-columns:repeat(3,1fr)}}
 @media (prefers-reduced-motion:reduce){
   *,*::before,*::after{animation:none!important;transition:none!important}
   .rv,.link .q{opacity:1!important;transform:none!important;filter:none!important}
@@ -756,7 +767,7 @@ h2 .soft>span{--fill:0%;background:linear-gradient(90deg,var(--ink) var(--fill),
         <a class="btn btn-s" data-wa href="#" target="_blank" rel="noopener"><svg class="wa-i" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M20 3.9A11.8 11.8 0 0 0 1.6 18.2L0 24l6-1.6A11.8 11.8 0 0 0 20 3.9zm-8 18.2a9.9 9.9 0 0 1-5-1.4l-.4-.2-3.6 1 1-3.5-.2-.4A9.9 9.9 0 1 1 12 22.1zm5.4-7.4c-.3-.1-1.8-.9-2-1s-.5-.1-.7.1-.8 1-1 1.2-.3.2-.6.1a8 8 0 0 1-4-3.5c-.3-.5.3-.5.9-1.6.1-.2 0-.4 0-.5l-.9-2.2c-.2-.6-.5-.5-.7-.5h-.6a1.2 1.2 0 0 0-.8.4 3.5 3.5 0 0 0-1.1 2.6 6 6 0 0 0 1.3 3.2 13.8 13.8 0 0 0 5.3 4.7c2 .8 2.7.9 3.7.7a3.1 3.1 0 0 0 2-1.4 2.5 2.5 0 0 0 .2-1.4c-.1-.2-.3-.3-.6-.4z"/></svg>Falar no WhatsApp</a>
       </div>
       <div class="quick"><p>Vale para quem…</p>
-      <div class="qrow hq"><button class="qchip" data-tab="clt"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="7" width="18" height="13" rx="2"/><path d="M9 7V5a2 2 0 0 1 2-2h2a2 2 0 0 1 2 2v2"/></svg>tem carteira assinada</button><button class="qchip" data-tab="mei"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 9l1.5-5h15L21 9M4 9v11h16V9M3 9h18M9 20v-6h6v6"/></svg>é MEI ou autônomo</button><button class="qchip" data-tab="acid"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3l9 16H3z"/><path d="M12 10v4M12 17h.01"/></svg>sofreu um acidente</button><button class="qchip" data-tab="des"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 8v13H3V8M1 3h22v5H1zM10 12h4"/></svg>está desempregado</button></div>
+      <div class="qrow hq"><button class="qchip" data-tab="clt"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="7" width="18" height="13" rx="2"/><path d="M9 7V5a2 2 0 0 1 2-2h2a2 2 0 0 1 2 2v2"/></svg>tem carteira assinada</button><button class="qchip" data-tab="mei"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 9l1.5-5h15L21 9M4 9v11h16V9M3 9h18M9 20v-6h6v6"/></svg>é MEI ou autônomo</button><button class="qchip" data-tab="acid"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3l9 16H3z"/><path d="M12 10v4M12 17h.01"/></svg>sofreu um acidente</button><button class="qchip" data-tab="des"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 8v13H3V8M1 3h22v5H1zM10 12h4"/></svg>está sem trabalho</button></div>
       </div>
     </div>
   </div>
@@ -768,9 +779,18 @@ h2 .soft>span{--fill:0%;background:linear-gradient(90deg,var(--ink) var(--fill),
 <section class="sec g1" id="situacoes" data-ch="A sua situação">
   <div class="wrap">
     <p class="eyebrow rv"><i></i>A sua situação</p>
-    <h2 class="rv"><span class="ln"><span>Toque na sua situação.</span></span><span class="ln soft"><span>Veja como funciona.</span></span></h2>
+    <h2 class="rv"><span class="ln"><span>Isso acontece com muita gente.</span></span><span class="ln soft"><span>Veja a sua situação.</span></span></h2>
+    <div class="causes rv">
+      <p class="cz-t">O que mais afasta as pessoas do trabalho, segundo o INSS:</p>
+      <div class="cz-g">
+        <div class="cz"><span class="cz-i"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><path d="M12 2v20M8 5h8M7 9h10M8 13h8M9 17h6"/></svg></span><b>Coluna, ossos e articulações</b><small>Hérnia de disco, tendinite, dores crônicas</small></div>
+        <div class="cz"><span class="cz-i"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><path d="M14 4l6 6-10 10H4v-6z"/><path d="M12 6l6 6"/></svg></span><b>Fraturas e lesões</b><small>Quedas, acidentes de trânsito, cirurgias</small></div>
+        <div class="cz"><span class="cz-i"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><path d="M9.5 3a4.5 4.5 0 0 0-4.4 5.4A4 4 0 0 0 6 16h1v4h6v-3h2a3 3 0 0 0 3-3v-2l2-1-2-3a6 6 0 0 0-8.5-5z"/></svg></span><b>Saúde mental</b><small>Ansiedade, depressão, esgotamento</small></div>
+      </div>
+      <p class="cz-s">Principais causas de afastamento entre os auxílios concedidos em 2025.</p>
+    </div>
     <div class="tabs" role="tablist" aria-label="Situações">
-      <button class="tab" role="tab" data-tab="clt"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="7" width="18" height="13" rx="2"/><path d="M9 7V5a2 2 0 0 1 2-2h2a2 2 0 0 1 2 2v2"/></svg>Tenho carteira</button><button class="tab" role="tab" data-tab="mei"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 9l1.5-5h15L21 9M4 9v11h16V9M3 9h18M9 20v-6h6v6"/></svg>Sou MEI ou autônomo</button><button class="tab" role="tab" data-tab="acid"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3l9 16H3z"/><path d="M12 10v4M12 17h.01"/></svg>Sofri um acidente</button><button class="tab" role="tab" data-tab="grave"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20.8 5.6a5 5 0 0 0-7.1 0L12 7.3l-1.7-1.7a5 5 0 1 0-7.1 7.1L12 21.5l8.8-8.8a5 5 0 0 0 0-7.1z"/></svg>Doença grave</button><button class="tab" role="tab" data-tab="des"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 8v13H3V8M1 3h22v5H1zM10 12h4"/></svg>Estou desempregado</button><button class="tab" role="tab" data-tab="neg"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M8 12h8"/></svg>Foi negado</button>
+      <button class="tab" role="tab" data-tab="clt"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="7" width="18" height="13" rx="2"/><path d="M9 7V5a2 2 0 0 1 2-2h2a2 2 0 0 1 2 2v2"/></svg>Tenho carteira</button><button class="tab" role="tab" data-tab="mei"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 9l1.5-5h15L21 9M4 9v11h16V9M3 9h18M9 20v-6h6v6"/></svg>Sou MEI ou autônomo</button><button class="tab" role="tab" data-tab="acid"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3l9 16H3z"/><path d="M12 10v4M12 17h.01"/></svg>Sofri um acidente</button><button class="tab" role="tab" data-tab="grave"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20.8 5.6a5 5 0 0 0-7.1 0L12 7.3l-1.7-1.7a5 5 0 1 0-7.1 7.1L12 21.5l8.8-8.8a5 5 0 0 0 0-7.1z"/></svg>Doença grave</button><button class="tab" role="tab" data-tab="des"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 8v13H3V8M1 3h22v5H1zM10 12h4"/></svg>Estou sem trabalho</button><button class="tab" role="tab" data-tab="neg"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M8 12h8"/></svg>Foi negado</button>
     </div>
     <div class="sit">
       <div><div class="chat rv" id="sitChat">
@@ -826,9 +846,9 @@ h2 .soft>span{--fill:0%;background:linear-gradient(90deg,var(--ink) var(--fill),
     <div class="sim rv">
       <p class="sim-q">Como é o seu trabalho?</p>
       <div class="seg" role="radiogroup" aria-label="Tipo de trabalho">
-        <button role="radio" data-k="clt" aria-checked="true">Carteira assinada</button><button role="radio" data-k="mei" aria-checked="false">MEI ou autônomo</button><button role="radio" data-k="des" aria-checked="false">Desempregado</button>
+        <button role="radio" data-k="clt" aria-checked="true">Carteira assinada</button><button role="radio" data-k="mei" aria-checked="false">MEI</button><button role="radio" data-k="aut" aria-checked="false">Autônomo</button><button role="radio" data-k="des" aria-checked="false">Sem trabalho</button>
       </div>
-      <div class="sim-in">
+      <div class="sim-in" id="simSal">
         <div class="sim-lb"><span id="sLbl">Seu salário por mês</span><b id="sVal">R$ 2.500</b></div>
         <input type="range" id="sRange" min="1600" max="8475.55" step="25" value="2500" aria-label="Valor mensal">
         <div class="sim-ends"><span>R$ 1.621</span><span>R$ 8.475,55</span></div>
@@ -937,7 +957,7 @@ h2 .soft>span{--fill:0%;background:linear-gradient(90deg,var(--ink) var(--fill),
       <details><summary>Vou precisar passar por perícia?<i></i></summary><p>Na maioria dos casos, não. Pelo Atestmed, a Perícia Médica Federal analisa o atestado e os documentos. Se eles não forem suficientes, o INSS pode chamar para uma perícia presencial.</p></details>
       <details><summary>Quanto tempo o benefício dura?<i></i></summary><p>O tempo que o atestado indicar e a perícia aceitar. Pela regra atual do INSS, os benefícios concedidos só pela análise de documentos podem somar até 90 dias.</p></details>
       <details><summary>E se eu precisar de mais tempo?<i></i></summary><p>Dá para pedir prorrogação nos 15 dias antes do fim do benefício. Nesse caso, a perícia é presencial. Eu acompanho as datas e te aviso na hora certa.</p></details>
-      <details><summary>Quem tem carteira recebe desde o primeiro dia?<i></i></summary><p>Não. Para quem tem carteira assinada, os 15 primeiros dias são pagos pela empresa, e o INSS paga a partir do 16º dia. Para MEI, autônomo e desempregado, o INSS paga desde o início do afastamento, se o pedido for feito em até 30 dias.</p></details>
+      <details><summary>Quem tem carteira recebe desde o primeiro dia?<i></i></summary><p>Não. Para quem tem carteira assinada, os 15 primeiros dias são pagos pela empresa, e o INSS paga a partir do 16º dia. Para MEI, autônomo e quem está sem trabalho, o INSS paga desde o início do afastamento, se o pedido for feito em até 30 dias.</p></details>
       <details><summary>Posso trabalhar enquanto recebo?<i></i></summary><p>Não. O auxílio-doença é para quem está sem condições de trabalhar. Se você voltar a trabalhar, o benefício é cancelado a partir do retorno.</p></details>
       <details><summary>A doença começou antes de eu contribuir. Tenho direito?<i></i></summary><p>Em regra, não. A lei não dá o benefício para doença que já existia antes de você começar a contribuir, a não ser que ela tenha piorado depois e seja essa piora que te impede de trabalhar.</p></details>
       <details><summary>Já pedi e o INSS negou. Ainda dá?<i></i></summary><p>Muitas vezes, sim. A carta do INSS traz o motivo, e muitas vezes é um detalhe no atestado ou nos documentos. Dá para recorrer em até 30 dias da ciência da decisão. Me mande a carta que eu vejo.</p></details>
@@ -1078,10 +1098,10 @@ function autoplay(chat,getMsgs){
 /* situações */
 const SIT={
  clt:{c:[['me','Tenho carteira assinada e o médico me deu 30 dias de atestado. Quem me paga?'],['th','Os **15 primeiros dias quem paga é a empresa**.'],['th','A partir do 16º dia, quem paga é o INSS, pelo auxílio-doença. Dá para pedir só com o atestado, pelo Atestmed.']],h:'Carteira assinada',l:['A empresa paga os 15 primeiros dias','O INSS paga a partir do 16º dia','Em regra, precisa de 12 contribuições (acidente e doença grave dispensam)'],pre:{trab:'clt'}},
- mei:{c:[['me','Sou MEI e vou ficar 40 dias parado por causa de uma cirurgia. Tenho direito?'],['th','Pode ter, sim. Para MEI e autônomo, **o INSS paga desde o início do afastamento**, se o pedido for feito em até 30 dias.'],['th','A regra é ter pelo menos 12 contribuições e estar com o INSS em dia.']],h:'MEI ou autônomo',l:['O INSS paga desde o início do afastamento','Peça em até 30 dias para não perder dias','Em regra, precisa de 12 contribuições'],pre:{trab:'mei'}},
- acid:{c:[['me','Quebrei o braço numa queda de moto e só tenho 5 meses de carteira. Perdi o direito?'],['th','Não necessariamente. Em caso de **acidente, a lei não exige as 12 contribuições**.'],['th','Basta estar coberto pelo INSS na data do acidente e ter mais de 15 dias de afastamento no atestado.']],h:'Acidente',l:['Acidente de qualquer tipo dispensa as 12 contribuições','O afastamento precisa ser maior que 15 dias','Se foi acidente de trabalho, pode haver estabilidade no emprego'],pre:{mot:'acid'}},
+ mei:{c:[['me','Sou MEI e vou ficar 40 dias sem trabalhar por causa de uma cirurgia. Tenho direito?'],['th','Pode ter, sim. Para MEI e autônomo, **o INSS paga desde o início do afastamento**, se o pedido for feito em até 30 dias.'],['th','A regra é ter pelo menos 12 contribuições e estar com o INSS em dia.']],h:'MEI ou autônomo',l:['O INSS paga desde o início do afastamento','Peça em até 30 dias para não perder dias','Em regra, precisa de 12 contribuições'],pre:{trab:'mei'}},
+ acid:{c:[['me','Quebrei o braço numa queda de moto e só tenho 5 meses de carteira. Perdi o direito?'],['th','Não necessariamente. Em caso de **acidente, a lei não exige as 12 contribuições**.'],['th','Basta ter a proteção do INSS na data do acidente e ter mais de 15 dias de afastamento no atestado.']],h:'Acidente',l:['Acidente de qualquer tipo dispensa as 12 contribuições','O afastamento precisa ser maior que 15 dias','Se foi acidente de trabalho, pode haver estabilidade no emprego'],pre:{mot:'acid'}},
  grave:{c:[['me','Descobri um câncer e comecei a pagar o INSS há pouco tempo. Posso receber?'],['th','Algumas doenças graves **dispensam as 12 contribuições**: câncer, AVC e problema grave no coração estão na lista oficial.'],['th','A doença precisa ter começado depois que você passou a contribuir. Eu confiro isso com o seu laudo.']],h:'Doença grave',l:['A lista oficial dispensa as 12 contribuições','Inclui câncer, AVC e gestação de alto risco, entre outras','A doença precisa ter começado depois de você contribuir'],pre:{mot:'grave'}},
- des:{c:[['me','Fui demitido há 6 meses e agora fiquei doente. Ainda tenho direito?'],['th','Pode ter. Depois que você para de contribuir, o INSS continua te protegendo por um tempo: é o **período de graça**.'],['th','Em regra são 12 meses, e pode chegar a 24 ou 36.']],h:'Desempregado',l:['A proteção do INSS continua por 12 meses, em regra','Pode chegar a 24 ou 36 meses em alguns casos','O INSS paga desde o início do afastamento'],pre:{trab:'des'}},
+ des:{c:[['me','Fui demitida há 6 meses e agora fiquei doente. Ainda tenho direito?'],['th','Pode ter. Depois que você para de contribuir, o INSS continua te protegendo por um tempo: é o **período de graça**.'],['th','Em regra são 12 meses, e pode chegar a 24 ou 36.']],h:'Sem trabalho',l:['A proteção do INSS continua por 12 meses, em regra','Pode chegar a 24 ou 36 meses em alguns casos','O INSS paga desde o início do afastamento'],pre:{trab:'des'}},
  neg:{c:[['me','Mandei meu atestado pelo Meu INSS e foi negado. E agora?'],['th','A carta do INSS traz o motivo. Muitas vezes é **um detalhe no atestado** ou nos documentos.'],['th','Dá para recorrer em até 30 dias da decisão. Me mande a carta que eu vejo o melhor caminho.']],h:'Pedido negado',l:['Recurso em até 30 dias da decisão','Muitas negativas são por detalhe no atestado','Eu vejo o motivo na carta do INSS'],pre:{ped:'neg'}}
 };
 const sitChat=document.getElementById('sitChat'),facts=document.getElementById('facts'),tabs=[...document.querySelectorAll('.tab')];
@@ -1124,16 +1144,17 @@ const TETO=8475.55,SM=1621;
 let simK='clt',shown=0,anim=0;
 function tween(to){cancelAnimationFrame(anim);const from=shown,t0=performance.now(),d=RM?0:650;const f=t=>{const k=d?Math.min(1,(t-t0)/d):1,e=1-Math.pow(1-k,3);shown=from+(to-from)*e;sTot.textContent=brl(Math.round(shown));if(k<1)anim=requestAnimationFrame(f)};anim=requestAnimationFrame(f)}
 function sim(){
-  const sal=Math.min(TETO,Math.max(SM,+sR.value)),dias=+dR.value;
+  const mei=simK==='mei';document.getElementById('simSal').hidden=mei;
+  const sal=mei?SM:Math.min(TETO,Math.max(SM,+sR.value)),dias=+dR.value;
   sVal.textContent=brl(Math.round(sal));dVal.textContent=dias+' dias';
   sR.style.setProperty('--f',((+sR.value-1600)/(TETO-1600)*100)+'%');dR.style.setProperty('--f',((dias-16)/(90-16)*100)+'%');
-  sLbl.textContent=simK==='clt'?'Seu salário por mês':simK==='mei'?'Quanto você contribui por mês':'Quanto você contribuía por mês';
+  sLbl.textContent=simK==='clt'?'Seu salário por mês':simK==='aut'?'Quanto você contribui por mês':'Quanto você contribuía por mês';
   const mo=Math.max(SM,Math.round(sal*.91*100)/100);
   const pagos=simK==='clt'?Math.max(0,dias-15):dias;
   sMo.textContent=brl(Math.round(mo));
   sTotL.textContent='Pago pelo INSS em '+pagos+' dias, aproximadamente';
   tween(Math.round(mo/30*pagos));
-  sNote.textContent=simK==='clt'?'Com carteira assinada, os 15 primeiros dias são pagos pela empresa. O INSS paga 91% da média dos seus salários, a partir do 16º dia.':'O INSS paga 91% da média das suas contribuições, desde o início do afastamento, se o pedido for feito em até 30 dias.';
+  sNote.textContent=simK==='clt'?'Com carteira assinada, os 15 primeiros dias são pagos pela empresa. O INSS paga 91% da média dos seus salários, a partir do 16º dia.':mei?'Quem é MEI contribui sobre o salário mínimo, então o benefício é de um salário mínimo por mês: R$ 1.621. O INSS paga desde o início do afastamento, se o pedido for feito em até 30 dias.':'O INSS paga 91% da média das suas contribuições, nunca menos que R$ 1.621, desde o início do afastamento, se o pedido for feito em até 30 dias.';
 }
 segs.forEach(b=>b.onclick=()=>{segs.forEach(x=>x.setAttribute('aria-checked',x===b));simK=b.dataset.k;sim()});
 sR.oninput=sim;dR.oninput=sim;
@@ -1157,7 +1178,7 @@ let A={},H=[],cur='mot',PRE={};
 const Q={
  mot:{t:'O que aconteceu?',o:[['doenca','Fiquei doente','Ou vou fazer uma cirurgia'],['acid','Sofri um acidente','Em casa, na rua, no trânsito…'],['trab','Foi por causa do trabalho','Acidente no trabalho ou doença causada por ele'],['grave','Tenho uma doença grave','Câncer, AVC, problema grave no coração…']]},
  dias:{t:'Quantos dias de afastamento o médico indicou?',h:'O auxílio-doença é para afastamentos de mais de 15 dias seguidos.',o:[['d15','Até 15 dias'],['d60','De 16 a 60 dias'],['d90','De 61 a 90 dias'],['d91','Mais de 90 dias'],['dns','Ainda não tenho atestado']]},
- trab:{t:'Como é o seu trabalho?',h:'Escolha a opção mais parecida. Se tiver dúvida, marque “Não sei dizer”.',o:[['clt','Carteira assinada em empresa'],['dom','Empregado doméstico','Com carteira assinada, em casa de família'],['mei','MEI ou autônomo','Pago o INSS por DAS ou carnê'],['des','Estou desempregado','Já trabalhei ou contribuí antes'],['nada','Nunca contribuí para o INSS'],['ns','Não sei dizer']]},
+ trab:{t:'Como é o seu trabalho?',h:'Escolha a opção mais parecida. Se tiver dúvida, marque “Não sei dizer”.',o:[['clt','Carteira assinada em empresa'],['dom','Trabalho doméstico','Com carteira assinada, em casa de família'],['mei','MEI ou autônomo','Pago o INSS por DAS ou carnê'],['des','Estou sem trabalho','Já trabalhei ou contribuí antes'],['nada','Nunca contribuí para o INSS'],['ns','Não sei dizer']]},
  contr:{t:'Há quanto tempo você contribui para o INSS?',h:'A regra pede 12 contribuições. Acidente e as doenças graves da lista oficial dispensam essa exigência.',o:[['c12','Há mais de 12 meses'],['c0','Há menos de 12 meses'],['cns','Não sei']]},
  parou:{t:'Há quanto tempo você parou de contribuir?',h:'Depois que você para de contribuir, o INSS continua te protegendo por um tempo: em regra 12 meses, podendo chegar a 24 ou 36.',o:[['p12','Até 12 meses'],['p24','Entre 1 e 2 anos'],['p36','Mais de 2 anos'],['pns','Não lembro']]},
  atest:{t:'O seu atestado tem CID, dias de afastamento, data, assinatura e CRM?',h:'São os itens que o INSS confere no Atestmed. Se faltar algum, o pedido pode ser negado.',o:[['as','Sim, tem tudo'],['af','Acho que falta alguma coisa'],['ans','Não sei']]},
@@ -1214,11 +1235,11 @@ function evaluate(){
   else R.push(['ok','Afastamento maior que 15 dias',A.dias==='d60'?'Entre 16 e 60 dias: dentro do que o Atestmed analisa.':'Entre 61 e 90 dias: dentro do limite atual do Atestmed.']);
   // ligação com o INSS
   switch(A.trab){
-    case 'clt':R.push(['ok',L,'Com carteira assinada, você está coberto pelo INSS.']);if(A.dias!=='d15')N.push('Com carteira assinada, os 15 primeiros dias são pagos pela empresa. O INSS paga a partir do 16º dia.');break;
-    case 'dom':R.push(['ok',L,'Com carteira assinada, você está coberto pelo INSS.']);break;
-    case 'mei':R.push(['ok',L,'Como MEI ou autônomo, você está coberto se estiver com os pagamentos em dia.']);break;
+    case 'clt':R.push(['ok',L,'Com carteira assinada, você tem a proteção do INSS.']);if(A.dias!=='d15')N.push('Com carteira assinada, os 15 primeiros dias são pagos pela empresa. O INSS paga a partir do 16º dia.');break;
+    case 'dom':R.push(['ok',L,'Com carteira assinada, você tem a proteção do INSS.']);break;
+    case 'mei':R.push(['ok',L,'Como MEI ou autônomo, você tem a proteção do INSS se estiver com os pagamentos em dia.']);break;
     case 'des':
-      if(A.parou==='p12')R.push(['ok',L,'Você parou há até 12 meses. Em regra, ainda está protegido pelo INSS.']);
+      if(A.parou==='p12')R.push(['ok',L,'Você parou há até 12 meses. Em regra, a proteção do INSS continua.']);
       else if(A.parou==='p24'){up('talvez');R.push(['q',L,'Entre 1 e 2 anos, a proteção continua se você tem mais de 10 anos de contribuição ou se o desemprego foi comprovado, por exemplo com o seguro-desemprego.'])}
       else if(A.parou==='p36'){up('talvez');R.push(['q',L,'Depois de 2 anos, a proteção só continua em casos específicos, até 3 anos. Preciso ver o seu histórico no INSS.'])}
       else{up('talvez');R.push(['q',L,'Preciso ver no seu histórico do INSS (o CNIS) quando foi a última contribuição.'])}
@@ -1255,7 +1276,7 @@ function sentences(){
   const S=[];
   const M={doenca:'Fiquei doente e preciso me afastar do trabalho.',acid:'Sofri um acidente e preciso me afastar do trabalho.',trab:'Tive um acidente ou uma doença por causa do meu trabalho.',grave:'Tenho uma doença grave e preciso me afastar do trabalho.'};
   const D={d15:'O médico indicou até 15 dias de afastamento.',d60:'O médico indicou de 16 a 60 dias de afastamento.',d90:'O médico indicou de 61 a 90 dias de afastamento.',d91:'O médico indicou mais de 90 dias de afastamento.',dns:'Ainda não tenho o atestado.'};
-  const T={clt:'Trabalho com carteira assinada.',dom:'Sou empregado doméstico com carteira assinada.',mei:'Sou MEI ou autônomo e pago o INSS.',des:'Estou desempregado.',nada:'Nunca contribuí para o INSS.',ns:'Não sei dizer como fica a minha situação com o INSS.'};
+  const T={clt:'Trabalho com carteira assinada.',dom:'Faço trabalho doméstico com carteira assinada.',mei:'Sou MEI ou autônomo e pago o INSS.',des:'Estou sem trabalho no momento.',nada:'Nunca contribuí para o INSS.',ns:'Não sei dizer como fica a minha situação com o INSS.'};
   const C={c12:'Contribuo para o INSS há mais de 12 meses.',c0:'Contribuo para o INSS há menos de 12 meses.',cns:'Não sei há quanto tempo contribuo para o INSS.'};
   const P={p12:'Parei de contribuir há até 12 meses.',p24:'Parei de contribuir entre 1 e 2 anos atrás.',p36:'Parei de contribuir há mais de 2 anos.',pns:'Não lembro quando parei de contribuir.'};
   const AT={as:'O meu atestado tem CID, dias de afastamento, data, assinatura e CRM.',af:'Acho que falta alguma coisa no meu atestado.',ans:'Não sei se o meu atestado tem tudo o que o INSS pede.'};
