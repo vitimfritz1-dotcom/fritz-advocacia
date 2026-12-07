@@ -740,6 +740,18 @@ h2 .soft>span{--fill:0%;background:linear-gradient(90deg,var(--ink) var(--fill),
 .go[disabled]{opacity:.45;pointer-events:none}
 .wa-go.soft{background:var(--g1)!important;color:var(--ink)!important;box-shadow:inset 0 0 0 1px var(--line-2)!important}
 .wa-go.soft svg{color:var(--wa)}
+
+/* situações: todas as opções à vista no celular, sem precisar arrastar */
+@media (max-width:859px){
+  .tabs{display:grid;grid-template-columns:1fr 1fr;gap:8px;overflow:visible;margin:12px 0 0;padding:0;-webkit-mask:none;mask:none}
+  .tab{height:auto;min-height:50px;padding:10px 12px;justify-content:flex-start;font-size:14.5px;line-height:1.2;text-align:left;border-radius:16px}
+  .tab svg{flex:none}
+  .qrow.hq{display:grid!important;grid-template-columns:1fr 1fr;gap:8px;margin:0;padding:0;-webkit-mask:none;mask:none}
+  .qrow.hq .qchip{height:auto;min-height:44px;padding:9px 12px 9px 11px;font-size:14px;line-height:1.2;text-align:left;border-radius:14px}
+  .qrow.hq .qchip svg{flex:none}
+}
+@media (min-width:860px){.tabs{flex-wrap:wrap;overflow:visible;margin:26px 0 0;padding:0;-webkit-mask:none;mask:none}}
+.tabs-t{font-size:15px;font-weight:600;color:var(--ink-2);margin-top:26px}
 @media (prefers-reduced-motion:reduce){
   *,*::before,*::after{animation:none!important;transition:none!important}
   .rv,.link .q{opacity:1!important;transform:none!important;filter:none!important}
@@ -817,6 +829,7 @@ h2 .soft>span{--fill:0%;background:linear-gradient(90deg,var(--ink) var(--fill),
       </div>
       
     </div>
+    <p class="tabs-t">Toque na situação mais parecida com a sua:</p>
     <div class="tabs" role="tablist" aria-label="Situações">
       <button class="tab" role="tab" data-tab="clt"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="7" width="18" height="13" rx="2"/><path d="M9 7V5a2 2 0 0 1 2-2h2a2 2 0 0 1 2 2v2"/></svg>Tenho carteira</button><button class="tab" role="tab" data-tab="mei"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 9l1.5-5h15L21 9M4 9v11h16V9M3 9h18M9 20v-6h6v6"/></svg>Sou MEI ou autônomo</button><button class="tab" role="tab" data-tab="acid"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3l9 16H3z"/><path d="M12 10v4M12 17h.01"/></svg>Sofri um acidente</button><button class="tab" role="tab" data-tab="grave"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20.8 5.6a5 5 0 0 0-7.1 0L12 7.3l-1.7-1.7a5 5 0 1 0-7.1 7.1L12 21.5l8.8-8.8a5 5 0 0 0 0-7.1z"/></svg>Doença grave</button><button class="tab" role="tab" data-tab="des"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 8v13H3V8M1 3h22v5H1zM10 12h4"/></svg>Estou sem trabalho</button><button class="tab" role="tab" data-tab="neg"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M8 12h8"/></svg>Foi negado</button>
     </div>
@@ -938,26 +951,7 @@ h2 .soft>span{--fill:0%;background:linear-gradient(90deg,var(--ink) var(--fill),
   </div>
 </section>
 
-<div class="link on-dark"><span class="rail"></span><span class="q">O que eu vou precisar?<i><svg><use href="#dn"/></svg></i></span></div>
-
-<!-- 7 -->
-<section class="sec g1" id="docs" data-ch="Documentos">
-  <div class="wrap">
-    <p class="eyebrow rv"><i></i>Documentos</p>
-    <h2 class="rv"><span class="ln"><span>O que você vai me mandar.</span></span><span class="ln soft"><span>Tudo por foto, pelo celular.</span></span></h2>
-    <div class="d-g">
-      <div class="dbox rv"><h3>Para todos</h3>
-        <button class="dk" aria-pressed="false"><span class="bx"><svg><use href="#ck"/></svg></span><span><b>RG ou CNH e CPF</b></span></button><button class="dk" aria-pressed="false"><span class="bx"><svg><use href="#ck"/></svg></span><span><b>Atestado médico completo</b><small>O mais recente que você tiver</small></span></button><button class="dk" aria-pressed="false"><span class="bx"><svg><use href="#ck"/></svg></span><span><b>Laudos e exames que você tiver</b></span></button>
-      </div>
-      <div class="dbox rv d1"><h3>Conforme o seu caso</h3>
-        <button class="dk" aria-pressed="false"><span class="bx"><svg><use href="#ck"/></svg></span><span><b>Carteira de trabalho ou contracheque</b><small>Para quem tem carteira assinada</small></span></button><button class="dk" aria-pressed="false"><span class="bx"><svg><use href="#ck"/></svg></span><span><b>Comprovantes do DAS ou do carnê</b><small>Para MEI e autônomo</small></span></button><button class="dk" aria-pressed="false"><span class="bx"><svg><use href="#ck"/></svg></span><span><b>Boletim de ocorrência ou CAT</b><small>Em caso de acidente (a CAT é a comunicação de acidente de trabalho)</small></span></button>
-      </div>
-    </div>
-    <div class="d-foot"><span class="meter"><svg viewBox="0 0 24 24"><circle class="bg" cx="12" cy="12" r="10"/><circle class="fg" id="mFg" cx="12" cy="12" r="10"/></svg><span id="dCount">0 de 6</span></span><span>Não precisa ter tudo agora. Eu vejo com você o que dá para usar.</span></div>
-  </div>
-</section>
-
-<div class="link"><span class="rail"></span><span class="q">Agora, o meu caso.<i><svg><use href="#dn"/></svg></i></span></div>
+<div class="link on-dark"><span class="rail"></span><span class="q">Agora, o meu caso.<i><svg><use href="#dn"/></svg></i></span></div>
 
 <!-- 8 -->
 <section class="sec" id="ficha" data-ch="Ficha">
