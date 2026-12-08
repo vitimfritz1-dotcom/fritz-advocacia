@@ -68,10 +68,26 @@ p{margin:0}img{display:block;max-width:100%}
 .hero{padding:clamp(36px,6vw,80px) 0 clamp(56px,8vw,100px)}
 .hero .wrap{display:grid;grid-template-columns:minmax(0,1.08fr) minmax(0,.92fr);gap:52px;align-items:center}
 @media(max-width:900px){.hero .wrap{grid-template-columns:1fr;gap:40px}}
-.hero h1{font-size:clamp(40px,6.6vw,72px);margin:16px 0 20px}
+.hero h1{font-size:clamp(36px,5.6vw,64px);margin:16px 0 20px}
 .pains{display:flex;flex-wrap:wrap;gap:8px;margin:0 0 22px}
 .pains span{font-size:13.5px;padding:7px 12px;border-radius:999px;background:rgba(224,101,107,.08);border:1px solid rgba(224,101,107,.22);color:#F2C1C3}
 .hero .cta{margin-top:28px}
+.rot{display:inline-grid;vertical-align:top;white-space:nowrap}
+.rot>span{grid-area:1/1;opacity:0;transform:translate3d(0,.35em,0);filter:blur(8px);transition:opacity .7s var(--ease),transform .7s var(--ease),filter .7s var(--ease)}
+.rot>span.on{opacity:1;transform:none;filter:none}.rot>span.out{opacity:0;transform:translate3d(0,-.35em,0);filter:blur(8px)}
+.clock b{font-variant-numeric:tabular-nums;color:#fff}
+.tools{display:flex;flex-wrap:wrap;align-items:center;gap:8px;margin-top:26px;padding-top:18px;border-top:1px solid var(--line);font-size:13.5px;color:var(--mute)}
+.tools small{width:100%;font-size:11.5px;letter-spacing:.12em;text-transform:uppercase;color:var(--dim)}
+.tools span{padding:6px 12px;border-radius:9px;background:rgba(255,255,255,.04);border:1px solid var(--line2);color:#E6EAF1;font-weight:600}
+.tools em{font-style:normal;color:#9BE3BD}
+.stage{position:relative;perspective:1200px}
+.halo{position:absolute;inset:8% 10%;border-radius:50%;background:radial-gradient(circle,rgba(124,143,255,.55),transparent 65%);filter:blur(40px);animation:pulse 5s ease-in-out infinite}
+@keyframes pulse{50%{opacity:.55;transform:scale(1.08)}}
+.badge{position:absolute;z-index:4;padding:10px 14px;border-radius:14px;background:rgba(15,20,28,.8);backdrop-filter:blur(12px);-webkit-backdrop-filter:blur(12px);border:1px solid var(--line2);font-size:13px;box-shadow:0 20px 40px -16px #000;animation:bob 6s ease-in-out infinite}
+.badge b{color:#C9D3FF}.b1{left:-6%;top:9%}.b2{right:-4%;bottom:22%;animation-delay:-3s}
+@keyframes bob{50%{transform:translate3d(0,-8px,0)}}
+@media(max-width:520px){.b1{left:0}.b2{right:0}}
+.phone{transform-style:preserve-3d;transition:transform .8s var(--ease)}
 .phone{position:relative;width:min(340px,100%);margin:0 auto;aspect-ratio:9/18.5;border-radius:44px;padding:11px;background:linear-gradient(160deg,#3A414D,#0E1218 40%,#2A303B);box-shadow:0 0 0 1px rgba(255,255,255,.12),0 60px 120px -40px rgba(78,107,255,.65);animation:float 7s ease-in-out infinite}
 @keyframes float{50%{transform:translate3d(0,-10px,0)}}
 .phone::before{content:"";position:absolute;left:50%;top:17px;width:86px;height:24px;margin-left:-43px;border-radius:20px;background:#000;z-index:3}
@@ -92,13 +108,14 @@ p{margin:0}img{display:block;max-width:100%}
 </style>
 <section class="hero" id="topo"><div class="wrap">
  <div>
-  <div class="pains rv"><span>Audiência</span><span>Cliente no WhatsApp</span><span>Prazo</span><span>22h: e o post?</span></div>
-  <h1 class="rv d1">Trabalhou o dia inteiro e <span class="chrome">ainda tem que pensar em post?</span></h1>
+  <div class="pains rv"><span>Audiência</span><span>Cliente no WhatsApp</span><span>Prazo</span><span class="clock">🕙 <b id="clk">22:47</b> · e o post?</span></div>
+  <h1 class="rv d1">Trabalhou o dia inteiro e ainda tem que <span class="rot" id="rot"><span class="chrome on">pensar em post?</span><span class="chrome">gravar vídeo?</span><span class="chrome">escrever legenda?</span><span class="chrome">criar carrossel?</span></span></h1>
   <p class="lead rv d2">Com a Advogen<span class="ia">IA</span>, você digita um comando e a IA entrega o seu carrossel, post ou roteiro de vídeo prontos para colar no Canva. Em minutos, sem juridiquês e dentro das regras da OAB.</p>
   <div class="cta rv d3"><a class="btn" href="#oferta">Quero parar de travar no conteúdo <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14M13 6l6 6-6 6"/></svg></a>
    <div class="micro"><span>R$ 27,90 uma vez</span><span>Acesso vitalício</span><span>Garantia de 7 dias</span></div></div>
+  <div class="tools rv d4"><small>Funciona com o que você já tem</small><span>ChatGPT</span><span>Gemini</span><span>Canva</span><em>versões gratuitas</em></div>
  </div>
- <div class="rv d2"><div class="phone"><div class="scr">
+ <div class="rv d2 stage" id="stage"><div class="halo"></div><div class="badge b1">⚡ Pronto em <b>3 min</b></div><div class="badge b2">🛡️ Checagem <b>OAB</b></div><div class="phone" id="phone"><div class="scr">
   <div class="bar"><i></i><div>Copiloto AdvogenIA<small>● ativo no seu ChatGPT</small></div></div>
   <div class="chat">
    <div class="msg me" id="m1"><span id="typed"></span></div>
@@ -112,7 +129,8 @@ p{margin:0}img{display:block;max-width:100%}
 <style>
 .ba{display:grid;grid-template-columns:1fr 1fr;gap:14px;margin-top:38px;text-align:left}
 @media(max-width:760px){.ba{grid-template-columns:1fr}}
-.col{padding:26px;border-radius:22px;border:1px solid var(--line);background:var(--card)}
+.col,.stp{--mx:50%;--my:0%}.col::after,.stp::after{content:"";position:absolute;inset:0;border-radius:inherit;background:radial-gradient(300px circle at var(--mx) var(--my),rgba(124,143,255,.12),transparent 60%);opacity:0;transition:opacity .4s;pointer-events:none}.col:hover::after,.stp:hover::after{opacity:1}
+.col{position:relative;padding:26px;border-radius:22px;border:1px solid var(--line);background:var(--card)}
 .col h3{font-size:20px;margin-bottom:14px;display:flex;align-items:center;gap:10px}
 .col h3 i{width:10px;height:10px;border-radius:50%}
 .col ul{list-style:none;margin:0;padding:0;display:grid;gap:12px}
@@ -134,7 +152,7 @@ p{margin:0}img{display:block;max-width:100%}
 <style>
 .steps{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:14px;margin-top:40px}
 @media(max-width:860px){.steps{grid-template-columns:1fr}}
-.stp{padding:26px 24px;border-radius:22px;background:var(--card);border:1px solid var(--line);text-align:left;transition:border-color .6s var(--ease),transform .6s var(--ease)}
+.stp{position:relative;padding:26px 24px;border-radius:22px;background:var(--card);border:1px solid var(--line);text-align:left;transition:border-color .6s var(--ease),transform .6s var(--ease)}
 .stp:hover{border-color:rgba(124,143,255,.4);transform:translateY(-4px)}
 .stp .n{width:38px;height:38px;border-radius:12px;display:grid;place-items:center;font:800 16px 'Inter Tight';background:linear-gradient(180deg,#2B3BA8,#1E2C8A);box-shadow:0 10px 24px -10px #4E6BFF;margin-bottom:16px}
 .stp h3{font-size:20px;margin-bottom:6px}.stp p{color:var(--mute);font-size:15px}
@@ -175,7 +193,15 @@ p{margin:0}img{display:block;max-width:100%}
 .stack li{display:grid;grid-template-columns:auto minmax(0,1fr) auto;gap:12px;align-items:center;padding:14px 0;border-bottom:1px dashed var(--line2);opacity:0;transform:translate3d(0,14px,0);transition:opacity .7s var(--ease),transform .7s var(--ease)}
 .stack.in li{opacity:1;transform:none}
 .stack li::before{content:"✓";width:24px;height:24px;border-radius:7px;display:grid;place-items:center;font-size:13px;font-weight:800;color:#0A0D12;background:linear-gradient(180deg,#9BE3BD,#3FB97A)}
-.stack b{display:block;font-size:15.5px}.stack small{color:var(--mute);font-size:13px}
+.stack b{display:block;font-size:15.5px}
+.stack b i{font-style:normal;font-size:10.5px;letter-spacing:.08em;padding:2px 7px;border-radius:6px;margin-left:6px;vertical-align:2px;color:#1A1405;background:linear-gradient(180deg,#FFE7A3,#E0B54B)}
+.off{font-style:normal;margin-left:8px;font:800 13px Inter;padding:3px 8px;border-radius:7px;background:rgba(224,101,107,.15);color:#F2A3A7}
+.day{margin-top:12px;font-size:14px;color:var(--mute)}.day b{color:var(--ink)}
+.ring{position:absolute;inset:-2px;border-radius:30px;padding:2px;background:conic-gradient(from var(--a),transparent 0 70%,#7C8FFF 82%,#fff 88%,#7C8FFF 94%,transparent);-webkit-mask:linear-gradient(#000 0 0) content-box,linear-gradient(#000 0 0);-webkit-mask-composite:xor;mask-composite:exclude;animation:spin 6s linear infinite;pointer-events:none;opacity:.9}
+@property --a{syntax:'<angle>';inherits:false;initial-value:0deg}
+@keyframes spin{to{--a:360deg}}
+.now .p b{font-weight:800;font-variant-numeric:tabular-nums}
+.now .p.hit{animation:hit .6s var(--ease)}@keyframes hit{40%{transform:scale(1.08);text-shadow:0 0 40px rgba(124,143,255,.8)}}.stack small{color:var(--mute);font-size:13px}
 .stack .v{font-weight:700;color:var(--mute);white-space:nowrap;font-variant-numeric:tabular-nums}
 .tot{display:flex;justify-content:space-between;align-items:center;margin:18px 0 6px;font-size:15.5px;color:var(--mute)}
 .tot s{position:relative;text-decoration:none;font:700 22px 'Inter Tight';color:#CFD5DF}
@@ -186,25 +212,27 @@ p{margin:0}img{display:block;max-width:100%}
 .now .p{font:800 clamp(64px,12vw,88px)/1 'Inter Tight',sans-serif;letter-spacing:-.05em;margin:6px 0}
 .now .p sup{font-size:.34em;vertical-align:.95em;margin-right:4px}.now .p span{font-size:.42em}
 .now .eco{display:inline-block;margin-top:4px;padding:6px 12px;border-radius:999px;background:rgba(63,185,122,.12);color:#9BE3BD;font-size:13.5px;font-weight:600}
-.offer .btn{width:100%;min-height:64px;font-size:18px;margin-top:18px}
+.offer .btn{width:100%;min-height:64px;font-size:18px;margin-top:18px;position:relative;overflow:hidden}
+.offer .btn::after{content:"";position:absolute;top:0;bottom:0;width:40%;left:-60%;background:linear-gradient(100deg,transparent,rgba(255,255,255,.8),transparent);transform:skewX(-20deg);animation:shine 3.2s ease-in-out infinite}
+@keyframes shine{60%,100%{left:130%}}
 .guar{display:flex;gap:14px;align-items:center;margin-top:18px;padding:14px 16px;border-radius:14px;background:rgba(63,185,122,.07);border:1px solid rgba(63,185,122,.25);font-size:14px;color:#C9EBD8}
 .guar b{font:800 30px 'Inter Tight';color:#9BE3BD}
 .note{margin-top:12px;font-size:12px;color:var(--dim);text-align:center}
 </style>
 <section class="sec" id="oferta"><div class="wrap">
  <div class="center"><span class="kick rv">A oferta</span><h2 class="rv d1">Tudo isso por menos <span class="chrome">que um almoço.</span></h2></div>
- <div class="offer rv d1">
+ <div class="offer rv d1" id="offer"><div class="ring" aria-hidden="true"></div>
   <ul class="stack" id="stack">
    <li><span><b>Copiloto AdvogenIA</b><small>A IA escrevendo para a sua área e o seu tom</small></span><span class="v">R$ 97</span></li>
    <li><span><b>40 comandos prontos</b><small>Um para cada modelo, mais roteiros e legendas</small></span><span class="v">R$ 67</span></li>
    <li><span><b>64 modelos para o Canva</b><small>3 estilos × 6 paletas de cores</small></span><span class="v">R$ 97</span></li>
-   <li><span><b>210 ideias de posts</b><small>Em 18 áreas do Direito, com o comando pronto</small></span><span class="v">R$ 47</span></li>
-   <li><span><b>12 prompts de bastidor</b><small>Bio, posts fixados, calendário do mês e mais</small></span><span class="v">R$ 47</span></li>
+   <li class="bn"><span><b>210 ideias de posts <i>BÔNUS</i></b><small>Em 18 áreas do Direito, com o comando pronto</small></span><span class="v">R$ 47</span></li>
+   <li class="bn"><span><b>12 prompts de bastidor <i>BÔNUS</i></b><small>Bio, posts fixados, calendário do mês e mais</small></span><span class="v">R$ 47</span></li>
    <li><span><b>Checklist OAB + rotina semanal</b><small>Publique com segurança e sem esquecer</small></span><span class="v">R$ 27</span></li>
-   <li><span><b>Aulas rápidas</b><small>Tudo explicado em menos de 1 minuto cada</small></span><span class="v">R$ 27</span></li>
+   <li class="bn"><span><b>Aulas rápidas <i>BÔNUS</i></b><small>Tudo explicado em menos de 1 minuto cada</small></span><span class="v">R$ 27</span></li>
   </ul>
-  <div class="tot"><span>Se fosse vendido separado</span><s>R$ 409</s></div>
-  <div class="now"><small>Hoje, tudo por</small><div class="p"><sup>R$</sup>27<span>,90</span></div><span class="eco">Você economiza R$ 381,10 · pagamento único</span></div>
+  <div class="tot"><span>Se fosse vendido separado</span><span><s>R$ 409</s> <em class="off">−93%</em></span></div>
+  <div class="now"><small>Preço de lançamento · tudo por</small><div class="p" id="price"><sup>R$</sup><b id="pv">409</b><span id="pc">,00</span></div><span class="eco">Você economiza R$ 381,10 · pagamento único</span><div class="day">Menos de <b>8 centavos por dia</b> no primeiro ano. E o acesso é para sempre.</div></div>
   <a class="btn" id="buy" href="#oferta">Quero a AdvogenIA agora <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14M13 6l6 6-6 6"/></svg></a>
   <div class="micro" style="justify-content:center"><span>Acesso na hora</span><span>Vitalício</span><span>Sem mensalidade</span></div>
   <div class="guar"><b>7</b><div><strong>dias de garantia.</strong> Teste tudo. Se não for para você, peça o reembolso em até 7 dias e recebe 100% de volta.</div></div>
@@ -259,12 +287,28 @@ if(CHECKOUT)buy.href=CHECKOUT;else buy.addEventListener('click',e=>{e.preventDef
 const IM=['moderno-petroleo-carrossel-editorial-01','classico-areia-carrossel-mito-verdade-01','elegante-vinho-carrossel-perguntas-01','classico-grafite-post-numero','moderno-oliva-post-voce-sabia','elegante-minimal-post-certo-errado','classico-vinho-carrossel-erros-01','moderno-areia-carrossel-linha-do-tempo-01','elegante-petroleo-post-checklist','classico-oliva-post-glossario','moderno-grafite-carrossel-com-foto-01','classico-minimal-post-frase'];
 $('#mq').innerHTML=[...IM,...IM].map(n=>`<img src="img/${n}.webp" alt="" loading="lazy" decoding="async">`).join('');
 const io=new IntersectionObserver(es=>es.forEach(e=>{if(e.isIntersecting){e.target.classList.add('in');io.unobserve(e.target)}}),{threshold:.12,rootMargin:'0px 0px -8% 0px'});
-document.querySelectorAll('.rv,#stack').forEach(el=>io.observe(el));
+document.querySelectorAll('.rv,#stack').forEach(el=>el.closest('.hero')?requestAnimationFrame(()=>el.classList.add('in')):io.observe(el));
 document.querySelectorAll('#stack li').forEach((li,i)=>li.style.transitionDelay=(.15+i*.09)+'s');
 const sleep=ms=>new Promise(r=>setTimeout(r,ms)),cmd='/carrossel-mito consumidor',m=['#m1','#m2','#m3','#m4'].map($),t=$('#typed');
 async function demo(){while(true){m.forEach(x=>x.classList.remove('on'));t.textContent='';await sleep(700);m[0].classList.add('on');t.classList.add('caret');
  for(const c of cmd){t.textContent+=c;await sleep(48)}t.classList.remove('caret');await sleep(450);m[1].classList.add('on');await sleep(1200);m[2].classList.add('on');await sleep(900);m[3].classList.add('on');await sleep(4500)}}
 if(matchMedia('(prefers-reduced-motion: reduce)').matches){m.forEach(x=>x.classList.add('on'));t.textContent=cmd}else demo();
+// palavra que alterna no título
+const rs=[...document.querySelectorAll('#rot>span')];let ri=0;
+if(!matchMedia('(prefers-reduced-motion: reduce)').matches)setInterval(()=>{const a=rs[ri];a.classList.remove('on');a.classList.add('out');ri=(ri+1)%rs.length;const b=rs[ri];b.classList.remove('out');void b.offsetWidth;b.classList.add('on');setTimeout(()=>a.classList.remove('out'),700)},2600);
+// relógio que avança: o tempo passando sem o post sair
+let mins=22*60+47;setInterval(()=>{mins=(mins+1)%1440;$('#clk').textContent=String(Math.floor(mins/60)).padStart(2,'0')+':'+String(mins%60).padStart(2,'0')},2200);
+// celular inclina com o mouse
+const stage=$('#stage'),phone=$('#phone');
+if(matchMedia('(hover:hover)').matches){stage.addEventListener('mousemove',e=>{const r=stage.getBoundingClientRect(),x=(e.clientX-r.left)/r.width-.5,y=(e.clientY-r.top)/r.height-.5;phone.style.transform=`rotateY(${x*14}deg) rotateX(${-y*10}deg)`});stage.addEventListener('mouseleave',()=>phone.style.transform='')}
+// luz que segue o mouse nos cards
+document.querySelectorAll('.col,.stp').forEach(c=>c.addEventListener('mousemove',e=>{const r=c.getBoundingClientRect();c.style.setProperty('--mx',e.clientX-r.left+'px');c.style.setProperty('--my',e.clientY-r.top+'px')}));
+// preço cai de R$ 409 para R$ 27,90 quando a oferta aparece
+const pv=$('#pv'),pc=$('#pc'),price=$('#price');let done=false;
+new IntersectionObserver((es,o)=>{if(!es[0].isIntersecting||done)return;done=true;o.disconnect();const t0=performance.now()+900,D=1600;
+ const f=t=>{const k=Math.max(0,Math.min(1,(t-t0)/D)),e=1-Math.pow(1-k,4),v=409-(409-27.9)*e;pv.textContent=Math.floor(v);pc.textContent=','+String(Math.round((v%1)*100)).padStart(2,'0');
+  if(k<1)requestAnimationFrame(f);else{pv.textContent='27';pc.textContent=',90';price.classList.add('hit')}};requestAnimationFrame(f)},{threshold:.35}).observe($('#stack'));
+if(matchMedia('(prefers-reduced-motion: reduce)').matches){pv.textContent='27';pc.textContent=',90'}
 const prog=$('#prog'),sticky=$('#sticky'),hero=$('#topo'),off=$('#oferta');let tick=false;
 function upd(){const h=document.documentElement;prog.style.transform=`scaleX(${h.scrollTop/(h.scrollHeight-h.clientHeight)})`;
  const hb=hero.getBoundingClientRect().bottom,ob=off.getBoundingClientRect();sticky.classList.toggle('on',hb<0&&!(ob.top<innerHeight&&ob.bottom>0));tick=false}
