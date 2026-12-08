@@ -1,0 +1,439 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>AdvogenIA · Conteúdo jurídico com IA para advogados</title>
+<meta name="description" content="Transforme o ChatGPT gratuito no seu assistente de conteúdo jurídico: posts, carrosséis e stories prontos em minutos, no formato certo e dentro das regras da OAB.">
+<meta property="og:title" content="AdvogenIA · Conteúdo jurídico com IA">
+<meta property="og:description" content="Posts, carrosséis e stories para advogados em minutos, com IA e dentro das regras da OAB.">
+<meta property="og:image" content="https://site.fritzadv.com/advogenia/og.jpg">
+<meta property="og:type" content="website">
+<meta name="theme-color" content="#07090D">
+<link rel="icon" href="favicon.png">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Inter+Tight:wght@600;700;800&display=swap">
+<style>
+/* VOICE: direto, de colega para colega, sem promessa de resultado
+   IDEA: a cena de quem some do feed -> a IA com método -> a oferta
+   PICTURE: um celular onde o comando vira carrossel na frente do leitor
+   COLOUR+TYPE: grafite quase preto, cromado e um único azul de IA; Inter Tight nos títulos
+   LAYOUT: uma ideia por tela, cada seção abre com a frase que a anterior deixou */
+:root{--bg:#07090D;--bg2:#0C1016;--card:#10151D;--line:rgba(255,255,255,.08);--line2:rgba(255,255,255,.14);--ink:#F2F4F8;--mute:#9AA3B2;--dim:#6B7483;--ai:#7C8FFF;--ai2:#4E6BFF;--ok:#3FB97A;--bad:#E0656B;
+--chrome:linear-gradient(180deg,#FFFFFF 0%,#DCE1E8 30%,#8D96A3 50%,#EEF1F5 68%,#B9C0CA 100%);--glow:0 0 0 1px rgba(124,143,255,.35),0 20px 60px -20px rgba(78,107,255,.55)}
+*{box-sizing:border-box;min-width:0}
+html{scroll-behavior:smooth}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.6 Inter,system-ui,sans-serif;-webkit-font-smoothing:antialiased;overflow-x:clip}
+h1,h2,h3{font-family:'Inter Tight',Inter,sans-serif;letter-spacing:-.03em;line-height:1.05;margin:0;text-wrap:balance}
+p{margin:0}
+a{color:inherit}
+img{display:block;max-width:100%}
+.wrap{width:min(1120px,100% - 40px);margin:0 auto}
+.chrome{background:var(--chrome);-webkit-background-clip:text;background-clip:text;color:transparent}
+.ia{background:linear-gradient(120deg,#C9D3FF,#7C8FFF 60%,#4E6BFF);-webkit-background-clip:text;background-clip:text;color:transparent}
+.kick{display:inline-flex;align-items:center;gap:8px;font-size:12.5px;font-weight:600;letter-spacing:.14em;text-transform:uppercase;color:#AFBBFF}
+.kick::before{content:"";width:6px;height:6px;border-radius:50%;background:var(--ai);box-shadow:0 0 12px var(--ai)}
+.sec{position:relative;padding:clamp(80px,12vw,140px) 0}
+.sec h2{font-size:clamp(32px,5.4vw,56px);margin:14px 0 18px}
+.lead{font-size:clamp(17px,2vw,19.5px);color:var(--mute);max-width:640px}
+.btn{position:relative;display:inline-flex;align-items:center;justify-content:center;gap:10px;min-height:56px;padding:0 28px;border-radius:14px;border:0;font:700 16.5px Inter,sans-serif;text-decoration:none;cursor:pointer;color:#0A0D12;background:linear-gradient(180deg,#FFFFFF,#DDE3EC);box-shadow:0 1px 0 rgba(255,255,255,.6) inset,0 18px 40px -18px rgba(124,143,255,.9),0 0 0 1px rgba(255,255,255,.25);transition:transform .2s,box-shadow .2s}
+.btn:hover{transform:translateY(-2px);box-shadow:0 1px 0 rgba(255,255,255,.6) inset,0 24px 50px -18px rgba(124,143,255,1),0 0 0 1px rgba(255,255,255,.4)}
+.btn svg{width:18px;height:18px}
+.btn.ghost{background:rgba(255,255,255,.04);color:var(--ink);box-shadow:0 0 0 1px var(--line2)}
+.micro{display:flex;flex-wrap:wrap;gap:6px 16px;margin-top:14px;font-size:13.5px;color:var(--mute)}
+.micro span{display:inline-flex;align-items:center;gap:6px}.micro span::before{content:"✓";color:var(--ok);font-weight:700}
+:focus-visible{outline:2px solid var(--ai);outline-offset:3px}
+/* reveal */
+.rv{opacity:0;transform:translateY(28px);transition:opacity .9s cubic-bezier(.2,.7,.2,1),transform .9s cubic-bezier(.2,.7,.2,1)}
+.rv.in{opacity:1;transform:none}
+.rv.d1{transition-delay:.08s}.rv.d2{transition-delay:.16s}.rv.d3{transition-delay:.24s}.rv.d4{transition-delay:.32s}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}.rv{opacity:1;transform:none}}
+/* fundo */
+.bgfx{position:fixed;inset:0;z-index:-1;pointer-events:none;background:radial-gradient(60% 50% at 80% -10%,rgba(78,107,255,.22),transparent 60%),radial-gradient(50% 40% at -10% 30%,rgba(124,143,255,.10),transparent 60%),var(--bg)}
+.bgfx::after{content:"";position:absolute;inset:0;background-image:linear-gradient(rgba(255,255,255,.035) 1px,transparent 1px),linear-gradient(90deg,rgba(255,255,255,.035) 1px,transparent 1px);background-size:56px 56px;mask-image:radial-gradient(80% 60% at 50% 0%,#000 30%,transparent 80%)}
+.prog{position:fixed;left:0;top:0;height:2px;width:0;z-index:60;background:linear-gradient(90deg,var(--ai2),#C9D3FF)}
+/* topo */
+.top{position:sticky;top:0;z-index:50;backdrop-filter:blur(14px);background:rgba(7,9,13,.6);border-bottom:1px solid var(--line)}
+.top .wrap{display:flex;align-items:center;justify-content:space-between;height:64px}
+.brand{display:flex;align-items:center;gap:10px;text-decoration:none;font:800 19px 'Inter Tight',sans-serif;letter-spacing:-.03em}
+.brand img{width:34px;height:34px;border-radius:9px}
+.top .btn{min-height:42px;padding:0 18px;font-size:14px;border-radius:11px}
+</style>
+</head>
+<body>
+<div class="bgfx" aria-hidden="true"></div><div class="prog" id="prog"></div>
+<header class="top"><div class="wrap"><a class="brand" href="#topo"><img src="logo.png" alt=""><span>Advogen<span class="ia">IA</span></span></a><a class="btn" href="#oferta">Quero acesso</a></div></header>
+
+<!-- ============ HERO ============ -->
+<style>
+.hero{padding:clamp(40px,7vw,90px) 0 clamp(60px,8vw,110px)}
+.hero .wrap{display:grid;grid-template-columns:minmax(0,1.1fr) minmax(0,.9fr);gap:56px;align-items:center}
+@media(max-width:900px){.hero .wrap{grid-template-columns:1fr;gap:44px}}
+.hero h1{font-size:clamp(40px,6.8vw,76px);margin:18px 0 22px}
+.hero .lead{font-size:clamp(17.5px,2.1vw,20px)}
+.hero .cta{margin-top:30px}
+.phone{position:relative;width:min(360px,100%);margin:0 auto;aspect-ratio:9/18.5;border-radius:44px;padding:12px;background:linear-gradient(160deg,#3A414D,#0E1218 40%,#2A303B);box-shadow:0 0 0 1px rgba(255,255,255,.12),0 60px 120px -40px rgba(78,107,255,.6),inset 0 0 0 2px rgba(255,255,255,.05)}
+.phone::before{content:"";position:absolute;left:50%;top:18px;width:90px;height:24px;margin-left:-45px;border-radius:20px;background:#000;z-index:3}
+.scr{position:relative;height:100%;border-radius:34px;overflow:hidden;background:#0B0E13;display:flex;flex-direction:column}
+.scr .bar{padding:46px 16px 10px;display:flex;align-items:center;gap:10px;border-bottom:1px solid var(--line);font-size:13px;font-weight:600}
+.scr .bar i{width:28px;height:28px;border-radius:8px;background:url(logo.png) center/cover}
+.scr .bar small{display:block;color:var(--ok);font-weight:500;font-size:11px}
+.chat{flex:1;padding:14px 12px;display:flex;flex-direction:column;gap:10px;overflow:hidden}
+.msg{max-width:88%;padding:10px 12px;border-radius:14px;font-size:12.5px;line-height:1.45;opacity:0;transform:translateY(8px);transition:.4s}
+.msg.on{opacity:1;transform:none}
+.msg.me{align-self:flex-end;background:linear-gradient(180deg,#2B3BA8,#1E2C8A);font-family:ui-monospace,Menlo,monospace}
+.msg.ai{align-self:flex-start;background:#151B25;border:1px solid var(--line)}
+.msg.ai b{color:#AFBBFF;font-weight:700;font-size:11px;letter-spacing:.04em}
+.msg.ai .f{display:block;margin-top:5px}
+.caret::after{content:"▍";animation:blink 1s steps(1) infinite;color:#AFBBFF}
+@keyframes blink{50%{opacity:0}}
+.slides{display:flex;gap:6px;opacity:0;transform:translateY(10px);transition:.6s}
+.slides.on{opacity:1;transform:none}
+.slides img{width:31%;border-radius:6px;box-shadow:0 10px 20px -10px #000}
+.ok{align-self:flex-start;font-size:11px;color:var(--ok);opacity:0;transition:.4s}.ok.on{opacity:1}
+.float{position:absolute;padding:10px 14px;border-radius:14px;background:rgba(16,21,29,.85);backdrop-filter:blur(10px);border:1px solid var(--line2);font-size:12.5px;font-weight:600;box-shadow:0 20px 40px -20px #000;animation:fl 6s ease-in-out infinite}
+.float small{display:block;color:var(--mute);font-weight:500;font-size:11px}
+.f1{left:-18px;top:22%}.f2{right:-14px;bottom:20%;animation-delay:-3s}
+@keyframes fl{50%{transform:translateY(-10px)}}
+@media(max-width:520px){.f1{left:0}.f2{right:0}}
+</style>
+<section class="hero" id="topo"><div class="wrap">
+ <div>
+  <span class="kick rv">Para advogados e advogadas</span>
+  <h1 class="rv d1">O cliente escolhe o advogado <span class="chrome">que ele já viu.</span><br>Ele já viu você?</h1>
+  <p class="lead rv d2">A Advogen<span class="ia">IA</span> transforma o ChatGPT gratuito no seu assistente de conteúdo jurídico. Você digita um comando e recebe o post pronto: no tamanho certo do modelo, sem juridiquês e dentro das regras da OAB.</p>
+  <div class="cta rv d3"><a class="btn" href="#oferta">Quero postar com frequência <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14M13 6l6 6-6 6"/></svg></a>
+   <div class="micro"><span>Pagamento único</span><span>Acesso vitalício</span><span>Garantia de 7 dias</span></div></div>
+ </div>
+ <div class="rv d2" style="position:relative">
+  <div class="phone"><div class="scr">
+   <div class="bar"><i></i><div>Copiloto AdvogenIA<small>● ativo no seu ChatGPT</small></div></div>
+   <div class="chat" id="chat">
+    <div class="msg me" id="m1"><span id="typed"></span></div>
+    <div class="msg ai" id="m2"><b>CAPA</b><span class="f">"Mito ou verdade? 4 frases sobre seus direitos nas compras"</span><b class="f">SLIDE 2 · MITO</b><span class="f">"A loja física é obrigada a trocar um produto só porque você não gostou." Sem defeito, a troca depende da política da loja…</span></div>
+    <div class="slides" id="m3"><img src="img/classico-areia-carrossel-mito-verdade-01.webp" alt="Capa de carrossel gerado"><img src="img/classico-areia-carrossel-mito-verdade-02.webp" alt="Slide 2"><img src="img/classico-areia-carrossel-mito-verdade-03.webp" alt="Slide 3"></div>
+    <div class="ok" id="m4">✓ Modelo: Carrossel Mito ou Verdade · Checagem OAB: ok</div>
+   </div>
+  </div></div>
+  <div class="float f1">⚡ 6 slides prontos<small>texto na medida de cada campo</small></div>
+  <div class="float f2">🛡️ Regras da OAB<small>conferidas a cada post</small></div>
+ </div>
+</div></section>
+
+<!-- ============ CENA (dor) ============ -->
+<style>
+.scene{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:16px;margin-top:44px}
+@media(max-width:860px){.scene{grid-template-columns:1fr}}
+.sc{position:relative;padding:26px 24px;border-radius:20px;background:linear-gradient(180deg,rgba(255,255,255,.04),rgba(255,255,255,.01));border:1px solid var(--line)}
+.sc .t{font:700 13px Inter;color:#AFBBFF;letter-spacing:.08em}
+.sc h3{font-size:22px;margin:12px 0 10px;line-height:1.2}
+.sc p{color:var(--mute);font-size:15.5px}
+.sc .x{margin-top:14px;padding:10px 12px;border-radius:10px;background:rgba(224,101,107,.08);border:1px solid rgba(224,101,107,.25);font-size:13.5px;color:#F2B8BB;font-family:ui-monospace,Menlo,monospace}
+.punch{margin:56px auto 0;max-width:820px;text-align:center;font:700 clamp(26px,4vw,42px)/1.15 'Inter Tight',sans-serif;letter-spacing:-.03em}
+.punch em{font-style:normal;color:var(--mute)}
+</style>
+<section class="sec" id="cena"><div class="wrap">
+ <span class="kick rv">Você conhece essa cena</span>
+ <h2 class="rv d1">Não falta conhecimento.<br><span class="chrome">Falta tempo para virar post.</span></h2>
+ <div class="scene">
+  <div class="sc rv d1"><div class="t">21H47</div><h3>O dia acabou. O post de hoje, não.</h3><p>Audiência, cliente, prazo. Quando sobra um tempo, a tela em branco no Canva parece maior do que a petição.</p></div>
+  <div class="sc rv d2"><div class="t">21H58</div><h3>Você pede para a IA. Ela devolve um texto de robô.</h3><p>Genérico, longo demais para o slide, cheio de juridiquês. E você passa mais tempo corrigindo do que escreveria sozinho.</p><div class="x">"No mundo jurídico atual, é importante ressaltar…"</div></div>
+  <div class="sc rv d3"><div class="t">22H10</div><h3>"Será que isso pode pela OAB?"</h3><p>Na dúvida, o post fica para amanhã. Amanhã vira semana. E o perfil fica parado mais um mês.</p></div>
+ </div>
+ <p class="punch rv">Quem some do feed some da memória. <em>Quando a pessoa precisar de um advogado, ela vai chamar quem ela lembra.</em></p>
+</div></section>
+
+<!-- ============ VIRADA: com e sem método ============ -->
+<style>
+.vs{display:grid;grid-template-columns:1fr 1fr;gap:16px;margin-top:40px}
+@media(max-width:860px){.vs{grid-template-columns:1fr}}
+.side{border-radius:22px;padding:24px;border:1px solid var(--line);background:var(--card)}
+.side .hd{display:flex;align-items:center;gap:10px;font-weight:700;margin-bottom:14px}
+.side .hd i{width:10px;height:10px;border-radius:50%}
+.side.bad .hd i{background:var(--bad)}.side.good{border-color:rgba(124,143,255,.35);box-shadow:var(--glow)}.side.good .hd i{background:var(--ok);box-shadow:0 0 10px var(--ok)}
+.q{font-family:ui-monospace,Menlo,monospace;font-size:13px;padding:10px 12px;border-radius:10px;background:rgba(255,255,255,.04);margin-bottom:12px;color:#CFD6E4}
+.ans{font-size:14.5px;color:var(--mute);line-height:1.6}
+.ans .fl{display:grid;grid-template-columns:auto 1fr;gap:4px 12px}
+.ans .fl b{font-size:11px;letter-spacing:.06em;color:#AFBBFF;padding-top:3px}
+.ans .fl span{color:#E6EAF1}
+.tags{display:flex;flex-wrap:wrap;gap:6px;margin-top:14px}
+.tags span{font-size:12px;padding:4px 10px;border-radius:999px}
+.bad .tags span{background:rgba(224,101,107,.1);color:#F2B8BB}.good .tags span{background:rgba(63,185,122,.1);color:#9BE3BD}
+</style>
+<section class="sec" id="virada"><div class="wrap">
+ <span class="kick rv">A virada</span>
+ <h2 class="rv d1">O problema nunca foi a IA.<br><span class="ia">É pedir sem método.</span></h2>
+ <p class="lead rv d2">A mesma IA gratuita entrega coisas muito diferentes dependendo de como você pede. A AdvogenIA é o método: um texto que você cola uma vez e que ensina a IA a escrever como um advogado, para o seu público e no formato do seu modelo.</p>
+ <div class="vs">
+  <div class="side bad rv d1"><div class="hd"><i></i>Pedido comum</div><div class="q">faz um post sobre férias vencidas</div>
+   <p class="ans">"As férias são um direito fundamental do trabalhador, previsto na Consolidação das Leis do Trabalho. É importante ressaltar que o empregador deve observar o período concessivo, sob pena de…" <em>(e mais 3 parágrafos)</em></p>
+   <div class="tags"><span>longo demais</span><span>juridiquês</span><span>não cabe no slide</span><span>OAB? ninguém checou</span></div></div>
+  <div class="side good rv d2"><div class="hd"><i></i>Com o Copiloto AdvogenIA</div><div class="q">/carrossel-editorial férias vencidas</div>
+   <div class="ans"><div class="fl"><b>CAPA</b><span>Férias vencidas: você pode receber em dobro</span><b>SLIDE 2</b><span>01 · O que são férias vencidas. Depois de 12 meses de trabalho, você ganha o direito às férias…</span><b>BASE</b><span>CLT, art. 137</span><b>FIM</b><span>Salve este post e mande para quem precisa saber disso.</span></div></div>
+   <div class="tags"><span>campo por campo</span><span>na medida do modelo</span><span>linguagem simples</span><span>checagem OAB</span></div></div>
+ </div>
+</div></section>
+
+<!-- ============ COMO FUNCIONA (scroll) ============ -->
+<style>
+.how{display:grid;grid-template-columns:minmax(0,.9fr) minmax(0,1.1fr);gap:56px;margin-top:30px}
+@media(max-width:900px){.how{grid-template-columns:1fr;gap:20px}}
+.stick{position:sticky;top:110px;align-self:start}
+@media(max-width:900px){.stick{position:static}}
+.steps{position:relative;display:flex;flex-direction:column;gap:22px;padding-left:34px}
+.steps::before{content:"";position:absolute;left:11px;top:8px;bottom:8px;width:2px;background:var(--line)}
+.steps .fill{position:absolute;left:11px;top:8px;width:2px;height:0;background:linear-gradient(var(--ai),#C9D3FF);box-shadow:0 0 12px var(--ai);transition:height .2s}
+.st{position:relative;padding:24px;border-radius:20px;background:var(--card);border:1px solid var(--line);transition:border-color .4s,box-shadow .4s,opacity .4s;opacity:.55}
+.st.act{opacity:1;border-color:rgba(124,143,255,.4);box-shadow:var(--glow)}
+.st::before{content:attr(data-n);position:absolute;left:-34px;top:24px;width:24px;height:24px;border-radius:50%;background:var(--bg);border:2px solid var(--line2);display:grid;place-items:center;font:700 11px Inter;color:var(--mute)}
+.st.act::before{background:var(--ai);border-color:var(--ai);color:#fff}
+.st h3{font-size:22px;margin-bottom:8px}.st p{color:var(--mute);font-size:15.5px}
+.st .eg{margin-top:14px;display:flex;gap:8px;flex-wrap:wrap}
+.st .eg span{font:600 12.5px ui-monospace,Menlo,monospace;padding:6px 10px;border-radius:8px;background:rgba(124,143,255,.1);color:#C9D3FF;border:1px solid rgba(124,143,255,.25)}
+.st .shots{display:flex;gap:8px;margin-top:14px}.st .shots img{width:30%;border-radius:6px}
+.time{display:inline-flex;align-items:center;gap:6px;margin-top:12px;font-size:12.5px;color:#9BE3BD}
+</style>
+<section class="sec" id="como"><div class="wrap">
+ <div class="how">
+  <div class="stick">
+   <span class="kick rv">Como funciona</span>
+   <h2 class="rv d1">Do comando ao post <span class="chrome">em três passos.</span></h2>
+   <p class="lead rv d2">Sem programa novo, sem assinatura. Você usa o ChatGPT ou o Gemini gratuitos e o Canva gratuito, que provavelmente já estão no seu celular.</p>
+  </div>
+  <div class="steps" id="steps"><div class="fill" id="fill"></div>
+   <div class="st" data-n="1"><h3>Ative o Copiloto uma única vez</h3><p>Copie o Copiloto da área de membros e cole no ChatGPT ou no Gemini. Ele faz 6 perguntas sobre você: área, cidade, público e tom. Pronto: a IA passa a escrever para o <strong>seu</strong> perfil.</p><span class="time">⏱ cerca de 3 minutos, uma vez</span></div>
+   <div class="st" data-n="2"><h3>Digite o comando com o tema</h3><p>Cada modelo tem um comando. A IA devolve o texto separado campo por campo, com o limite de palavras daquele modelo: nem demais, nem de menos.</p><div class="eg"><span>/carrossel-mito consumidor</span><span>/stories-quiz</span><span>/pauta 4</span></div><span class="time">⏱ menos de 1 minuto por post</span></div>
+   <div class="st" data-n="3"><h3>Cole no modelo do Canva e publique</h3><p>Escolha o estilo e a paleta com a cara do seu perfil, cole cada campo no lugar e baixe. Antes de postar, um checklist rápido da OAB.</p><div class="shots"><img src="img/moderno-petroleo-carrossel-editorial-01.webp" alt="Modelo editorial"><img src="img/elegante-vinho-carrossel-perguntas-01.webp" alt="Modelo perguntas"><img src="img/classico-grafite-post-numero.webp" alt="Modelo número"></div><span class="time">⏱ poucos minutos no Canva</span></div>
+  </div>
+ </div>
+</div></section>
+
+<!-- ============ VITRINE (marquee) ============ -->
+<style>
+.mq{overflow:hidden;mask-image:linear-gradient(90deg,transparent,#000 10%,#000 90%,transparent);margin-top:40px}
+.mq .tr{display:flex;gap:16px;width:max-content;animation:mq 60s linear infinite}
+.mq:hover .tr{animation-play-state:paused}
+.mq img{width:200px;border-radius:10px;box-shadow:0 20px 40px -20px #000;border:1px solid var(--line)}
+@keyframes mq{to{transform:translateX(-50%)}}
+@media(max-width:600px){.mq img{width:150px}}
+.chips3{display:flex;flex-wrap:wrap;gap:8px;justify-content:center;margin-top:26px}
+.chips3 span{padding:8px 14px;border-radius:999px;border:1px solid var(--line2);font-size:13.5px;color:#D7DCE6;background:rgba(255,255,255,.03)}
+</style>
+<section class="sec" id="modelos" style="padding-bottom:40px"><div class="wrap" style="text-align:center">
+ <span class="kick rv">Os modelos</span>
+ <h2 class="rv d1">64 modelos. 3 estilos. 6 paletas.<br><span class="chrome">Um visual com a cara do seu perfil.</span></h2>
+ <p class="lead rv d2" style="margin:0 auto">Carrosséis, posts, stories, capas de Reels e de destaques. Tudo editável no Canva gratuito: troque cores, fotos, logo, nome e número da OAB.</p>
+ <div class="chips3 rv d3"><span>Clássico</span><span>Moderno</span><span>Elegante</span><span>Areia</span><span>Grafite</span><span>Oliva</span><span>Petróleo</span><span>Vinho</span><span>Minimal</span></div>
+</div>
+<div class="mq rv"><div class="tr" id="mq"></div></div>
+</section>
+
+<!-- ============ O QUE TEM DENTRO ============ -->
+<style>
+.bento{display:grid;grid-template-columns:repeat(6,minmax(0,1fr));gap:14px;margin-top:44px}
+.bx{position:relative;overflow:hidden;padding:24px;border-radius:22px;background:var(--card);border:1px solid var(--line);grid-column:span 2}
+.bx.w3{grid-column:span 3}.bx.w4{grid-column:span 4}
+@media(max-width:900px){.bento{grid-template-columns:1fr 1fr}.bx,.bx.w3,.bx.w4{grid-column:span 2}}
+.bx .n{font:800 clamp(40px,5vw,56px)/1 'Inter Tight',sans-serif;letter-spacing:-.04em}
+.bx h3{font-size:19px;margin:10px 0 6px}.bx p{color:var(--mute);font-size:14.5px}
+.bx.hl{border-color:rgba(124,143,255,.35);background:radial-gradient(90% 120% at 100% 0%,rgba(78,107,255,.18),transparent 60%),var(--card)}
+.bx .cmds{display:flex;flex-wrap:wrap;gap:6px;margin-top:14px}
+.bx .cmds span{font:600 12px ui-monospace,Menlo,monospace;padding:5px 9px;border-radius:7px;background:rgba(255,255,255,.05);color:#C9D3FF}
+</style>
+<section class="sec" id="dentro"><div class="wrap">
+ <span class="kick rv">O que você recebe</span>
+ <h2 class="rv d1">Tudo o que um perfil jurídico precisa <span class="chrome">para não parar mais.</span></h2>
+ <div class="bento">
+  <div class="bx w4 hl rv"><div class="n ia">Copiloto</div><h3>O texto que ensina a IA a ser o seu redator jurídico</h3><p>Conhece a sua área, o seu público e o seu tom. Escreve sem juridiquês, respeita o tamanho de cada modelo e marca [CONFERIR] quando não tiver certeza de uma base legal.</p></div>
+  <div class="bx rv d1"><div class="n chrome" data-count="40">0</div><h3>comandos</h3><p>Um para cada modelo, mais roteiros de Reels, legendas, ganchos e calendário.</p></div>
+  <div class="bx rv"><div class="n chrome" data-count="64">0</div><h3>modelos para o Canva</h3><p>Em 3 estilos e 6 paletas de cores.</p></div>
+  <div class="bx rv d1"><div class="n chrome" data-count="210">0</div><h3>ideias de posts</h3><p>Em 18 áreas do Direito, cada uma com o comando pronto.</p></div>
+  <div class="bx rv d2"><div class="n chrome" data-count="12">0</div><h3>prompts de bastidor</h3><p>Pilares do perfil, posts fixados, calendário do mês, auditoria do perfil e mais.</p></div>
+  <div class="bx w3 rv"><h3>Os atalhos que mudam o jogo</h3><p>Comandos de pesquisa e planejamento que fazem o trabalho pesado por você.</p><div class="cmds"><span>/ideias 30</span><span>/reaproveitar</span><span>/ganchos</span><span>/pauta 4</span><span>/conferir</span><span>/revisar</span><span>/bio</span></div></div>
+  <div class="bx w3 rv d1"><h3>E ainda</h3><p>Checklist da OAB para cada post · rotina semanal pronta · 3 aulas de menos de 1 minuto · busca rápida por qualquer comando ou tema.</p></div>
+ </div>
+</div></section>
+
+<!-- ============ REAPROVEITAR ============ -->
+<style>
+.fan{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:44px;align-items:center}
+@media(max-width:860px){.fan{grid-template-columns:1fr}}
+.tree{position:relative;display:grid;gap:10px}
+.tree .root{padding:16px 18px;border-radius:14px;background:linear-gradient(120deg,#1E2C8A,#2B3BA8);font:700 15px ui-monospace,Menlo,monospace;box-shadow:var(--glow)}
+.tree .kids{display:grid;grid-template-columns:1fr 1fr;gap:10px}
+.tree .k{padding:14px;border-radius:14px;background:var(--card);border:1px solid var(--line);font-size:14px}
+.tree .k b{display:block;font-size:15.5px;margin-bottom:2px}.tree .k small{color:var(--mute)}
+</style>
+<section class="sec" style="padding-top:20px"><div class="wrap fan">
+ <div><span class="kick rv">Um tema, uma semana inteira</span><h2 class="rv d1">Você pensa em <span class="ia">um</span> assunto.<br>A IA entrega quatro conteúdos.</h2><p class="lead rv d2">Com o comando /reaproveitar, um único tema vira carrossel, post, sequência de stories e roteiro de Reels. É assim que dá para manter a frequência sem passar o dia inteiro criando.</p></div>
+ <div class="tree rv d2"><div class="root">/reaproveitar férias vencidas</div><div class="kids"><div class="k"><b>Carrossel</b><small>6 slides explicando o direito</small></div><div class="k"><b>Post</b><small>"Em dobro": o número em destaque</small></div><div class="k"><b>Stories</b><small>Enquete + resposta no dia seguinte</small></div><div class="k"><b>Reels</b><small>Roteiro de 30 s com gancho</small></div></div></div>
+</div></section>
+
+<!-- ============ OAB ============ -->
+<style>
+.oab{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:44px;align-items:center}
+@media(max-width:860px){.oab{grid-template-columns:1fr}}
+.rules{display:grid;gap:10px}
+.rule{display:flex;gap:12px;align-items:flex-start;padding:14px 16px;border-radius:14px;background:var(--card);border:1px solid var(--line);font-size:15px}
+.rule i{flex:none;width:22px;height:22px;border-radius:50%;display:grid;place-items:center;font-style:normal;font-size:12px;font-weight:800;background:rgba(224,101,107,.15);color:var(--bad)}
+.note{margin-top:14px;font-size:13px;color:var(--dim)}
+</style>
+<section class="sec" id="oab"><div class="wrap oab">
+ <div><span class="kick rv">Feito por advogado</span><h2 class="rv d1">As regras da OAB <span class="chrome">já vêm dentro.</span></h2><p class="lead rv d2">O Copiloto foi escrito com base no Código de Ética e Disciplina e no Provimento 205/2021. Antes de entregar, ele confere o texto e avisa quando algo precisa de atenção.</p><p class="note rv d3">A IA pode errar: a responsabilidade pelo que é publicado continua sendo do advogado. Por isso cada post vem com a base legal para você conferir.</p></div>
+ <div class="rules">
+  <div class="rule rv"><i>✕</i>Não promete resultado ("ganho garantido", "100%")</div>
+  <div class="rule rv d1"><i>✕</i>Não fala de valores, honorários ou descontos</div>
+  <div class="rule rv d2"><i>✕</i>Não oferece o serviço nem incentiva a processar</div>
+  <div class="rule rv d3"><i>✕</i>Não usa casos de clientes nem autoelogio</div>
+  <div class="rule rv d4"><i>✕</i>Não trata projeto de lei como lei aprovada</div>
+ </div>
+</div></section>
+
+<!-- ============ PARA QUEM ============ -->
+<style>
+.areas{display:flex;flex-wrap:wrap;gap:8px;margin-top:30px}
+.areas span{padding:9px 14px;border-radius:12px;background:var(--card);border:1px solid var(--line);font-size:14px}
+.areas span.more{border-style:dashed;color:#C9D3FF;border-color:rgba(124,143,255,.4)}
+.who{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:14px;margin-top:36px}
+@media(max-width:860px){.who{grid-template-columns:1fr}}
+.who div{padding:20px;border-radius:18px;background:var(--card);border:1px solid var(--line)}
+.who b{display:block;font-size:17px;margin-bottom:4px}.who p{color:var(--mute);font-size:14.5px}
+</style>
+<section class="sec" id="areas"><div class="wrap">
+ <span class="kick rv">Para quem é</span>
+ <h2 class="rv d1">Serve para a sua área. <span class="chrome">Qualquer que seja.</span></h2>
+ <p class="lead rv d2">O Banco de Temas traz ideias prontas em 18 áreas. Atua em outra? O Copiloto aprende a sua área na primeira conversa e cria temas com o comando /ideias.</p>
+ <div class="areas rv d3"><span>Trabalhista</span><span>Previdenciário</span><span>Família</span><span>Consumidor</span><span>Criminal</span><span>Cível</span><span>Empresarial</span><span>Imobiliário</span><span>Sucessões</span><span>Tributário</span><span>Bancário</span><span>Saúde</span><span>Digital e LGPD</span><span>Servidor Público</span><span>Agrário</span><span>Ambiental</span><span>Trânsito</span><span>Propriedade Intelectual</span><span class="more">+ a sua área</span></div>
+ <div class="who">
+  <div class="rv"><b>Começando a carreira</b><p>Precisa ser lembrado antes de ter indicação. O perfil é a sua vitrine.</p></div>
+  <div class="rv d1"><b>Escritório pequeno</b><p>Sem verba para social media, mas sem tempo para criar do zero.</p></div>
+  <div class="rv d2"><b>Já posta, mas sem ritmo</b><p>Quer frequência e um visual que pareça de perfil grande.</p></div>
+ </div>
+</div></section>
+
+<!-- ============ CRIADOR ============ -->
+<style>
+.me{display:grid;grid-template-columns:280px minmax(0,1fr);gap:40px;align-items:center;padding:28px;border-radius:26px;background:var(--card);border:1px solid var(--line)}
+@media(max-width:760px){.me{grid-template-columns:1fr}}
+.me img{width:100%;aspect-ratio:4/5;object-fit:cover;border-radius:18px;filter:grayscale(.2) contrast(1.05)}
+.me h3{font-size:clamp(24px,3vw,32px);margin:12px 0 12px}
+.me p{color:var(--mute);margin-bottom:10px}
+.me .sig{font-size:14px;color:#D7DCE6}
+</style>
+<section class="sec" style="padding-top:30px"><div class="wrap">
+ <div class="me rv"><img src="img/victor.webp" alt="Victor Hugo Fritz" loading="lazy">
+  <div><span class="kick">Quem criou</span><h3>"Eu montei o sistema que eu queria ter quando comecei."</h3>
+   <p>Sou o Victor Hugo Fritz, advogado. Antes da advocacia, passei 7 anos no mundo das vendas e dos negócios, e desde 2020 estudo anúncios, estratégias digitais e inteligência artificial.</p>
+   <p>Criar conteúdo é uma das maiores dores de quem advoga: o conhecimento existe, mas falta tempo para transformá-lo em post. A AdvogenIA nasceu dessa dor, com um princípio simples: a IA faz o trabalho pesado, e o advogado revisa e publica.</p>
+   <p class="sig">Victor Hugo Fritz · OAB/MG 254.499</p></div></div>
+</div></section>
+
+<!-- ============ OFERTA ============ -->
+<style>
+.offer{position:relative;max-width:620px;margin:40px auto 0;padding:34px 30px;border-radius:28px;background:linear-gradient(180deg,#121826,#0C1016);border:1px solid rgba(124,143,255,.35);box-shadow:0 0 0 1px rgba(255,255,255,.04),0 60px 120px -50px rgba(78,107,255,.7)}
+.offer::before{content:"";position:absolute;inset:-1px;border-radius:28px;padding:1px;background:linear-gradient(135deg,rgba(255,255,255,.5),transparent 35%,transparent 65%,rgba(124,143,255,.6));-webkit-mask:linear-gradient(#000 0 0) content-box,linear-gradient(#000 0 0);-webkit-mask-composite:xor;mask-composite:exclude;pointer-events:none}
+.offer ul{list-style:none;padding:0;margin:0 0 24px;display:grid;gap:10px}
+.offer li{display:flex;gap:10px;font-size:15.5px}.offer li::before{content:"✓";color:var(--ok);font-weight:800}
+.price{display:flex;align-items:flex-end;gap:12px;margin:8px 0 6px}
+.price .v{font:800 64px/1 'Inter Tight',sans-serif;letter-spacing:-.05em}
+.price .v small{font-size:26px;vertical-align:top;margin-right:4px}
+.price .s{color:var(--mute);font-size:14.5px;padding-bottom:8px}
+.offer .btn{width:100%;min-height:62px;font-size:17.5px;margin-top:10px}
+.guar{display:flex;gap:14px;align-items:center;margin-top:20px;padding:14px 16px;border-radius:14px;background:rgba(63,185,122,.07);border:1px solid rgba(63,185,122,.25);font-size:14px;color:#C9EBD8}
+.guar b{font-size:26px}
+.loss{text-align:center;margin:40px auto 0;max-width:720px;font:700 clamp(22px,3vw,30px)/1.25 'Inter Tight',sans-serif;letter-spacing:-.02em}
+.loss em{font-style:normal;color:var(--mute)}
+</style>
+<section class="sec" id="oferta"><div class="wrap">
+ <div style="text-align:center"><span class="kick rv">Acesso completo</span><h2 class="rv d1">Menos que um almoço.<br><span class="chrome">Para nunca mais travar no post.</span></h2></div>
+ <div class="offer rv d2">
+  <ul><li>Copiloto AdvogenIA para ChatGPT e Gemini</li><li>40 comandos ligados aos modelos</li><li>64 modelos para o Canva · 3 estilos · 6 paletas</li><li>210 ideias de posts em 18 áreas do Direito</li><li>12 prompts de bastidor para posicionar o perfil</li><li>Checklist da OAB, rotina semanal e 3 aulas rápidas</li><li>Atualizações da área de membros incluídas</li></ul>
+  <div class="price"><div class="v"><small>R$</small>27</div><div class="s">pagamento único<br>acesso vitalício</div></div>
+  <a class="btn" id="buy" href="#oferta">Quero a AdvogenIA agora <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14M13 6l6 6-6 6"/></svg></a>
+  <div class="micro" style="justify-content:center"><span>Acesso na hora, por e-mail</span><span>Funciona no celular</span><span>Sem mensalidade</span></div>
+  <div class="guar"><b>7</b><div><strong>Dias de garantia.</strong> Entre, teste o Copiloto e os modelos. Se não fizer sentido para você, peça o reembolso dentro de 7 dias e recebe 100% de volta.</div></div>
+ </div>
+ <p class="loss rv">Daqui a 30 dias, você pode ter 12 posts publicados. <em>Ou o mesmo perfil parado de hoje.</em></p>
+</div></section>
+
+<!-- ============ FAQ ============ -->
+<style>
+.faq{max-width:760px;margin:36px auto 0}
+.faq details{border-bottom:1px solid var(--line)}
+.faq summary{list-style:none;cursor:pointer;padding:20px 40px 20px 0;font-weight:600;font-size:17px;position:relative}
+.faq summary::-webkit-details-marker{display:none}
+.faq summary::after{content:"+";position:absolute;right:4px;top:16px;font-size:24px;color:var(--ai);transition:transform .2s}
+.faq details[open] summary::after{transform:rotate(45deg)}
+.faq p{padding:0 0 20px;color:var(--mute)}
+</style>
+<section class="sec" id="faq" style="padding-top:40px"><div class="wrap">
+ <div style="text-align:center"><span class="kick rv">Dúvidas</span><h2 class="rv d1">Perguntas que todo advogado faz <span class="chrome">antes de entrar.</span></h2></div>
+ <div class="faq">
+  <details class="rv"><summary>A IA já não faz isso de graça?</summary><p>A IA é gratuita, mas sem método ela devolve textos genéricos, longos e sem checagem da OAB. A AdvogenIA é o método: o Copiloto, os comandos ligados a cada modelo, os modelos prontos no Canva e os temas por área. Você continua usando a IA gratuita, só que agora ela trabalha do jeito certo.</p></details>
+  <details class="rv"><summary>Preciso pagar ChatGPT, Gemini ou Canva?</summary><p>Não. Tudo funciona nas versões gratuitas. As versões pagas só aumentam os limites de uso.</p></details>
+  <details class="rv"><summary>Não sou bom com tecnologia. Vou conseguir?</summary><p>Sim. A área de membros mostra cada passo dizendo onde clicar, e as 3 aulas têm menos de 1 minuto cada. Se você sabe copiar e colar, consegue.</p></details>
+  <details class="rv"><summary>Serve para a minha área?</summary><p>Serve para qualquer área do Direito. O Copiloto se adapta à área que você informar, e o Banco de Temas já traz ideias prontas em 18 áreas.</p></details>
+  <details class="rv"><summary>O conteúdo respeita as regras da OAB?</summary><p>O Copiloto foi escrito com base no Código de Ética e Disciplina e no Provimento 205/2021 e confere cada texto antes de entregar. Mesmo assim, a IA pode errar: revise sempre antes de publicar, porque a responsabilidade é do advogado.</p></details>
+  <details class="rv"><summary>Isso garante clientes?</summary><p>Não, e ninguém honesto pode garantir. O que a AdvogenIA faz é tirar a maior barreira para postar com frequência: o tempo e a tela em branco.</p></details>
+  <details class="rv"><summary>Como recebo o acesso?</summary><p>Logo após a compra, você recebe o link da área de membros. Crie a sua conta com o mesmo e-mail da compra e tudo é liberado na hora. O acesso é vitalício.</p></details>
+ </div>
+</div></section>
+
+<!-- ============ FINAL ============ -->
+<style>
+.final{text-align:center;padding:clamp(80px,12vw,140px) 0}
+.final img{width:84px;height:84px;margin:0 auto 22px;border-radius:22px;box-shadow:0 30px 60px -20px rgba(78,107,255,.7)}
+.final h2{font-size:clamp(34px,5.6vw,60px);margin-bottom:16px}
+.final .lead{margin:0 auto 30px}
+footer{border-top:1px solid var(--line);padding:30px 0 110px;color:var(--dim);font-size:13px}
+footer .wrap{display:flex;flex-wrap:wrap;gap:10px 24px;justify-content:space-between}
+.sticky{position:fixed;left:12px;right:12px;bottom:12px;z-index:55;display:none;align-items:center;justify-content:space-between;gap:12px;padding:10px 10px 10px 16px;border-radius:16px;background:rgba(16,21,29,.92);backdrop-filter:blur(12px);border:1px solid var(--line2);box-shadow:0 20px 40px -10px #000;transform:translateY(140%);transition:transform .35s}
+.sticky.on{transform:none}
+.sticky b{font-size:15px}.sticky small{display:block;color:var(--mute);font-size:12px}
+.sticky .btn{min-height:46px;padding:0 18px;font-size:15px}
+@media(max-width:760px){.sticky{display:flex}}
+</style>
+<section class="final"><div class="wrap">
+ <img class="rv" src="logo-512.png" alt="Logo AdvogenIA">
+ <h2 class="rv d1">O seu próximo cliente<br><span class="chrome">está rolando o feed agora.</span></h2>
+ <p class="lead rv d2">Faça ele ver você hoje, amanhã e na semana que vem.</p>
+ <a class="btn rv d3" href="#oferta">Quero a AdvogenIA por R$ 27</a>
+</div></section>
+<footer><div class="wrap"><span>AdvogenIA · criado por Victor Hugo Fritz · OAB/MG 254.499</span><span>Este produto não garante clientes nem resultados. Conteúdo educativo para uso do advogado, que revisa e responde pelo que publica.</span><span>Suporte: fritzadvocacia@gmail.com</span></div></footer>
+<div class="sticky" id="sticky"><div><b>AdvogenIA · R$ 27</b><small>Pagamento único · garantia de 7 dias</small></div><a class="btn" href="#oferta">Quero</a></div>
+
+<script>
+// Link do checkout: cole aqui quando a plataforma de pagamento estiver pronta.
+const CHECKOUT='';
+{
+const buy=document.getElementById('buy');
+if(CHECKOUT){buy.href=CHECKOUT;document.querySelectorAll('a.btn[href="#oferta"]').forEach(a=>{if(a.closest('#oferta'))return})}
+else buy.addEventListener('click',e=>{e.preventDefault();buy.textContent='Pagamento em configuração. Volte em breve!'});
+// vitrine
+const IM=['moderno-petroleo-carrossel-editorial-01','classico-areia-carrossel-mito-verdade-01','elegante-vinho-carrossel-perguntas-01','classico-grafite-post-numero','moderno-oliva-post-voce-sabia','elegante-minimal-post-certo-errado','classico-vinho-carrossel-erros-01','moderno-areia-carrossel-linha-do-tempo-01','elegante-petroleo-post-checklist','classico-oliva-post-glossario','moderno-grafite-carrossel-com-foto-01','classico-minimal-post-frase'];
+const mq=document.getElementById('mq');mq.innerHTML=[...IM,...IM].map(n=>`<img src="img/${n}.webp" alt="" loading="lazy">`).join('');
+// reveal
+const io=new IntersectionObserver(es=>es.forEach(e=>{if(e.isIntersecting){e.target.classList.add('in');io.unobserve(e.target)}}),{threshold:.15,rootMargin:'0px 0px -40px 0px'});
+document.querySelectorAll('.rv').forEach(el=>io.observe(el));
+// contadores
+const co=new IntersectionObserver(es=>es.forEach(e=>{if(!e.isIntersecting)return;co.unobserve(e.target);const el=e.target,to=+el.dataset.count,t0=performance.now();
+ const f=t=>{const k=Math.min(1,(t-t0)/1200);el.textContent=Math.round(to*(1-Math.pow(1-k,3)));if(k<1)requestAnimationFrame(f)};requestAnimationFrame(f)}),{threshold:.6});
+document.querySelectorAll('[data-count]').forEach(el=>co.observe(el));
+// demo do celular
+const sleep=ms=>new Promise(r=>setTimeout(r,ms));
+const cmd='/carrossel-mito direitos do consumidor';
+async function demo(){const t=document.getElementById('typed'),m=['m1','m2','m3','m4'].map(i=>document.getElementById(i));
+ while(true){m.forEach(x=>x.classList.remove('on'));t.textContent='';await sleep(500);m[0].classList.add('on');t.classList.add('caret');
+  for(const c of cmd){t.textContent+=c;await sleep(55)}t.classList.remove('caret');await sleep(500);m[1].classList.add('on');await sleep(1300);m[2].classList.add('on');await sleep(700);m[3].classList.add('on');await sleep(4200)}}
+if(!matchMedia('(prefers-reduced-motion: reduce)').matches)demo();else['m1','m2','m3','m4'].forEach(i=>document.getElementById(i).classList.add('on')),document.getElementById('typed').textContent=cmd;
+// passos com rolagem
+const st=[...document.querySelectorAll('.st')],fill=document.getElementById('fill'),stepsEl=document.getElementById('steps');
+const prog=document.getElementById('prog'),sticky=document.getElementById('sticky'),hero=document.getElementById('topo'),off=document.getElementById('oferta');
+function onScroll(){const h=document.documentElement;prog.style.width=(h.scrollTop/(h.scrollHeight-h.clientHeight)*100)+'%';
+ const mid=innerHeight*.55;let last=-1;st.forEach((s,i)=>{const r=s.getBoundingClientRect();if(r.top<mid)last=i;s.classList.toggle('act',r.top<mid&&r.bottom>innerHeight*.2)});
+ const rs=stepsEl.getBoundingClientRect();fill.style.height=Math.max(0,Math.min(rs.height-16,mid-rs.top))+'px';
+ const hb=hero.getBoundingClientRect().bottom,ob=off.getBoundingClientRect();sticky.classList.toggle('on',hb<0&&!(ob.top<innerHeight&&ob.bottom>0))}
+addEventListener('scroll',onScroll,{passive:true});onScroll();
+}
+</script>
+</body></html>
