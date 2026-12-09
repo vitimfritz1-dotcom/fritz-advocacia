@@ -77,10 +77,8 @@ p{margin:0}img{display:block;max-width:100%}
 .hero .wrap{display:grid;grid-template-columns:minmax(0,1.08fr) minmax(0,.92fr);gap:52px;align-items:center}
 @media(max-width:900px){.hero .wrap{grid-template-columns:1fr;gap:40px}}
 .hero h1{font-size:clamp(36px,5.6vw,64px);margin:16px 0 20px}
-.pains{display:flex;flex-wrap:wrap;gap:8px;margin:0 0 22px}
-.pains span{font-size:13.5px;padding:7px 12px;border-radius:999px;background:rgba(224,101,107,.08);border:1px solid rgba(224,101,107,.22);color:#F2C1C3}
 .hero .cta{margin-top:28px}
-@media(max-width:600px){.hero .btn{width:100%;font-size:16px;padding:0 20px}.phone{width:min(300px,86%);aspect-ratio:9/15.5}.hero h1{font-size:38px}.badge{font-size:12px;padding:8px 11px}}
+@media(max-width:600px){.hero .btn{width:100%;font-size:16px;padding:0 20px}.phone{width:min(290px,82%)}.hero h1{font-size:38px}.badge{font-size:12px;padding:8px 11px}}
 .rot{display:inline-grid;vertical-align:top;white-space:nowrap}
 .rot>span{grid-area:1/1;opacity:0;transform:translate3d(0,.35em,0);filter:blur(8px);transition:opacity .7s var(--ease),transform .7s var(--ease),filter .7s var(--ease)}
 .rot>span.on{opacity:1;transform:none;filter:none}.rot>span.out{opacity:0;transform:translate3d(0,-.35em,0);filter:blur(8px)}
@@ -89,71 +87,105 @@ p{margin:0}img{display:block;max-width:100%}
 .tools small{width:100%;font-size:11.5px;letter-spacing:.12em;text-transform:uppercase;color:var(--dim)}
 .tools span{padding:6px 12px;border-radius:9px;background:rgba(255,255,255,.04);border:1px solid var(--line2);color:#E6EAF1;font-weight:600}
 .tools em{font-style:normal;color:#9BE3BD}
-.stage{position:relative;perspective:1200px}
-.halo{position:absolute;inset:8% 10%;border-radius:50%;background:radial-gradient(circle,rgba(124,143,255,.55),transparent 65%);filter:blur(40px);animation:pulse 5s ease-in-out infinite}
-@keyframes pulse{50%{opacity:.55;transform:scale(1.08)}}
-.badge{position:absolute;z-index:4;padding:10px 14px;border-radius:14px;background:rgba(15,20,28,.8);backdrop-filter:blur(12px);-webkit-backdrop-filter:blur(12px);border:1px solid var(--line2);font-size:13px;box-shadow:0 20px 40px -16px #000;animation:bob 6s ease-in-out infinite}
-.badge b{color:#C9D3FF}.b1{left:-6%;top:9%}.b2{right:-4%;bottom:22%;animation-delay:-3s}
-@keyframes bob{50%{transform:translate3d(0,-8px,0)}}
-@media(max-width:520px){.b1{left:0}.b2{right:0}}
-.phone{transform-style:preserve-3d;transition:transform .8s var(--ease)}
-.phone{position:relative;width:min(340px,100%);margin:0 auto;aspect-ratio:9/18.5;border-radius:44px;padding:11px;background:linear-gradient(160deg,#3A414D,#0E1218 40%,#2A303B);box-shadow:0 0 0 1px rgba(255,255,255,.12),0 60px 120px -40px rgba(78,107,255,.65);animation:float 7s ease-in-out infinite}
-@keyframes float{50%{transform:translate3d(0,-10px,0)}}
-.phone::before{content:"";position:absolute;left:50%;top:17px;width:86px;height:24px;margin-left:-43px;border-radius:20px;background:#000;z-index:3}
-.scr{height:100%;border-radius:34px;overflow:hidden;background:#0B0E13;display:flex;flex-direction:column}
-.scr .bar{padding:46px 16px 10px;display:flex;align-items:center;gap:10px;border-bottom:1px solid var(--line);font-size:13px;font-weight:600}
-.scr .bar i{width:28px;height:28px;border-radius:8px;background:url(logo.png) center/cover}
-.scr .bar small{display:block;color:var(--ok);font-weight:500;font-size:11px}
-.chat{flex:1;padding:14px 12px;display:flex;flex-direction:column;gap:10px;overflow:hidden}
-.msg{max-width:90%;padding:10px 12px;border-radius:14px;font-size:12.5px;line-height:1.45;opacity:0;transform:translate3d(0,10px,0) scale(.98);transition:opacity .6s var(--ease),transform .6s var(--ease)}
+.stage{position:relative;perspective:1400px;padding:10px 0}
+.halo{position:absolute;inset:14% 16%;border-radius:50%;background:radial-gradient(circle,rgba(110,128,255,.42),transparent 68%);filter:blur(50px);pointer-events:none}
+.badge{position:absolute;z-index:4;display:flex;align-items:center;gap:10px;padding:9px 14px 9px 9px;border-radius:16px;background:rgba(18,22,30,.72);backdrop-filter:blur(18px) saturate(1.4);-webkit-backdrop-filter:blur(18px) saturate(1.4);box-shadow:inset 0 0 0 1px rgba(255,255,255,.1),inset 0 1px 0 rgba(255,255,255,.12),0 24px 48px -20px rgba(0,0,0,.9);font-size:12.5px;line-height:1.25;color:var(--mute);animation:bob 7s cubic-bezier(.45,0,.55,1) infinite}
+.badge b{display:block;color:#fff;font-size:13.5px;font-weight:650}
+.badge .ic{width:32px;height:32px;border-radius:10px;display:grid;place-items:center;flex:none}
+.badge .ic svg{width:17px;height:17px}
+.b1 .ic{background:linear-gradient(160deg,#5B6CFF,#3442C9);box-shadow:0 6px 16px -6px #4E5BFF}
+.b2 .ic{background:linear-gradient(160deg,#36C98A,#1E8F5E);box-shadow:0 6px 16px -6px #2FB57A}
+.b1{left:-4%;top:16%}.b2{right:-4%;bottom:18%;animation-delay:-3.5s}
+@keyframes bob{50%{transform:translate3d(0,-6px,0)}}
+@media(max-width:600px){.stage{display:flex;flex-wrap:wrap;justify-content:center;gap:10px}.stage .phone{order:-1;flex:0 0 auto;margin-bottom:8px;aspect-ratio:71.5/132}.halo{filter:none;inset:0;background:radial-gradient(closest-side,rgba(110,128,255,.28),transparent)}.badge{position:relative;inset:auto;animation:none;font-size:11px;padding:7px 12px 7px 7px}.badge b{font-size:12.5px}.badge .ic{width:28px;height:28px}}
+/* iPhone */
+.phone{position:relative;width:min(320px,100%);margin:0 auto;aspect-ratio:71.5/146.5;border-radius:54px;padding:4px;transform-style:preserve-3d;transition:transform .9s var(--ease);
+ background:linear-gradient(145deg,#8E929A 0%,#3B3F46 18%,#1B1D21 50%,#3B3F46 82%,#9A9EA6 100%);
+ box-shadow:inset 0 0 0 1px rgba(255,255,255,.28),0 1px 0 rgba(255,255,255,.2),0 70px 120px -50px rgba(60,80,255,.55),0 40px 70px -30px rgba(0,0,0,.95)}
+.phone .bz{position:absolute;inset:4px;border-radius:50px;background:#000;padding:9px}
+.phone i.k{position:absolute;width:3px;border-radius:2px;background:linear-gradient(90deg,#2A2D33,#6C7078);}
+.phone i.k1{left:-2px;top:19%;height:5%}.phone i.k2{left:-2px;top:27%;height:9%}.phone i.k3{left:-2px;top:38%;height:9%}.phone i.k4{right:-2px;top:30%;height:14%;background:linear-gradient(270deg,#2A2D33,#6C7078)}
+.scr{position:relative;height:100%;border-radius:42px;overflow:hidden;background:#0D0F13;display:flex;flex-direction:column;isolation:isolate}
+.scr::after{content:"";position:absolute;inset:0;border-radius:inherit;pointer-events:none;background:linear-gradient(125deg,rgba(255,255,255,.07) 0%,rgba(255,255,255,0) 38%);z-index:9}
+.isl{position:absolute;left:50%;top:10px;width:31%;height:27px;margin-left:-15.5%;border-radius:20px;background:#000;z-index:8}
+.sb{display:flex;justify-content:space-between;align-items:center;padding:15px 26px 0 30px;height:44px;font:600 14px -apple-system,"SF Pro Text",Inter,sans-serif;color:#fff}
+.sb .r{display:flex;gap:5px;align-items:center}.sb svg{height:11px;width:auto;fill:#fff}
+.ah{display:flex;align-items:center;justify-content:space-between;padding:8px 14px 10px;border-bottom:1px solid rgba(255,255,255,.06)}
+.ah .t{display:flex;align-items:center;gap:8px;font:600 14px Inter}.ah .t img{width:24px;height:24px;border-radius:7px}
+.ah .t small{display:block;font:500 10.5px Inter;color:#8B93A3}
+.ah .t small::before{content:"";display:inline-block;width:6px;height:6px;border-radius:50%;background:var(--ok);margin-right:5px;vertical-align:1px;box-shadow:0 0 6px var(--ok)}
+.ah svg{width:18px;height:18px;stroke:#8B93A3}
+.chat{flex:1;padding:14px 12px 8px;display:flex;flex-direction:column;gap:12px;overflow:hidden;-webkit-mask-image:linear-gradient(#000 92%,transparent)}
+.msg{opacity:0;transform:translate3d(0,8px,0);transition:opacity .7s var(--ease),transform .7s var(--ease)}
 .msg.on{opacity:1;transform:none}
-.me{align-self:flex-end;background:linear-gradient(180deg,#2B3BA8,#1E2C8A);font-family:ui-monospace,Menlo,monospace}
-.ai{align-self:flex-start;background:#151B25;border:1px solid var(--line)}
-.ai b{color:#AFBBFF;font-size:11px;letter-spacing:.04em}.ai .f{display:block;margin-top:4px}
-.caret::after{content:"▍";animation:blink 1s steps(1) infinite;color:#AFBBFF}@keyframes blink{50%{opacity:0}}
-.slides{display:flex;gap:6px}.slides img{width:31%;border-radius:6px;box-shadow:0 10px 20px -10px #000;opacity:0;transform:translate3d(0,14px,0) rotate(-2deg);transition:opacity .7s var(--ease),transform .7s var(--ease)}
-.slides.on img{opacity:1;transform:none}.slides.on img:nth-child(2){transition-delay:.12s}.slides.on img:nth-child(3){transition-delay:.24s}
-.okl{font-size:11px;color:var(--ok);opacity:0;transition:opacity .6s}.okl.on{opacity:1}
+.me{align-self:flex-end;max-width:84%;padding:9px 13px;border-radius:18px 18px 5px 18px;background:#2A2F3A;font:500 12.5px ui-monospace,"SF Mono",Menlo,monospace;color:#fff}
+.ai{display:flex;gap:9px;align-self:stretch;font-size:12.5px;line-height:1.5;color:#E3E7EE}
+.ai .av{flex:none;width:22px;height:22px;border-radius:50%;background:url(logo.png) center/cover;box-shadow:0 0 0 1px rgba(255,255,255,.12)}
+.ai b{display:block;font:700 9.5px Inter;letter-spacing:.1em;color:#9FAEFF;margin-top:6px}.ai b:first-child{margin-top:2px}
+.dots{display:inline-flex;gap:4px;padding:6px 0}.dots i{width:6px;height:6px;border-radius:50%;background:#8B93A3;animation:dt 1.2s infinite}.dots i:nth-child(2){animation-delay:.15s}.dots i:nth-child(3){animation-delay:.3s}
+@keyframes dt{0%,60%,100%{opacity:.3;transform:none}30%{opacity:1;transform:translateY(-2px)}}
+.caret::after{content:"";display:inline-block;width:1.5px;height:1em;margin-left:1px;vertical-align:-2px;background:#AFBBFF;animation:blink 1s steps(1) infinite}@keyframes blink{50%{opacity:0}}
+.slides{display:flex;gap:6px;padding-left:31px}.slides img{width:31%;border-radius:6px;box-shadow:0 10px 20px -10px #000,0 0 0 1px rgba(255,255,255,.06);opacity:0;transform:translate3d(0,12px,0) scale(.96);transition:opacity .8s var(--ease),transform .8s var(--ease)}
+.slides.on img{opacity:1;transform:none}.slides.on img:nth-child(2){transition-delay:.1s}.slides.on img:nth-child(3){transition-delay:.2s}
+.okl{display:flex;align-items:center;gap:6px;margin-left:31px;font-size:10.5px;font-weight:600;color:#7FD9AA;opacity:0;transition:opacity .6s}.okl.on{opacity:1}
+.okl svg{width:12px;height:12px}
+.inp{margin:6px 10px 10px;display:flex;align-items:center;gap:8px;padding:6px 6px 6px 14px;border-radius:22px;background:#1A1E26;box-shadow:inset 0 0 0 1px rgba(255,255,255,.07);font-size:12px;color:#6B7483}
+.inp span{flex:1}.inp i{width:28px;height:28px;border-radius:50%;background:#fff;display:grid;place-items:center}.inp i svg{width:14px;height:14px;stroke:#0A0D12}
+.hb{height:5px;width:36%;margin:0 auto 8px;border-radius:3px;background:rgba(255,255,255,.75)}
 </style>
 <section class="hero" id="topo"><div class="wrap">
  <div>
-  <div class="pains rv"><span>Audiência</span><span>Cliente no WhatsApp</span><span>Prazo</span><span class="clock">🕙 <b id="clk">22:47</b> · e o post?</span></div>
   <h1 class="rv d1">Trabalhou o dia inteiro e ainda tem que <span class="rot" id="rot"><span class="chrome on">pensar em post?</span><span class="chrome">gravar vídeo?</span><span class="chrome">escrever legenda?</span><span class="chrome">criar carrossel?</span></span></h1>
   <p class="lead rv d2">Com a Advogen<span class="ia">IA</span>, você digita um comando e a IA entrega o seu carrossel, post ou roteiro de vídeo prontos para colar no Canva. Em minutos, sem juridiquês e dentro das regras da OAB.</p>
   <div class="cta rv d3"><a class="btn" href="#oferta">Quero parar de travar no conteúdo <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14M13 6l6 6-6 6"/></svg></a>
    <div class="micro"><span>R$ 27,90 uma vez</span><span>Acesso vitalício</span><span>Garantia de 7 dias</span></div></div>
   <div class="tools rv d4"><small>Funciona com o que você já tem</small><span>ChatGPT</span><span>Gemini</span><span>Canva</span><em>versões gratuitas</em></div>
  </div>
- <div class="rv d2 stage" id="stage"><div class="halo"></div><div class="badge b1">⚡ Pronto em <b>3 min</b></div><div class="badge b2">🛡️ Checagem <b>OAB</b></div><div class="phone" id="phone"><div class="scr">
-  <div class="bar"><i></i><div>Copiloto AdvogenIA<small>● ativo no seu ChatGPT</small></div></div>
-  <div class="chat">
-   <div class="msg me" id="m1"><span id="typed"></span></div>
-   <div class="msg ai" id="m2"><b>CAPA</b><span class="f">Mito ou verdade? 4 frases sobre seus direitos nas compras</span><b class="f">SLIDE 2 · MITO</b><span class="f">"A loja física é obrigada a trocar só porque você não gostou." Sem defeito, depende da política da loja…</span></div>
-   <div class="slides" id="m3"><img src="img/classico-areia-carrossel-mito-verdade-01.webp" alt="Capa do carrossel"><img src="img/classico-areia-carrossel-mito-verdade-02.webp" alt="Slide 2"><img src="img/classico-areia-carrossel-mito-verdade-03.webp" alt="Slide 3"></div>
-   <div class="okl" id="m4">✓ Pronto para o Canva · Checagem OAB: ok</div>
+ <div class="rv d2 stage" id="stage"><div class="halo"></div>
+  <div class="badge b1"><span class="ic"><svg viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="13" r="8"/><path d="M12 9v4l2.5 2M9 2h6"/></svg></span><span>Pronto em<b>3 minutos</b></span></div>
+  <div class="badge b2"><span class="ic"><svg viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3l8 3v6c0 4.5-3.4 8.3-8 9-4.6-.7-8-4.5-8-9V6z"/><path d="M8.5 12l2.5 2.5 4.5-5"/></svg></span><span>Checagem<b>Ética OAB</b></span></div>
+  <div class="phone" id="phone"><i class="k k1"></i><i class="k k2"></i><i class="k k3"></i><i class="k k4"></i><div class="bz"><div class="scr">
+   <div class="isl"></div>
+   <div class="sb"><span>9:41</span><span class="r"><svg viewBox="0 0 18 12"><rect x="0" y="8" width="3" height="4" rx="1"/><rect x="5" y="5.5" width="3" height="6.5" rx="1"/><rect x="10" y="3" width="3" height="9" rx="1"/><rect x="15" y="0" width="3" height="12" rx="1"/></svg><svg viewBox="0 0 16 12"><path d="M8 2.2c2.3 0 4.4.9 6 2.4l1.2-1.3A10.4 10.4 0 0 0 8 .4 10.4 10.4 0 0 0 .8 3.3L2 4.6a8.6 8.6 0 0 1 6-2.4zm0 3.6c1.3 0 2.5.5 3.4 1.3l1.3-1.3A6.6 6.6 0 0 0 8 4a6.6 6.6 0 0 0-4.7 1.8l1.3 1.3c.9-.8 2.1-1.3 3.4-1.3zM8 9.4l2-2a2.9 2.9 0 0 0-4 0z"/></svg><svg viewBox="0 0 27 12"><rect x=".5" y=".5" width="22" height="11" rx="3.2" fill="none" stroke="#fff" opacity=".45"/><rect x="2" y="2" width="19" height="8" rx="2"/><rect x="24" y="4" width="2" height="4" rx="1" opacity=".45"/></svg></span></div>
+   <div class="ah"><div class="t"><img src="logo.png" alt=""><div>Copiloto AdvogenIA<small>ativo no seu ChatGPT</small></div></div><svg viewBox="0 0 24 24" fill="none" stroke-width="2" stroke-linecap="round"><path d="M4 7h16M4 12h16M4 17h10"/></svg></div>
+   <div class="chat">
+    <div class="msg me" id="m1"><span id="typed"></span></div>
+    <div class="msg ai" id="m2"><i class="av"></i><div><span class="dots" id="dots"><i></i><i></i><i></i></span><div id="ans" style="display:none"><b>CAPA</b>Mito ou verdade? 4 frases sobre seus direitos nas compras<b>SLIDE 2 · MITO</b>"A loja é obrigada a trocar só porque você não gostou." Sem defeito, depende da política da loja.</div></div></div>
+    <div class="slides" id="m3"><img src="img/classico-areia-carrossel-mito-verdade-01.webp" alt="Capa do carrossel"><img src="img/classico-areia-carrossel-mito-verdade-02.webp" alt="Slide 2"><img src="img/classico-areia-carrossel-mito-verdade-03.webp" alt="Slide 3"></div>
+    <div class="okl" id="m4"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg>Pronto para o Canva · Checagem OAB ok</div>
+   </div>
+   <div class="inp"><span>Digite um comando…</span><i><svg viewBox="0 0 24 24" fill="none" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"><path d="M12 19V5M6 11l6-6 6 6"/></svg></i></div>
+   <div class="hb"></div>
   </div></div></div></div>
 </div></section>
 
 <!-- 2 · ANTES x DEPOIS -->
 <style>
-.ba{display:grid;grid-template-columns:1fr 1fr;gap:14px;margin-top:38px;text-align:left}
-@media(max-width:760px){.ba{grid-template-columns:1fr}}
-.col,.stp{--mx:50%;--my:0%}.col::after,.stp::after{content:"";position:absolute;inset:0;border-radius:inherit;background:radial-gradient(300px circle at var(--mx) var(--my),rgba(124,143,255,.12),transparent 60%);opacity:0;transition:opacity .4s;pointer-events:none}.col:hover::after,.stp:hover::after{opacity:1}
-.col{position:relative;padding:26px;border-radius:22px;border:1px solid var(--line);background:var(--card)}
-.col h3{font-size:20px;margin-bottom:14px;display:flex;align-items:center;gap:10px}
-.col h3 i{width:10px;height:10px;border-radius:50%}
-.col ul{list-style:none;margin:0;padding:0;display:grid;gap:12px}
-.col li{display:flex;gap:10px;font-size:15.5px;color:#D7DCE6}
-.col.no h3 i{background:var(--bad)}.col.no li::before{content:"✕";color:var(--bad);font-weight:800}
-.col.yes{border-color:rgba(124,143,255,.4);background:radial-gradient(100% 100% at 100% 0%,rgba(78,107,255,.16),transparent 60%),var(--card);box-shadow:0 30px 70px -40px rgba(78,107,255,.8)}
-.col.yes h3 i{background:var(--ok);box-shadow:0 0 10px var(--ok)}.col.yes li::before{content:"✓";color:var(--ok);font-weight:800}
+.cmp{position:relative;margin-top:40px;text-align:left;border-radius:26px;padding:8px;background:linear-gradient(180deg,rgba(255,255,255,.05),rgba(255,255,255,.015));box-shadow:inset 0 0 0 1px rgba(255,255,255,.08),0 50px 100px -60px rgba(78,107,255,.7)}
+.ch,.cr{display:grid;grid-template-columns:120px 1fr 1fr;gap:0 24px;align-items:center}
+.ch{padding:14px 20px 12px;font:600 12px Inter;letter-spacing:.1em;text-transform:uppercase;color:var(--dim)}
+.ch .h2c{color:#C9D3FF;display:flex;align-items:center;gap:8px}.ch .h2c img{width:18px;height:18px;border-radius:5px}
+.crs{border-radius:20px;background:#0C1017;box-shadow:inset 0 0 0 1px var(--line);overflow:hidden;position:relative}
+.crs::before{content:"";position:absolute;top:0;bottom:0;right:0;width:calc((100% - 208px)/2 + 32px);background:linear-gradient(180deg,rgba(78,107,255,.10),rgba(78,107,255,.03));border-left:1px solid rgba(124,143,255,.22);pointer-events:none}
+.cr{position:relative;padding:18px 20px;border-top:1px solid var(--line)}.cr:first-child{border-top:0}
+.cr .tp{font:600 12.5px Inter;color:var(--mute)}
+.cr .bf,.cr .af{display:flex;gap:11px;align-items:flex-start;font-size:15px;line-height:1.45}
+.cr .bf{color:#7C8494}.cr .af{color:#F2F4F8;font-weight:500}
+.cr i{flex:none;width:22px;height:22px;border-radius:50%;display:grid;place-items:center;margin-top:-1px}.cr i svg{width:12px;height:12px}
+.cr i.x{color:#B9727A;background:rgba(224,101,107,.1);box-shadow:inset 0 0 0 1px rgba(224,101,107,.22)}
+.cr i.v{color:#fff;background:linear-gradient(160deg,#36C98A,#1E8F5E);box-shadow:0 4px 12px -4px rgba(47,181,122,.8)}
+@media(max-width:760px){.cmp{padding:6px;border-radius:22px}.ch{display:none}.crs::before{display:none}
+ .cr{grid-template-columns:1fr;gap:10px;padding:18px 16px}
+ .cr .tp{font-size:10.5px;letter-spacing:.12em;text-transform:uppercase;color:var(--dim)}
+ .cr .bf{font-size:14px;text-decoration:line-through;text-decoration-color:rgba(224,101,107,.45)}
+ .cr .af{font-size:15.5px;padding:12px 13px;border-radius:14px;background:linear-gradient(180deg,rgba(78,107,255,.12),rgba(78,107,255,.04));box-shadow:inset 0 0 0 1px rgba(124,143,255,.2)}}
 </style>
 <section class="sec"><div class="wrap center">
  <span class="kick rv">O que muda</span>
  <h2 class="rv d1">Hoje o post fica para amanhã.<br><span class="chrome">Com a AdvogenIA, ele sai hoje.</span></h2>
- <div class="ba">
-  <div class="col no rv d1"><h3><i></i>Sem a AdvogenIA</h3><ul><li>Uma hora olhando a tela em branco</li><li>IA devolvendo texto genérico e com cara de robô</li><li>Texto que não cabe no slide</li><li>"Isso pode pela OAB?" e o post não sai</li><li>Perfil parado, cliente esquecendo de você</li></ul></div>
-  <div class="col yes rv d2"><h3><i></i>Com a AdvogenIA</h3><ul><li>Um comando e o texto chega pronto</li><li>Linguagem simples, do jeito que o cliente entende</li><li>Cada campo no tamanho exato do modelo</li><li>Regras da OAB conferidas a cada post</li><li>Posts toda semana, sem virar noite</li></ul></div>
+ <div class="cmp rv d2">
+  <div class="ch"><span></span><span>Sem a AdvogenIA</span><span class="h2c"><img src="logo.png" alt="">Com a AdvogenIA</span></div>
+  <div class="crs"><div class="cr rv"><span class="tp">Ideia</span><span class="bf"><i class="x"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round"><path d="M7 7l10 10M17 7L7 17"/></svg></i>Uma hora olhando a tela em branco</span><span class="af"><i class="v"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg></i>Um comando e o texto chega pronto</span></div><div class="cr rv"><span class="tp">Linguagem</span><span class="bf"><i class="x"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round"><path d="M7 7l10 10M17 7L7 17"/></svg></i>IA devolvendo texto genérico, com cara de robô</span><span class="af"><i class="v"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg></i>Linguagem simples, do jeito que o cliente entende</span></div><div class="cr rv"><span class="tp">Formato</span><span class="bf"><i class="x"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round"><path d="M7 7l10 10M17 7L7 17"/></svg></i>Texto que não cabe no slide</span><span class="af"><i class="v"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg></i>Cada campo no tamanho exato do modelo</span></div><div class="cr rv"><span class="tp">Ética</span><span class="bf"><i class="x"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round"><path d="M7 7l10 10M17 7L7 17"/></svg></i>"Isso pode pela OAB?" e o post não sai</span><span class="af"><i class="v"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg></i>Regras da OAB conferidas a cada post</span></div><div class="cr rv"><span class="tp">Constância</span><span class="bf"><i class="x"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round"><path d="M7 7l10 10M17 7L7 17"/></svg></i>Perfil parado, cliente esquecendo de você</span><span class="af"><i class="v"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg></i>Posts toda semana, sem virar noite</span></div></div>
  </div>
 </div></section>
 
@@ -335,19 +367,18 @@ const io=new IntersectionObserver(es=>es.forEach(e=>{if(e.isIntersecting){e.targ
 document.querySelectorAll('.rv,#stack').forEach(el=>el.closest('.hero')?requestAnimationFrame(()=>el.classList.add('in')):io.observe(el));
 document.querySelectorAll('#stack li').forEach((li,i)=>li.style.transitionDelay=(.15+i*.09)+'s');
 const sleep=ms=>new Promise(r=>setTimeout(r,ms)),cmd='/carrossel-mito consumidor',m=['#m1','#m2','#m3','#m4'].map($),t=$('#typed');
-async function demo(){while(true){m.forEach(x=>x.classList.remove('on'));t.textContent='';await sleep(700);m[0].classList.add('on');t.classList.add('caret');
- for(const c of cmd){t.textContent+=c;await sleep(48)}t.classList.remove('caret');await sleep(450);m[1].classList.add('on');await sleep(1200);m[2].classList.add('on');await sleep(900);m[3].classList.add('on');await sleep(4500)}}
-if(matchMedia('(prefers-reduced-motion: reduce)').matches){m.forEach(x=>x.classList.add('on'));t.textContent=cmd}else demo();
+const dots=$('#dots'),ans=$('#ans');
+async function demo(){while(true){m.forEach(x=>x.classList.remove('on'));t.textContent='';dots.style.display='';ans.style.display='none';await sleep(800);m[0].classList.add('on');t.classList.add('caret');
+ for(const c of cmd){t.textContent+=c;await sleep(55)}t.classList.remove('caret');await sleep(500);m[1].classList.add('on');await sleep(1300);dots.style.display='none';ans.style.display='';m[1].classList.remove('on');void m[1].offsetWidth;m[1].classList.add('on');await sleep(1100);m[2].classList.add('on');await sleep(900);m[3].classList.add('on');await sleep(5000)}}
+if(matchMedia('(prefers-reduced-motion: reduce)').matches){m.forEach(x=>x.classList.add('on'));t.textContent=cmd;dots.style.display='none';ans.style.display=''}else demo();
 // palavra que alterna no título
 const rs=[...document.querySelectorAll('#rot>span')];let ri=0;
 if(!matchMedia('(prefers-reduced-motion: reduce)').matches)setInterval(()=>{const a=rs[ri];a.classList.remove('on');a.classList.add('out');ri=(ri+1)%rs.length;const b=rs[ri];b.classList.remove('out');void b.offsetWidth;b.classList.add('on');setTimeout(()=>a.classList.remove('out'),700)},2600);
-// relógio que avança: o tempo passando sem o post sair
-let mins=22*60+47;setInterval(()=>{mins=(mins+1)%1440;$('#clk').textContent=String(Math.floor(mins/60)).padStart(2,'0')+':'+String(mins%60).padStart(2,'0')},2200);
 // celular inclina com o mouse
 const stage=$('#stage'),phone=$('#phone');
-if(matchMedia('(hover:hover)').matches){stage.addEventListener('mousemove',e=>{const r=stage.getBoundingClientRect(),x=(e.clientX-r.left)/r.width-.5,y=(e.clientY-r.top)/r.height-.5;phone.style.transform=`rotateY(${x*14}deg) rotateX(${-y*10}deg)`});stage.addEventListener('mouseleave',()=>phone.style.transform='')}
+if(matchMedia('(hover:hover)').matches){stage.addEventListener('mousemove',e=>{const r=stage.getBoundingClientRect(),x=(e.clientX-r.left)/r.width-.5,y=(e.clientY-r.top)/r.height-.5;phone.style.transform=`rotateY(${x*10}deg) rotateX(${-y*7}deg)`});stage.addEventListener('mouseleave',()=>phone.style.transform='')}
 // luz que segue o mouse nos cards
-document.querySelectorAll('.col,.stp').forEach(c=>c.addEventListener('mousemove',e=>{const r=c.getBoundingClientRect();c.style.setProperty('--mx',e.clientX-r.left+'px');c.style.setProperty('--my',e.clientY-r.top+'px')}));
+document.querySelectorAll('.stp').forEach(c=>c.addEventListener('mousemove',e=>{const r=c.getBoundingClientRect();c.style.setProperty('--mx',e.clientX-r.left+'px');c.style.setProperty('--my',e.clientY-r.top+'px')}));
 // preço cai de R$ 409 para R$ 27,90 quando a oferta aparece
 const pv=$('#pv'),pc=$('#pc'),price=$('#price');let done=false;
 new IntersectionObserver((es,o)=>{if(!es[0].isIntersecting||done)return;done=true;o.disconnect();const t0=performance.now()+900,D=1600;
