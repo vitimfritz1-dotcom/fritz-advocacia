@@ -719,6 +719,7 @@ h2 .soft>span{--fill:0%;background:linear-gradient(90deg,var(--ink) var(--fill),
 .htrust span{font-size:13.5px;color:var(--ink-3);line-height:1.35}
 .htrust b{display:block;font-size:14.5px;font-weight:600;color:var(--ink);letter-spacing:-.01em}
 @media (min-width:860px){.htrust{grid-template-columns:repeat(3,1fr);gap:18px}}
+.tv-p .ring .fg{transition:stroke-dashoffset .5s var(--ease)}
 @media (prefers-reduced-motion:reduce){
   *,*::before,*::after{animation:none!important;transition:none!important}
   .rv,.link .q{opacity:1!important;transform:none!important;filter:none!important}
@@ -1087,6 +1088,26 @@ showSit('mei');
 const DOCS=[['me','Oi, Dr. Victor Hugo! Seguem os documentos 📎'],['file','RG e CPF.jpg','1,2 MB'],['file','Certidão de nascimento.pdf','420 KB'],['file','Comprovante de endereço.jpg','860 KB'],['th','Recebi tudo! **Está tudo certo.** Já vou dar entrada no seu pedido no INSS e te aviso de cada passo.'],['me','Combinado! 🙏']];
 autoplay(document.getElementById('docChat'),()=>DOCS);
 
+/* análise antes do envio: acompanha a rolagem */
+(()=>{
+  const P=document.getElementById('tvP');if(!P)return;
+  const doc=document.querySelector('.at-doc'),ring=P.querySelector('.ring .fg'),n=document.getElementById('atN'),msg=document.getElementById('atMsg');
+  const pins=doc?[...doc.querySelectorAll('[data-p]')]:[],tvs=[...P.querySelectorAll('.tv')],items=[...pins,...tvs],C=326.7;
+  pins.forEach(p=>p.dataset.m='Conferindo os documentos médicos…');
+  ring.style.strokeDasharray=C;ring.style.strokeDashoffset=C;
+  let last=-1,tick=0;
+  function upd(){
+    tick=0;const line=innerHeight*.72;let k=0;
+    items.forEach(el=>{const on=el.getBoundingClientRect().top<line;el.classList.toggle('on',on);if(on)k++});
+    if(doc)doc.classList.toggle('scan',k>0&&k<pins.length);
+    if(k===last)return;last=k;
+    const f=k/items.length;ring.style.strokeDashoffset=C*(1-f);n.textContent=Math.round(f*100)+'%';
+    P.classList.toggle('full',k===items.length);
+    msg.textContent=k===0?'Role a página para acompanhar':k===items.length?P.dataset.done:items[k].dataset.m;
+  }
+  addEventListener('scroll',()=>{if(!tick)tick=requestAnimationFrame(upd)},{passive:true});
+  addEventListener('resize',upd);upd();
+})();
 /* simulador */
 const SIMC={mei:{fix:1621,n:'A MEI recebe um salário mínimo por mês: R$ 1.621 em 2026. Não precisa mais ter 10 meses pagos.'},rur:{fix:1621,n:'A trabalhadora rural recebe um salário mínimo por mês. O que conta é provar o trabalho no campo.'},clt:{lbl:'Seu salário por mês',max:15000,n:'Com carteira assinada, o valor é o seu salário. Em empresa, quem paga é a própria empresa; para a empregada doméstica, é o INSS.'},aut:{lbl:'Quanto você contribuía por mês',max:8475.55,n:'Para autônoma e desempregada, o INSS calcula o valor a partir das últimas contribuições. Nunca menos que R$ 1.621 nem mais que o teto, R$ 8.475,55.'}};
 const brl=v=>'R$ '+v.toLocaleString('pt-BR',{minimumFractionDigits:v%1?2:0,maximumFractionDigits:2});

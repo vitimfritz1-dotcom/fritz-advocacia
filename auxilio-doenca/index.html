@@ -767,6 +767,8 @@ h2 .soft>span{--fill:0%;background:linear-gradient(90deg,var(--ink) var(--fill),
 .htrust span{font-size:13.5px;color:var(--ink-3);line-height:1.35}
 .htrust b{display:block;font-size:14.5px;font-weight:600;color:var(--ink);letter-spacing:-.01em}
 @media (min-width:860px){.htrust{grid-template-columns:repeat(3,1fr);gap:18px}}
+.tv-p .ring .fg{transition:stroke-dashoffset .5s var(--ease)}
+.at-l,.at-sig,.at-ok{transition:background .35s,box-shadow .35s}
 @media (prefers-reduced-motion:reduce){
   *,*::before,*::after{animation:none!important;transition:none!important}
   .rv,.link .q{opacity:1!important;transform:none!important;filter:none!important}
@@ -1159,20 +1161,25 @@ showSit('clt');
 const DOCS=[['me','Oi, Dr. Victor Hugo! Seguem os documentos 📎'],['file','Atestado médico.pdf','380 KB'],['file','RG e CPF.jpg','1,2 MB'],['file','Laudo do exame.pdf','640 KB'],['th','Recebi tudo! **O atestado está completo.** Já vou fazer o pedido pelo Atestmed e te aviso de cada passo.'],['me','Combinado! 🙏']];
 autoplay(document.getElementById('docChat'),()=>DOCS);
 
-/* análise antes do envio (demonstração) */
+/* análise antes do envio: acompanha a rolagem */
 (()=>{
   const P=document.getElementById('tvP');if(!P)return;
-  const RMx=matchMedia('(prefers-reduced-motion: reduce)').matches,W=ms=>new Promise(r=>setTimeout(r,RMx?0:ms));
   const doc=document.querySelector('.at-doc'),ring=P.querySelector('.ring .fg'),n=document.getElementById('atN'),msg=document.getElementById('atMsg');
-  const pins=doc?[...doc.querySelectorAll('[data-p]')]:[],tvs=[...P.querySelectorAll('.tv')],C=326.7,base=pins.length?.3:0;
+  const pins=doc?[...doc.querySelectorAll('[data-p]')]:[],tvs=[...P.querySelectorAll('.tv')],items=[...pins,...tvs],C=326.7;
+  pins.forEach(p=>p.dataset.m='Conferindo os documentos médicos…');
   ring.style.strokeDasharray=C;ring.style.strokeDashoffset=C;
-  const set=k=>{ring.style.strokeDashoffset=C*(1-k);n.textContent=Math.round(k*100)+'%'};
-  async function run(){
-    if(doc){doc.classList.add('scan');msg.textContent='Conferindo os documentos médicos…';for(let i=0;i<pins.length;i++){await W(320);pins[i].classList.add('on');set((i+1)/pins.length*base)}doc.classList.remove('scan')}
-    for(let i=0;i<tvs.length;i++){msg.textContent=tvs[i].dataset.m;await W(850);tvs[i].classList.add('on');set(base+(i+1)/tvs.length*(1-base))}
-    P.classList.add('full');msg.textContent=P.dataset.done;
+  let last=-1,tick=0;
+  function upd(){
+    tick=0;const line=innerHeight*.72;let k=0;
+    items.forEach(el=>{const on=el.getBoundingClientRect().top<line;el.classList.toggle('on',on);if(on)k++});
+    if(doc)doc.classList.toggle('scan',k>0&&k<pins.length);
+    if(k===last)return;last=k;
+    const f=k/items.length;ring.style.strokeDashoffset=C*(1-f);n.textContent=Math.round(f*100)+'%';
+    P.classList.toggle('full',k===items.length);
+    msg.textContent=k===0?'Role a página para acompanhar':k===items.length?P.dataset.done:items[k].dataset.m;
   }
-  new IntersectionObserver((es,o)=>{if(es[0].isIntersecting){o.disconnect();run()}},{threshold:.3}).observe(P);
+  addEventListener('scroll',()=>{if(!tick)tick=requestAnimationFrame(upd)},{passive:true});
+  addEventListener('resize',upd);upd();
 })();
 /* simulador */
 const brl=v=>'R$ '+v.toLocaleString('pt-BR',{minimumFractionDigits:v%1?2:0,maximumFractionDigits:2});
