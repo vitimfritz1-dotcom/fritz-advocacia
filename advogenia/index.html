@@ -39,7 +39,7 @@ p{margin:0}img{display:block;max-width:100%}
 .btn:hover{transform:translateY(-2px) scale(1.01);box-shadow:inset 0 1px 0 rgba(255,255,255,.7),0 26px 56px -16px rgba(124,143,255,1),0 0 0 1px rgba(255,255,255,.35)}
 .btn svg{width:18px;height:18px;transition:transform .5s var(--ease)}.btn:hover svg{transform:translateX(3px)}
 .micro{display:flex;flex-wrap:wrap;gap:6px 16px;margin-top:14px;font-size:13.5px;color:var(--mute)}
-.micro span::before{content:"✓ ";color:var(--ok);font-weight:700}
+.micro span::before{content:"";display:inline-block;width:5px;height:5px;border-radius:50%;background:#7C8FFF;box-shadow:0 0 8px #7C8FFF;margin-right:8px;vertical-align:2px}
 :focus-visible{outline:2px solid var(--ai);outline-offset:3px}
 .rv{opacity:0;transform:translate3d(0,34px,0);filter:blur(6px);transition:opacity 1.1s var(--ease),transform 1.1s var(--ease),filter 1.1s var(--ease);will-change:transform,opacity}
 .rv.in{opacity:1;transform:none;filter:none}
@@ -264,56 +264,77 @@ p{margin:0}img{display:block;max-width:100%}
 
 <!-- 5 · OFERTA -->
 <style>
-.offer{position:relative;max-width:640px;margin:40px auto 0;padding:32px 28px;border-radius:28px;background:linear-gradient(180deg,#121826,#0B0F15);border:1px solid rgba(124,143,255,.35);box-shadow:0 70px 140px -60px rgba(78,107,255,.8)}
-.offer::before{content:"";position:absolute;inset:-1px;border-radius:28px;padding:1px;background:linear-gradient(135deg,rgba(255,255,255,.55),transparent 35%,transparent 65%,rgba(124,143,255,.7));-webkit-mask:linear-gradient(#000 0 0) content-box,linear-gradient(#000 0 0);-webkit-mask-composite:xor;mask-composite:exclude;pointer-events:none}
-.stack{list-style:none;margin:0;padding:0}
-.stack li{display:grid;grid-template-columns:auto minmax(0,1fr) auto;gap:12px;align-items:center;padding:14px 0;border-bottom:1px dashed var(--line2);opacity:0;transform:translate3d(0,14px,0);transition:opacity .7s var(--ease),transform .7s var(--ease)}
-.stack.in li{opacity:1;transform:none}
-.stack li::before{content:"✓";width:24px;height:24px;border-radius:7px;display:grid;place-items:center;font-size:13px;font-weight:800;color:#0A0D12;background:linear-gradient(180deg,#9BE3BD,#3FB97A)}
-.stack b{display:block;font-size:15.5px}
-.stack b i{font-style:normal;font-size:10.5px;letter-spacing:.08em;padding:2px 7px;border-radius:6px;margin-left:6px;vertical-align:2px;color:#1A1405;background:linear-gradient(180deg,#FFE7A3,#E0B54B)}
-.off{font-style:normal;margin-left:8px;font:800 13px Inter;padding:3px 8px;border-radius:7px;background:rgba(224,101,107,.15);color:#F2A3A7}
-.day{margin-top:12px;font-size:14px;color:var(--mute)}.day b{color:var(--ink)}
-.ring{position:absolute;inset:-2px;border-radius:30px;padding:2px;background:conic-gradient(from var(--a),transparent 0 70%,#7C8FFF 82%,#fff 88%,#7C8FFF 94%,transparent);-webkit-mask:linear-gradient(#000 0 0) content-box,linear-gradient(#000 0 0);-webkit-mask-composite:xor;mask-composite:exclude;animation:spin 6s linear infinite;pointer-events:none;opacity:.9}
+.offer{position:relative;max-width:660px;margin:40px auto 0;padding:0;border-radius:30px;background:linear-gradient(180deg,#111623,#0A0D13 70%);box-shadow:inset 0 0 0 1px rgba(255,255,255,.07),0 80px 160px -70px rgba(78,107,255,.85),0 30px 60px -30px rgba(0,0,0,.9);overflow:hidden}
+.offer::before{content:"";position:absolute;inset:0;border-radius:inherit;padding:1px;background:linear-gradient(160deg,rgba(255,255,255,.45),rgba(255,255,255,.04) 30%,rgba(255,255,255,0) 60%,rgba(124,143,255,.55));-webkit-mask:linear-gradient(#000 0 0) content-box,linear-gradient(#000 0 0);-webkit-mask-composite:xor;mask-composite:exclude;pointer-events:none;z-index:2}
+.ring{position:absolute;inset:0;border-radius:30px;padding:1.5px;background:conic-gradient(from var(--a),transparent 0 78%,rgba(124,143,255,.9) 88%,#fff 92%,rgba(124,143,255,.9) 96%,transparent);-webkit-mask:linear-gradient(#000 0 0) content-box,linear-gradient(#000 0 0);-webkit-mask-composite:xor;mask-composite:exclude;animation:spin 7s linear infinite;pointer-events:none;z-index:3}
 @property --a{syntax:'<angle>';inherits:false;initial-value:0deg}
 @keyframes spin{to{--a:360deg}}
+.ohd{display:flex;align-items:center;gap:14px;padding:22px 26px;border-bottom:1px solid var(--line);background:radial-gradient(120% 180% at 0% 0%,rgba(78,107,255,.16),transparent 55%)}
+.ohd img{width:46px;height:46px;border-radius:13px;box-shadow:0 10px 24px -10px rgba(78,107,255,.9),0 0 0 1px rgba(255,255,255,.12)}
+.ohd b{display:block;font:700 17px 'Inter Tight',Inter;letter-spacing:-.01em}.ohd small{color:var(--mute);font-size:13px}
+.ohd .tag{margin-left:auto;font:650 11px Inter;letter-spacing:.1em;text-transform:uppercase;padding:7px 11px;border-radius:999px;color:#DDE3FF;background:rgba(124,143,255,.12);box-shadow:inset 0 0 0 1px rgba(124,143,255,.3)}
+.obd{padding:8px 26px 26px}
+.stack{list-style:none;margin:0;padding:0}
+.stack li{display:grid;grid-template-columns:40px minmax(0,1fr) auto;gap:14px;align-items:center;padding:15px 0;border-bottom:1px solid var(--line);opacity:0;transform:translate3d(0,12px,0);transition:opacity .8s var(--ease),transform .8s var(--ease)}
+.stack.in li{opacity:1;transform:none}
+.ico{width:40px;height:40px;border-radius:12px;display:grid;place-items:center;color:#C9D3FF;background:linear-gradient(180deg,rgba(255,255,255,.07),rgba(255,255,255,.02));box-shadow:inset 0 0 0 1px rgba(255,255,255,.09),inset 0 1px 0 rgba(255,255,255,.1)}
+.ico svg{width:20px;height:20px}
+.stack .tx b{display:block;font-size:15.5px;font-weight:600;color:#F2F4F8}
+.stack .tx small{display:block;color:var(--mute);font-size:13px;line-height:1.4;margin-top:2px}
+.stack .v{text-align:right;font:600 15px Inter;color:#D7DCE6;white-space:nowrap;font-variant-numeric:tabular-nums}
+.stack .v s{display:block;font-size:12.5px;color:var(--dim);text-decoration-color:rgba(255,255,255,.35)}
+.stack .v em{font-style:normal;font:700 11px Inter;letter-spacing:.08em;text-transform:uppercase;background:linear-gradient(90deg,#E8ECFF,#9FB0FF);-webkit-background-clip:text;background-clip:text;color:transparent}
+.stack li.grp{display:block;padding:22px 0 8px;border-bottom:0}
+.stack li.grp span{display:flex;align-items:center;gap:10px;font:650 11.5px Inter;letter-spacing:.14em;text-transform:uppercase;color:#AFBBFF}
+.stack li.grp span::after{content:"";flex:1;height:1px;background:linear-gradient(90deg,rgba(124,143,255,.4),transparent)}
+.stack li.grp svg{width:16px;height:16px}
+.stack li.bn .ico{color:#E4E8FF;background:linear-gradient(160deg,rgba(124,143,255,.28),rgba(78,107,255,.08));box-shadow:inset 0 0 0 1px rgba(124,143,255,.35)}
+.rc{margin-top:20px;padding:16px 18px;border-radius:16px;background:rgba(255,255,255,.025);box-shadow:inset 0 0 0 1px var(--line);font-size:14.5px}
+.rc div{display:flex;justify-content:space-between;align-items:center;padding:5px 0;color:var(--mute);font-variant-numeric:tabular-nums}
+.rc div b{color:#D7DCE6;font-weight:600}
+.rc s{position:relative;text-decoration:none;color:#D7DCE6;font-weight:600}
+.rc s::after{content:"";position:absolute;left:-3px;right:-3px;top:52%;height:1.5px;background:#E0656B;transform:scaleX(0);transform-origin:left;transition:transform .8s var(--ease) 1.1s}
+.stack.in~.rc s::after{transform:scaleX(1)}
+.rc .dsc b{color:#F2A3A7}
+.now{text-align:center;margin:24px 0 4px}
+.now small{display:block;color:var(--mute);font-weight:600;letter-spacing:.14em;text-transform:uppercase;font-size:11.5px}
+.now .p{font:800 clamp(66px,13vw,92px)/1 'Inter Tight',sans-serif;letter-spacing:-.05em;margin:10px 0 6px;background:linear-gradient(180deg,#fff 30%,#B9C3E6);-webkit-background-clip:text;background-clip:text;color:transparent}
 .now .p b{font-weight:800;font-variant-numeric:tabular-nums}
-.now .p.hit{animation:hit .6s var(--ease)}@keyframes hit{40%{transform:scale(1.08);text-shadow:0 0 40px rgba(124,143,255,.8)}}.stack small{color:var(--mute);font-size:13px}
-.stack .v{font-weight:700;color:var(--mute);white-space:nowrap;font-variant-numeric:tabular-nums}
-.tot{display:flex;justify-content:space-between;align-items:center;margin:18px 0 6px;font-size:15.5px;color:var(--mute)}
-.tot s{position:relative;text-decoration:none;font:700 22px 'Inter Tight';color:#CFD5DF}
-.tot s::after{content:"";position:absolute;left:-4px;right:-4px;top:52%;height:3px;border-radius:3px;background:var(--bad);transform:scaleX(0);transform-origin:left;transition:transform .8s var(--ease) 1.1s}
-.stack.in~.tot s::after{transform:scaleX(1)}
-.now{text-align:center;margin:18px 0 4px}
-.now small{display:block;color:#AFBBFF;font-weight:600;letter-spacing:.1em;text-transform:uppercase;font-size:12.5px}
-.now .p{font:800 clamp(64px,12vw,88px)/1 'Inter Tight',sans-serif;letter-spacing:-.05em;margin:6px 0}
-.now .p sup{font-size:.34em;vertical-align:.95em;margin-right:4px}.now .p span{font-size:.42em}
-.now .eco{display:inline-block;margin-top:4px;padding:6px 12px;border-radius:999px;background:rgba(63,185,122,.12);color:#9BE3BD;font-size:13.5px;font-weight:600}
-.offer .btn{width:100%;min-height:64px;font-size:18px;margin-top:18px;position:relative;overflow:hidden}
-.offer .btn::after{content:"";position:absolute;top:0;bottom:0;width:40%;left:-60%;background:linear-gradient(100deg,transparent,rgba(255,255,255,.8),transparent);transform:skewX(-20deg);animation:shine 3.2s ease-in-out infinite}
+.now .p sup{font-size:.32em;vertical-align:1em;margin-right:5px;letter-spacing:0}.now .p span{font-size:.42em}
+.now .p.hit{animation:hit .7s var(--ease)}@keyframes hit{40%{transform:scale(1.06);filter:drop-shadow(0 0 30px rgba(124,143,255,.7))}}
+.now .sub{font-size:14px;color:var(--mute)}.now .sub b{color:var(--ink);font-weight:600}
+.anc{display:flex;justify-content:center;gap:8px;flex-wrap:wrap;margin-top:14px}
+.anc span{font-size:12.5px;padding:6px 11px;border-radius:999px;color:#C9CFDA;background:rgba(255,255,255,.04);box-shadow:inset 0 0 0 1px var(--line2)}
+.anc span b{color:#fff;font-weight:650}
+.offer .btn{width:100%;min-height:64px;font-size:17.5px;margin-top:22px;position:relative;overflow:hidden;box-shadow:0 20px 50px -18px rgba(124,143,255,.9),inset 0 -2px 0 rgba(0,0,0,.08)}
+.offer .btn::after{content:"";position:absolute;top:0;bottom:0;width:40%;left:-60%;background:linear-gradient(100deg,transparent,rgba(255,255,255,.75),transparent);transform:skewX(-20deg);animation:shine 3.6s ease-in-out infinite}
 @keyframes shine{60%,100%{left:130%}}
-.guar{display:flex;gap:14px;align-items:center;margin-top:18px;padding:14px 16px;border-radius:14px;background:rgba(63,185,122,.07);border:1px solid rgba(63,185,122,.25);font-size:14px;color:#C9EBD8}
-.guar b{font:800 30px 'Inter Tight';color:#9BE3BD}
-.note{margin-top:12px;font-size:12px;color:var(--dim);text-align:center}
+.trs{display:grid;grid-template-columns:repeat(3,1fr);gap:8px;margin-top:14px}
+.trs span{display:flex;align-items:center;justify-content:center;gap:7px;font-size:12.5px;color:var(--mute);padding:9px 6px;border-radius:12px;background:rgba(255,255,255,.025);box-shadow:inset 0 0 0 1px var(--line)}
+.trs svg{width:15px;height:15px;color:#AFBBFF;flex:none}
+.guar{display:flex;gap:16px;align-items:center;margin-top:18px;padding:16px 18px;border-radius:18px;background:linear-gradient(180deg,rgba(255,255,255,.035),rgba(255,255,255,.01));box-shadow:inset 0 0 0 1px var(--line2);font-size:14px;line-height:1.5;color:#C9CFDA}
+.seal{position:relative;flex:none;width:68px;height:68px;border-radius:50%;display:grid;place-items:center;text-align:center;background:radial-gradient(circle at 35% 30%,#3A4152,#151A24 70%);box-shadow:inset 0 0 0 1px rgba(255,255,255,.22),0 10px 24px -10px #000}
+.seal::before{content:"";position:absolute;inset:5px;border-radius:50%;border:1px dashed rgba(201,211,255,.45)}
+.seal b{font:800 24px/1 'Inter Tight';color:#fff;display:block}.seal i{font-style:normal;font:700 8.5px Inter;letter-spacing:.16em;color:#AFBBFF}
+.guar strong{color:#fff}
+.offer .bs{display:none}
+.note{margin-top:14px;font-size:11.5px;color:var(--dim);text-align:center}
+@media(max-width:600px){.ohd{padding:18px}.ohd .tag{display:none}.obd{padding:4px 18px 20px}.stack li{grid-template-columns:36px minmax(0,1fr) auto;gap:12px;padding:13px 0}.ico{width:36px;height:36px;border-radius:11px}.ico svg{width:18px;height:18px}.stack .tx b{font-size:14.5px}.stack .tx small{font-size:12.5px}.trs{grid-template-columns:1fr 1fr 1fr;gap:6px}.offer .bl{display:none}.offer .bs{display:inline}.offer .btn{font-size:17px;padding:0 18px}.anc{gap:6px}.anc span{font-size:11.5px;padding:5px 9px}.ohd small{font-size:12.5px}.trs span{flex-direction:column;gap:4px;font-size:11.5px;padding:10px 4px;text-align:center}.guar{gap:13px;padding:14px;font-size:13.5px}.seal{width:60px;height:60px}}
 </style>
 <section class="sec" id="oferta"><div class="wrap">
  <div class="center"><span class="kick rv">A oferta</span><h2 class="rv d1">Tudo isso por menos <span class="chrome">que um almoço.</span></h2></div>
  <div class="offer rv d1" id="offer"><div class="ring" aria-hidden="true"></div>
-  <ul class="stack" id="stack">
-   <li><span><b>Copiloto AdvogenIA</b><small>A IA escrevendo para a sua área e o seu tom</small></span><span class="v">R$ 97</span></li>
-   <li><span><b>40 comandos prontos</b><small>Um para cada modelo, mais roteiros e legendas</small></span><span class="v">R$ 67</span></li>
-   <li><span><b>64 modelos para o Canva</b><small>3 estilos × 6 paletas de cores</small></span><span class="v">R$ 97</span></li>
-   <li class="bn"><span><b>210 ideias de posts <i>BÔNUS</i></b><small>Em 18 áreas do Direito, com o comando pronto</small></span><span class="v">R$ 47</span></li>
-   <li class="bn"><span><b>12 prompts de bastidor <i>BÔNUS</i></b><small>Bio, posts fixados, calendário do mês e mais</small></span><span class="v">R$ 47</span></li>
-   <li><span><b>Checklist OAB + rotina semanal</b><small>Publique com segurança e sem esquecer</small></span><span class="v">R$ 27</span></li>
-   <li class="bn"><span><b>Aulas rápidas <i>BÔNUS</i></b><small>Tudo explicado em menos de 1 minuto cada</small></span><span class="v">R$ 27</span></li>
-  </ul>
-  <div class="tot"><span>Se fosse vendido separado</span><span><s>R$ 409</s> <em class="off">−93%</em></span></div>
-  <div class="now"><small>Preço de lançamento · tudo por</small><div class="p" id="price"><sup>R$</sup><b id="pv">409</b><span id="pc">,00</span></div><span class="eco">Você economiza R$ 381,10 · pagamento único</span><div class="day">Menos de <b>8 centavos por dia</b> no primeiro ano. E o acesso é para sempre.</div></div>
-  <a class="btn" id="buy" href="https://checkout.applyfy.com.br/checkout/cmxfcp62r01sf01ocn1106ovz?offer=7IHYNWH">Quero a AdvogenIA agora <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14M13 6l6 6-6 6"/></svg></a>
-  <div class="micro" style="justify-content:center"><span>Acesso na hora</span><span>Vitalício</span><span>Sem mensalidade</span></div>
-  <div class="guar"><b>7</b><div><strong>dias de garantia.</strong> Teste tudo. Se não for para você, peça o reembolso em até 7 dias e recebe 100% de volta.</div></div>
+  <div class="ohd"><img src="logo.png" alt=""><div><b>AdvogenIA · Acesso completo</b><small>Tudo o que você precisa para postar toda semana</small></div><span class="tag">Preço de lançamento</span></div>
+  <div class="obd">
+  <ul class="stack" id="stack"><li><span class="ico"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3l1.9 5.1L19 10l-5.1 1.9L12 17l-1.9-5.1L5 10l5.1-1.9z"/><path d="M19 15.5l.7 1.8 1.8.7-1.8.7-.7 1.8-.7-1.8-1.8-.7 1.8-.7z"/></svg></span><span class="tx"><b>Copiloto AdvogenIA</b><small>A IA treinada para escrever na sua área e no seu tom</small></span><span class="v">R$ 97</span></li><li><span class="ico"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="4" width="18" height="16" rx="3"/><path d="M7.5 9.5l3 2.5-3 2.5M13 15h3.5"/></svg></span><span class="tx"><b>40 comandos prontos</b><small>Um para cada modelo, mais roteiros de vídeo e legendas</small></span><span class="v">R$ 67</span></li><li><span class="ico"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="3" width="7.5" height="10" rx="1.8"/><rect x="13.5" y="3" width="7.5" height="6" rx="1.8"/><rect x="13.5" y="12" width="7.5" height="9" rx="1.8"/><rect x="3" y="16" width="7.5" height="5" rx="1.8"/></svg></span><span class="tx"><b>64 modelos editáveis no Canva</b><small>Carrosséis, posts, stories e capas · 3 estilos × 6 paletas</small></span><span class="v">R$ 97</span></li><li><span class="ico"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3l8 3v6c0 4.5-3.4 8.3-8 9-4.6-.7-8-4.5-8-9V6z"/><path d="M8.7 12.2l2.3 2.3 4.4-4.8"/></svg></span><span class="tx"><b>Checklist OAB + rotina semanal</b><small>Publique dentro das regras e sem esquecer nenhuma semana</small></span><span class="v">R$ 27</span></li><li class="grp"><span><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="8" width="18" height="4.5" rx="1.2"/><path d="M5 12.5V20a1 1 0 0 0 1 1h12a1 1 0 0 0 1-1v-7.5M12 8v13M12 8C10.5 4.5 6.5 4 6.5 6.3 6.5 8 9.5 8 12 8zm0 0c1.5-3.5 5.5-4 5.5-1.7C17.5 8 14.5 8 12 8z"/></svg>Bônus inclusos sem custo</span></li><li class="bn"><span class="ico"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M9.5 18h5M10.5 21h3M12 3a6 6 0 0 0-3.8 10.6c.8.7 1.3 1.6 1.3 2.4h5c0-.8.5-1.7 1.3-2.4A6 6 0 0 0 12 3z"/></svg></span><span class="tx"><b>Banco com 210 ideias de posts</b><small>18 áreas do Direito, cada ideia com o comando pronto</small></span><span class="v"><s>R$ 47</s><em>Incluso</em></span></li><li class="bn"><span class="ico"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3l9 5-9 5-9-5z"/><path d="M3 12.5l9 5 9-5"/><path d="M3 17l9 5 9-5" opacity=".5"/></svg></span><span class="tx"><b>12 prompts estratégicos</b><small>Bio, posts fixados, calendário do mês e mais</small></span><span class="v"><s>R$ 47</s><em>Incluso</em></span></li><li class="bn"><span class="ico"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="9"/><path d="M10.3 8.8l4.8 3.2-4.8 3.2z"/></svg></span><span class="tx"><b>Aulas rápidas de uso</b><small>Cada passo explicado em menos de 1 minuto</small></span><span class="v"><s>R$ 27</s><em>Incluso</em></span></li></ul>
+  <div class="rc"><div><span>Valor de tudo, separado</span><s>R$ 409,00</s></div><div class="dsc"><span>Desconto de lançamento</span><b>− R$ 381,10</b></div></div>
+  <div class="now"><small>Você paga hoje, uma única vez</small><div class="p" id="price"><sup>R$</sup><b id="pv">409</b><span id="pc">,00</span></div><div class="sub"><b>93% de desconto</b> · menos de 8 centavos por dia no primeiro ano</div>
+   <div class="anc"><span>Sem mensalidade</span><span>Acesso <b>para sempre</b></span><span>Uso <b>ilimitado</b></span></div></div>
+  <a class="btn" id="buy" href="https://checkout.applyfy.com.br/checkout/cmxfcp62r01sf01ocn1106ovz?offer=7IHYNWH"><span class="bl">Garantir meu acesso por R$ 27,90</span><span class="bs">Garantir meu acesso agora</span> <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14M13 6l6 6-6 6"/></svg></a>
+  <div class="trs"><span><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><rect x="4.5" y="10.5" width="15" height="10.5" rx="2.5"/><path d="M8 10.5V8a4 4 0 0 1 8 0v2.5"/></svg>Compra segura</span><span><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M13 2.5L5 13.5h6l-1 8 8-11h-6z"/></svg>Acesso imediato</span><span><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M7.5 8.5C4 8.5 3 11 3 12s1 3.5 4.5 3.5c3.5 0 5.5-7 9-7 3.5 0 4.5 2.5 4.5 3.5s-1 3.5-4.5 3.5c-3.5 0-5.5-7-9-7z"/></svg>Vitalício</span></div>
+  <div class="guar"><div class="seal"><div><b>7</b><i>DIAS</i></div></div><div><strong>Risco zero para você.</strong> Entre, teste tudo e, se não for para você, peça o reembolso em até 7 dias. Você recebe 100% de volta, sem perguntas.</div></div>
   <p class="note">Os valores "separado" são uma estimativa de quanto cada item custaria se fosse vendido sozinho.</p>
+  </div>
  </div>
 </div></section>
 
