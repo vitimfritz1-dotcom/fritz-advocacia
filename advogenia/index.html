@@ -60,6 +60,10 @@ p{margin:0}img{display:block;max-width:100%}
 .tn{display:flex;align-items:center;gap:16px}.login{font-size:13.5px;color:var(--mute);text-decoration:none}.login:hover{color:var(--ink)}
 @media(max-width:420px){.login{font-size:12.5px}.tn{gap:10px}}
 </style>
+<!-- Meta Pixel AdvogenIA -->
+<script>!function(f,b,e,v,n,t,s){if(f.fbq)return;n=f.fbq=function(){n.callMethod?n.callMethod.apply(n,arguments):n.queue.push(arguments)};if(!f._fbq)f._fbq=n;n.push=n;n.loaded=!0;n.version='2.0';n.queue=[];t=b.createElement(e);t.async=!0;t.src=v;s=b.getElementsByTagName(e)[0];s.parentNode.insertBefore(t,s)}(window,document,'script','https://connect.facebook.net/en_US/fbevents.js');fbq('init','2436035813601507');fbq('track','PageView');</script>
+<noscript><img height="1" width="1" style="display:none" src="https://www.facebook.com/tr?id=2436035813601507&ev=PageView&noscript=1"/></noscript>
+<!-- Fim Meta Pixel -->
 </head>
 <body>
 <div class="bgfx" aria-hidden="true"><i></i><i></i></div><div class="prog" id="prog"></div>
@@ -311,6 +315,11 @@ new IntersectionObserver((es,o)=>{if(!es[0].isIntersecting||done)return;done=tru
  const f=t=>{const k=Math.max(0,Math.min(1,(t-t0)/D)),e=1-Math.pow(1-k,4),v=409-(409-27.9)*e;pv.textContent=Math.floor(v);pc.textContent=','+String(Math.round((v%1)*100)).padStart(2,'0');
   if(k<1)requestAnimationFrame(f);else{pv.textContent='27';pc.textContent=',90';price.classList.add('hit')}};requestAnimationFrame(f)},{threshold:.35}).observe($('#stack'));
 if(matchMedia('(prefers-reduced-motion: reduce)').matches){pv.textContent='27';pc.textContent=',90'}
+
+// Pixel: ViewContent ao ver a oferta, InitiateCheckout ao clicar em comprar
+const fb=(...a)=>{try{window.fbq&&fbq(...a)}catch(e){}};
+let vc=false;new IntersectionObserver(es=>{if(es[0].isIntersecting&&!vc){vc=true;fb('track','ViewContent',{content_name:'AdvogenIA',value:27.90,currency:'BRL'})}},{threshold:.3}).observe(document.getElementById('oferta'));
+document.getElementById('buy').addEventListener('click',()=>fb('track','InitiateCheckout',{content_name:'AdvogenIA',value:27.90,currency:'BRL'}));
 const prog=$('#prog'),sticky=$('#sticky'),hero=$('#topo'),off=$('#oferta');let tick=false;
 function upd(){const h=document.documentElement;prog.style.transform=`scaleX(${h.scrollTop/(h.scrollHeight-h.clientHeight)})`;
  const hb=hero.getBoundingClientRect().bottom,ob=off.getBoundingClientRect();sticky.classList.toggle('on',hb<0&&!(ob.top<innerHeight&&ob.bottom>0));tick=false}
