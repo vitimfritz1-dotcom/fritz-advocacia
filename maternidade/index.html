@@ -681,6 +681,37 @@ h2 .soft>span{--fill:0%;background:linear-gradient(90deg,var(--ink) var(--fill),
   .qrow.hq .qchip svg{flex:none}
 }
 @media (min-width:860px){.tabs{flex-wrap:wrap;overflow:visible;margin:26px 0 0;padding:0;-webkit-mask:none;mask:none}}
+
+.tv-p{border-radius:28px;background:var(--white);padding:18px 16px 10px;box-shadow:0 0 0 1px var(--line),var(--sh-1);transition:background .5s,color .5s}
+.tv-h{display:flex;align-items:center;gap:14px;padding:4px 2px 16px;border-bottom:1px solid var(--line)}
+.tv-h b{display:block;font-size:16px;font-weight:600}
+.tv-h small{display:block;font-size:14px;color:var(--ac);margin-top:2px;font-weight:500}
+.tv-p.full .tv-h small{color:var(--ac)}
+.tv-q{font-size:13.5px;font-weight:600;color:var(--ink-3);margin:16px 2px 4px}
+.tv{display:flex;gap:13px;align-items:flex-start;padding:13px 2px;border-bottom:1px solid var(--line)}
+.tv:last-child{border-bottom:0}
+.tv-c{flex:none;width:28px;height:28px;border-radius:50%;display:grid;place-items:center;box-shadow:inset 0 0 0 1.5px var(--line-2);color:#fff;transition:background .35s var(--ease),box-shadow .35s}
+.tv-c svg{width:15px;height:15px;opacity:0;transform:scale(.3);transition:opacity .2s,transform .45s var(--spring)}
+.tv.on .tv-c{background:var(--ac);box-shadow:none}.tv.on .tv-c svg{opacity:1;transform:none}
+.tv b{display:block;font-size:15.5px;font-weight:600;line-height:1.35}
+.tv small{display:block;font-size:14px;color:var(--ink-2);line-height:1.45;margin-top:3px}
+.tv em{display:block;font-style:normal;font-size:14px;font-weight:600;color:var(--ac);margin-top:6px;opacity:.35;transition:opacity .4s}
+.tv.on em{opacity:1}
+.tv-l{display:block;font-style:normal;font-size:11.5px;color:var(--ink-3);margin-top:5px;letter-spacing:.01em}
+.tv-p.full .tv-h{border-bottom-color:transparent}
+.tv-p.full .tv-h small{color:var(--ac);font-weight:600}
+.tv-p .ringw.sm,.tv-p .ringw.sm .ring{width:56px;height:56px}
+.tv-p .ringw.sm b{font-size:13px}
+.tv-sub{font-size:16px;color:var(--ink-2);max-width:620px;margin-top:14px;line-height:1.55}
+
+.tv-l{display:block;font-style:normal;font-size:11.5px;color:var(--ink-3);margin-top:5px;letter-spacing:.01em}
+.tv-p.full .tv-h{border-bottom-color:transparent}
+.tv-p.full .tv-h small{color:var(--ac);font-weight:600}
+.tv-p .ringw.sm,.tv-p .ringw.sm .ring{width:56px;height:56px}
+.tv-p .ringw.sm b{font-size:13px}
+.tv-sub{font-size:16px;color:var(--ink-2);max-width:620px;margin-top:14px;line-height:1.55}
+.cna{color:inherit;text-decoration:underline;text-underline-offset:3px;text-decoration-thickness:1px}
+.tvr{position:relative;flex:none;width:56px;height:56px}.tvr .ring{width:56px;height:56px}.tvr b{position:absolute;inset:0;display:grid;place-items:center;font-size:13px;font-weight:600}
 @media (prefers-reduced-motion:reduce){
   *,*::before,*::after{animation:none!important;transition:none!important}
   .rv,.link .q{opacity:1!important;transform:none!important;filter:none!important}
@@ -718,9 +749,9 @@ h2 .soft>span{--fill:0%;background:linear-gradient(90deg,var(--ink) var(--fill),
 <section class="hero" id="topo" data-ch="Início">
   <div class="wrap hero-g">
     <div class="h-txt">
-      <p class="hook"><span class="hk-i"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M20.8 5.6a5 5 0 0 0-7.1 0L12 7.3l-1.7-1.7a5 5 0 1 0-7.1 7.1L12 21.5l8.8-8.8a5 5 0 0 0 0-7.1z"/></svg></span>Teve bebê nos últimos 5 anos?</p>
-      <h1>Você pode ter direito a <span class="hl">4 meses de salário.</span></h1>
-      <p class="sub">Mesmo sem carteira assinada. Se na época do parto você era MEI, autônoma, estava sem trabalho ou trabalhava na roça, o INSS pode te pagar.</p>
+      <p class="hook"><span class="hk-i"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M20.8 5.6a5 5 0 0 0-7.1 0L12 7.3l-1.7-1.7a5 5 0 1 0-7.1 7.1L12 21.5l8.8-8.8a5 5 0 0 0 0-7.1z"/></svg></span>Teve bebê nos últimos 5 anos e não recebeu do INSS?</p>
+      <h1>Você pode ter <span class="hl">4 meses de salário</span> para receber.</h1>
+      <p class="sub">Mesmo sem carteira assinada: se na época do parto você era MEI, autônoma, estava sem trabalho ou trabalhava na roça, o INSS pode te pagar. Eu analiso o seu caso e cuido do pedido do começo ao fim.</p>
     </div>
     <div class="stage" id="stage">
       <div class="halo" aria-hidden="true"><i></i><i></i><i></i></div>
@@ -768,10 +799,28 @@ h2 .soft>span{--fill:0%;background:linear-gradient(90deg,var(--ink) var(--fill),
   </div>
 </section>
 
+<div class="link"><span class="rail"></span><span class="q">Então é só pedir?<i><svg><use href="#dn"/></svg></i></span></div>
+
+<section class="sec" id="analise" data-ch="Análise do pedido">
+  <div class="wrap">
+    <p class="eyebrow rv"><i></i>Análise do pedido</p>
+    <h2 class="rv"><span class="ln"><span>Parece simples.</span></span><span class="ln soft"><span>Mas o INSS confere quatro pontos.</span></span></h2>
+    <p class="tv-sub rv">O INSS decide pelo que está no seu histórico e nos documentos enviados. Um ponto fora do lugar pode virar negativa, e aí o caminho fica mais longo.</p>
+    <div class="tv-p rv" id="tvP" data-done="Pronto para enviar ao INSS">
+      <div class="tv-h"><span class="tvr"><svg class="ring" viewBox="0 0 120 120" aria-hidden="true"><circle class="bg" cx="60" cy="60" r="52"/><circle class="fg" cx="60" cy="60" r="52"/></svg><b id="atN">0%</b></span><span><b>Análise do seu pedido</b><small id="atMsg">Esperando o seu caso</small></span></div>
+      <p class="tv-q">O que o INSS confere antes de pagar</p>
+      <div class="tv" data-m="Conferindo a sua ligação com o INSS…"><span class="tv-c"><svg><use href="#ck"/></svg></span><span><b>Proteção do INSS na data do parto</b><small>Quem estava trabalhando ou contribuindo, ou ainda dentro do período de proteção depois de parar, pode ter direito. Esse período vai de 12 a 36 meses.</small><em>Eu confiro no seu histórico do INSS.</em><i class="tv-l">Lei 8.213/91, art. 15</i></span></div>
+      <div class="tv" data-m="Conferindo os pagamentos e vínculos…"><span class="tv-c"><svg><use href="#ck"/></svg></span><span><b>Pagamentos e registros de trabalho</b><small>Para MEI e autônoma, contam os pagamentos feitos no tempo certo: pagamento em atraso nem sempre vale. Vínculos que não aparecem no INSS também atrapalham.</small><em>Eu analiso cada pagamento e cada vínculo.</em><i class="tv-l">Lei 8.213/91, arts. 15 e 27</i></span></div>
+      <div class="tv" data-m="Conferindo as provas do seu caso…"><span class="tv-c"><svg><use href="#ck"/></svg></span><span><b>Provas da sua situação</b><small>Na roça, o trabalho no campo precisa ser comprovado com documentos. Na demissão e na adoção, entram outros papéis.</small><em>Eu vejo com você o que serve como prova.</em></span></div>
+      <div class="tv" data-m="Conferindo quem paga e o prazo…"><span class="tv-c"><svg><use href="#ck"/></svg></span><span><b>Quem paga e até quando dá para pedir</b><small>Na empresa, quem paga é a empregadora; nos outros casos, o INSS. E o pedido tem prazo: até 5 anos depois do parto.</small><em>Eu vejo o caminho certo para o seu caso.</em><i class="tv-l">Lei 8.213/91, arts. 72, 73 e 103</i></span></div>
+    </div>
+  </div>
+</section>
+
 <div class="link"><span class="rail"></span><span class="q">E quanto eu receberia?<i><svg><use href="#dn"/></svg></i></span></div>
 
 <!-- 4 -->
-<section class="sec" id="valor" data-ch="Valor">
+<section class="sec g1" id="valor" data-ch="Valor">
   <div class="wrap">
     <p class="eyebrow rv"><i></i>Valor</p>
     <h2 class="rv"><span class="ln"><span>Quanto você pode receber.</span></span><span class="ln soft"><span>Simule em segundos.</span></span></h2>
@@ -799,7 +848,7 @@ h2 .soft>span{--fill:0%;background:linear-gradient(90deg,var(--ink) var(--fill),
 
 <div class="link"><span class="rail"></span><span class="q">Meu filho já nasceu faz tempo. Ainda dá?<i><svg><use href="#dn"/></svg></i></span></div>
 <!-- 1b -->
-<section class="sec g1" id="prazo" data-ch="Prazo">
+<section class="sec" id="prazo" data-ch="Prazo">
   <div class="wrap">
     <p class="eyebrow rv"><i></i>Prazo</p>
     <h2 class="rv"><span class="ln"><span>A lei dá 5 anos para pedir.</span></span><span class="ln soft"><span>Veja quanto falta para você.</span></span></h2>
@@ -821,7 +870,7 @@ h2 .soft>span{--fill:0%;background:linear-gradient(90deg,var(--ink) var(--fill),
 <div class="link"><span class="rail"></span><span class="q">Como funciona com você?<i><svg><use href="#dn"/></svg></i></span></div>
 
 <!-- 5 -->
-<section class="sec" id="como" data-ch="Passo a passo">
+<section class="sec g1" id="como" data-ch="Passo a passo">
   <div class="wrap">
     <p class="eyebrow rv"><i></i>Passo a passo</p>
     <h2 class="rv"><span class="ln"><span>Você cuida do bebê.</span></span><span class="ln soft"><span>O pedido fica comigo.</span></span></h2>
@@ -851,7 +900,7 @@ h2 .soft>span{--fill:0%;background:linear-gradient(90deg,var(--ink) var(--fill),
       <h2 class="rv"><span class="ln"><span>O mesmo advogado,</span></span><span class="ln soft"><span>do começo ao fim.</span></span></h2>
       <p class="sub rv">Sou eu quem lê a sua ficha, conversa com você e cuida do pedido. Atendo mães de todo o Brasil pelo WhatsApp.</p>
       <ul class="trust rv d1">
-        <li><span class="ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3l8 4v5c0 5-3.5 8-8 9-4.5-1-8-4-8-9V7z"/></svg></span><span><b>OAB/MG 254.499</b><span>Registro que você pode conferir.</span></span></li>
+        <li><span class="ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3l8 4v5c0 5-3.5 8-8 9-4.5-1-8-4-8-9V7z"/></svg></span><span><b>OAB/MG 254.499</b><span>Confira no <a class="cna" href="https://cna.oab.org.br/" target="_blank" rel="noopener">Cadastro Nacional da OAB</a>.</span></span></li>
         <li><span class="ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M21 15a2 2 0 0 1-2 2H7l-4 4V5a2 2 0 0 1 2-2h14a2 2 0 0 1 2 2z"/></svg></span><span><b>Conversa direto comigo</b><span>Pelo WhatsApp, com resposta no mesmo dia útil.</span></span></li>
         <li><span class="ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M14 3H6a2 2 0 0 0-2 2v14a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V9z"/><path d="M14 3v6h6"/></svg></span><span><b>Honorários por escrito</b><span>Explicados e combinados antes de começar.</span></span></li>
         <li><span class="ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="4" y="10" width="16" height="11" rx="2"/><path d="M8 10V7a4 4 0 0 1 8 0v3"/></svg></span><span><b>Seus dados com cuidado</b><span>Os documentos são usados só no seu pedido, como manda a LGPD.</span></span></li>
@@ -1077,6 +1126,21 @@ function pz(){
 pzM.onchange=()=>{pzG.setAttribute('aria-pressed','false');pz()};pzY.onchange=pzM.onchange;
 pzG.onclick=()=>{const on=pzG.getAttribute('aria-pressed')!=='true';pzG.setAttribute('aria-pressed',on);if(on){pzM.value='';pzY.value=''}pz()};
 
+/* análise antes do envio (demonstração) */
+(()=>{
+  const P=document.getElementById('tvP');if(!P)return;
+  const RMx=matchMedia('(prefers-reduced-motion: reduce)').matches,W=ms=>new Promise(r=>setTimeout(r,RMx?0:ms));
+  const doc=document.querySelector('.at-doc'),ring=P.querySelector('.ring .fg'),n=document.getElementById('atN'),msg=document.getElementById('atMsg');
+  const pins=doc?[...doc.querySelectorAll('[data-p]')]:[],tvs=[...P.querySelectorAll('.tv')],C=326.7,base=pins.length?.3:0;
+  ring.style.strokeDasharray=C;ring.style.strokeDashoffset=C;
+  const set=k=>{ring.style.strokeDashoffset=C*(1-k);n.textContent=Math.round(k*100)+'%'};
+  async function run(){
+    if(doc){doc.classList.add('scan');msg.textContent='Conferindo os documentos médicos…';for(let i=0;i<pins.length;i++){await W(320);pins[i].classList.add('on');set((i+1)/pins.length*base)}doc.classList.remove('scan')}
+    for(let i=0;i<tvs.length;i++){msg.textContent=tvs[i].dataset.m;await W(850);tvs[i].classList.add('on');set(base+(i+1)/tvs.length*(1-base))}
+    P.classList.add('full');msg.textContent=P.dataset.done;
+  }
+  new IntersectionObserver((es,o)=>{if(es[0].isIntersecting){o.disconnect();run()}},{threshold:.3}).observe(P);
+})();
 /* simulador */
 const SIMC={mei:{fix:1621,n:'A MEI recebe um salário mínimo por mês: R$ 1.621 em 2026. Não precisa mais ter 10 meses pagos.'},rur:{fix:1621,n:'A trabalhadora rural recebe um salário mínimo por mês. O que conta é provar o trabalho no campo.'},clt:{lbl:'Seu salário por mês',max:15000,n:'Com carteira assinada, o valor é o seu salário. Em empresa, quem paga é a própria empresa; para a empregada doméstica, é o INSS.'},aut:{lbl:'Quanto você contribuía por mês',max:8475.55,n:'Para autônoma e desempregada, o INSS calcula o valor a partir das últimas contribuições. Nunca menos que R$ 1.621 nem mais que o teto, R$ 8.475,55.'}};
 const brl=v=>'R$ '+v.toLocaleString('pt-BR',{minimumFractionDigits:v%1?2:0,maximumFractionDigits:2});
