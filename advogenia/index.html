@@ -43,6 +43,8 @@ p{margin:0}img{display:block;max-width:100%}
 :focus-visible{outline:2px solid var(--ai);outline-offset:3px}
 .rv{opacity:0;transform:translate3d(0,34px,0);filter:blur(6px);transition:opacity 1.1s var(--ease),transform 1.1s var(--ease),filter 1.1s var(--ease);will-change:transform,opacity}
 .rv.in{opacity:1;transform:none;filter:none}
+@media(max-width:760px){.rv{filter:none}.bgfx i{filter:blur(60px);opacity:.4}}
+*{-webkit-tap-highlight-color:transparent}.btn:active{transform:scale(.98)}
 .d1{transition-delay:.08s}.d2{transition-delay:.16s}.d3{transition-delay:.24s}.d4{transition-delay:.32s}
 @media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}.rv{opacity:1;transform:none;filter:none}}
 .bgfx{position:fixed;inset:0;z-index:-1;pointer-events:none;background:var(--bg);overflow:hidden}
@@ -58,7 +60,7 @@ p{margin:0}img{display:block;max-width:100%}
 .brand img{width:34px;height:34px;border-radius:9px}
 .top .btn{min-height:42px;padding:0 18px;font-size:14px;border-radius:11px}
 .tn{display:flex;align-items:center;gap:16px}.login{font-size:13.5px;color:var(--mute);text-decoration:none}.login:hover{color:var(--ink)}
-@media(max-width:420px){.login{font-size:12.5px}.tn{gap:10px}}
+@media(max-width:520px){.lg-full{display:none}.login{font-size:13px}.tn{gap:12px}.top .btn{padding:0 14px;min-height:38px;font-size:13px;white-space:nowrap}.brand{font-size:17px}.brand img{width:30px;height:30px}}
 </style>
 <!-- Meta Pixel AdvogenIA -->
 <script>!function(f,b,e,v,n,t,s){if(f.fbq)return;n=f.fbq=function(){n.callMethod?n.callMethod.apply(n,arguments):n.queue.push(arguments)};if(!f._fbq)f._fbq=n;n.push=n;n.loaded=!0;n.version='2.0';n.queue=[];t=b.createElement(e);t.async=!0;t.src=v;s=b.getElementsByTagName(e)[0];s.parentNode.insertBefore(t,s)}(window,document,'script','https://connect.facebook.net/en_US/fbevents.js');fbq('init','2436035813601507');fbq('track','PageView');</script>
@@ -67,7 +69,7 @@ p{margin:0}img{display:block;max-width:100%}
 </head>
 <body>
 <div class="bgfx" aria-hidden="true"><i></i><i></i></div><div class="prog" id="prog"></div>
-<header class="top"><div class="wrap"><a class="brand" href="#topo"><img src="logo.png" alt=""><span>Advogen<span class="ia">IA</span></span></a><nav class="tn"><a class="login" href="membros/">Já comprei · Entrar</a><a class="btn" href="#oferta">Quero acesso</a></nav></div></header>
+<header class="top"><div class="wrap"><a class="brand" href="#topo"><img src="logo.png" alt=""><span>Advogen<span class="ia">IA</span></span></a><nav class="tn"><a class="login" href="membros/"><span class="lg-full">Já comprei · </span>Entrar</a><a class="btn" href="#oferta">Quero acesso</a></nav></div></header>
 
 <!-- 1 · DOR + PROMESSA -->
 <style>
@@ -78,6 +80,7 @@ p{margin:0}img{display:block;max-width:100%}
 .pains{display:flex;flex-wrap:wrap;gap:8px;margin:0 0 22px}
 .pains span{font-size:13.5px;padding:7px 12px;border-radius:999px;background:rgba(224,101,107,.08);border:1px solid rgba(224,101,107,.22);color:#F2C1C3}
 .hero .cta{margin-top:28px}
+@media(max-width:600px){.hero .btn{width:100%;font-size:16px;padding:0 20px}.phone{width:min(300px,86%);aspect-ratio:9/15.5}.hero h1{font-size:38px}.badge{font-size:12px;padding:8px 11px}}
 .rot{display:inline-grid;vertical-align:top;white-space:nowrap}
 .rot>span{grid-area:1/1;opacity:0;transform:translate3d(0,.35em,0);filter:blur(8px);transition:opacity .7s var(--ease),transform .7s var(--ease),filter .7s var(--ease)}
 .rot>span.on{opacity:1;transform:none;filter:none}.rot>span.out{opacity:0;transform:translate3d(0,-.35em,0);filter:blur(8px)}
@@ -151,6 +154,42 @@ p{margin:0}img{display:block;max-width:100%}
  <div class="ba">
   <div class="col no rv d1"><h3><i></i>Sem a AdvogenIA</h3><ul><li>Uma hora olhando a tela em branco</li><li>IA devolvendo texto genérico e com cara de robô</li><li>Texto que não cabe no slide</li><li>"Isso pode pela OAB?" e o post não sai</li><li>Perfil parado, cliente esquecendo de você</li></ul></div>
   <div class="col yes rv d2"><h3><i></i>Com a AdvogenIA</h3><ul><li>Um comando e o texto chega pronto</li><li>Linguagem simples, do jeito que o cliente entende</li><li>Cada campo no tamanho exato do modelo</li><li>Regras da OAB conferidas a cada post</li><li>Posts toda semana, sem virar noite</li></ul></div>
+ </div>
+</div></section>
+
+
+<!-- DEMO INTERATIVA -->
+<style>
+.demo{display:grid;grid-template-columns:minmax(0,1fr) 300px;gap:28px;align-items:center;margin-top:34px;padding:26px;border-radius:26px;background:linear-gradient(180deg,rgba(255,255,255,.045),rgba(255,255,255,.015));box-shadow:inset 0 0 0 1px rgba(255,255,255,.09),0 40px 90px -50px rgba(78,107,255,.8);text-align:left}
+@media(max-width:820px){.demo{grid-template-columns:1fr;padding:18px;gap:18px}}
+.dtabs{display:flex;gap:8px;overflow-x:auto;scrollbar-width:none;padding-bottom:4px;margin-bottom:16px;-webkit-mask-image:linear-gradient(90deg,#000 88%,transparent)}
+.dtabs::-webkit-scrollbar{display:none}
+.dtabs button{flex:none;min-height:42px;padding:0 16px;border-radius:999px;border:1px solid var(--line2);background:rgba(255,255,255,.04);color:#D7DCE6;font:600 14px Inter;cursor:pointer;transition:all .4s var(--ease)}
+.dtabs button[aria-selected=true]{background:#fff;color:#0A0D12;border-color:#fff;box-shadow:0 10px 30px -10px rgba(124,143,255,.9)}
+.dchat{min-height:230px;border-radius:18px;background:#0B0E13;box-shadow:inset 0 0 0 1px var(--line);padding:16px;display:flex;flex-direction:column;gap:10px}
+.dchat .me{align-self:flex-end;padding:9px 12px;border-radius:12px;font:600 13px ui-monospace,Menlo,monospace;background:linear-gradient(180deg,#2B3BA8,#1E2C8A)}
+.dchat .out{display:grid;grid-template-columns:auto 1fr;gap:6px 12px;font-size:14px;line-height:1.45}
+.dchat .out b{font:700 10.5px Inter;letter-spacing:.08em;color:#AFBBFF;padding-top:3px}
+.dchat .out span{color:#E6EAF1}
+.dchat .out .ln{opacity:0;transform:translate3d(0,6px,0);transition:opacity .5s var(--ease),transform .5s var(--ease)}
+.dchat .out .ln.on{opacity:1;transform:none}
+.dchat .okd{font-size:12px;color:#9BE3BD;opacity:0;transition:opacity .5s}.dchat .okd.on{opacity:1}
+.dimg{position:relative;justify-self:center;width:100%;max-width:300px}
+.dimg img{width:100%;border-radius:12px;box-shadow:0 30px 60px -24px #000,0 0 0 1px rgba(255,255,255,.1);transition:opacity .5s var(--ease),transform .6s var(--ease)}
+.dimg img.sw{opacity:0;transform:scale(.96) rotate(-1.5deg)}
+.dimg .lbl{position:absolute;left:10px;top:10px;font:700 11px Inter;padding:5px 9px;border-radius:8px;background:rgba(7,9,13,.75);backdrop-filter:blur(8px);border:1px solid var(--line2)}
+@media(max-width:820px){.dimg{max-width:240px}}
+</style>
+<section class="sec" style="padding-top:0"><div class="wrap center">
+ <span class="kick rv">Veja funcionando</span>
+ <h2 class="rv d1">Escolha uma área. <span class="ia">Veja a IA trabalhar.</span></h2>
+ <p class="lead rv d2">Toque numa área e veja o texto que o Copiloto entrega, já no formato do modelo.</p>
+ <div class="demo rv d2">
+  <div>
+   <div class="dtabs" role="tablist" id="dtabs"></div>
+   <div class="dchat"><div class="me" id="dcmd"></div><div class="out" id="dout"></div><div class="okd" id="dok">✓ Pronto para colar no Canva · Checagem OAB: ok</div></div>
+  </div>
+  <div class="dimg"><img id="dimg" src="img/moderno-petroleo-carrossel-editorial-01.webp" alt="Modelo gerado"><span class="lbl">Modelo no Canva</span></div>
  </div>
 </div></section>
 
@@ -315,6 +354,24 @@ new IntersectionObserver((es,o)=>{if(!es[0].isIntersecting||done)return;done=tru
  const f=t=>{const k=Math.max(0,Math.min(1,(t-t0)/D)),e=1-Math.pow(1-k,4),v=409-(409-27.9)*e;pv.textContent=Math.floor(v);pc.textContent=','+String(Math.round((v%1)*100)).padStart(2,'0');
   if(k<1)requestAnimationFrame(f);else{pv.textContent='27';pc.textContent=',90';price.classList.add('hit')}};requestAnimationFrame(f)},{threshold:.35}).observe($('#stack'));
 if(matchMedia('(prefers-reduced-motion: reduce)').matches){pv.textContent='27';pc.textContent=',90'}
+
+
+// demo interativa
+const DEMO=[
+ {t:'Trabalhista',c:'/carrossel-editorial férias vencidas',i:'moderno-petroleo-carrossel-editorial-01',f:[['CAPA','Férias vencidas: você pode receber em dobro'],['SLIDE 2','Se a empresa não concede as férias no prazo, elas devem ser pagas em dobro.'],['BASE','CLT, art. 137']]},
+ {t:'Família',c:'/carrossel-perguntas pensão alimentícia',i:'elegante-vinho-carrossel-perguntas-01',f:[['CAPA','Pensão alimentícia: 4 dúvidas que todo mundo tem'],['SLIDE 2','A pensão acaba aos 18? Não automaticamente: o fim depende de decisão do juiz.'],['BASE','Súmula 358 do STJ']]},
+ {t:'Consumidor',c:'/post-numero direito de arrependimento',i:'classico-grafite-post-numero',f:[['NÚMERO','7 dias'],['FRASE','É o prazo para desistir de uma compra feita pela internet.'],['BASE','CDC, art. 49']]},
+ {t:'Previdenciário',c:'/post-voce-sabia auxílio-acidente',i:'moderno-oliva-post-voce-sabia',f:[['TÍTULO','O auxílio-acidente pode ser recebido junto com o salário.'],['APOIO','É uma indenização do INSS para quem ficou com sequela que reduz a capacidade de trabalho.'],['BASE','Lei 8.213/91, art. 86']]}];
+const dt=$('#dtabs'),dc=$('#dcmd'),dout=$('#dout'),dok=$('#dok'),dimg=$('#dimg');let dk=0,drun=0,dtimer=null,dtouch=false;
+dt.innerHTML=DEMO.map((d,i)=>`<button role="tab" aria-selected="${i===0}" data-i="${i}">${d.t}</button>`).join('');
+async function show(i){const run=++drun,d=DEMO[i];dk=i;dt.querySelectorAll('button').forEach((b,j)=>b.setAttribute('aria-selected',j===i));
+ dok.classList.remove('on');dout.innerHTML=d.f.map(([a,b])=>`<b class="ln">${a}</b><span class="ln">${b}</span>`).join('');dc.textContent='';
+ dimg.classList.add('sw');setTimeout(()=>{if(run!==drun)return;dimg.src=`img/${d.i}.webp`;dimg.onload=()=>dimg.classList.remove('sw')},250);
+ for(const ch of d.c){if(run!==drun)return;dc.textContent+=ch;await sleep(28)}
+ const ln=[...dout.querySelectorAll('.ln')];for(let k=0;k<ln.length;k+=2){if(run!==drun)return;await sleep(320);ln[k].classList.add('on');ln[k+1].classList.add('on')}
+ await sleep(300);if(run===drun)dok.classList.add('on')}
+dt.addEventListener('click',e=>{const b=e.target.closest('button');if(!b)return;dtouch=true;clearInterval(dtimer);show(+b.dataset.i)});
+new IntersectionObserver((es,o)=>{if(!es[0].isIntersecting)return;o.disconnect();show(0);dtimer=setInterval(()=>{if(!dtouch)show((dk+1)%DEMO.length)},7000)},{threshold:.35}).observe($('.demo'));
 
 // Pixel: ViewContent ao ver a oferta, InitiateCheckout ao clicar em comprar
 const fb=(...a)=>{try{window.fbq&&fbq(...a)}catch(e){}};
