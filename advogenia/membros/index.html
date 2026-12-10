@@ -128,7 +128,7 @@ main{margin-left:var(--side);min-height:100vh}
  <div class="logo"><img src="logo.png" alt=""><span class="wm">Advogen<b class="ia">IA</b><small>Conteúdo jurídico com IA</small></span></div>
  <button class="sbtn" data-search><svg class="i"><use href="#i-search"/></svg>Buscar<kbd>Ctrl K</kbd></button>
  <nav id="snav"></nav>
- <div class="prog"><span id="ptxt">Sua jornada: 0 de 8</span><div class="bar"><i id="pbar"></i></div><div class="acct"><span id="uemail"></span><button id="sair">Sair</button></div></div>
+ <div class="prog"><span id="ptxt">Sua jornada: 0 de 7</span><div class="bar"><i id="pbar"></i></div><div class="acct"><span id="uemail"></span><button id="sair">Sair</button></div></div>
 </aside>
 <div class="scrim" id="scrim"></div>
 <header class="mtop"><a class="lg" href="#inicio"><img src="logo.png" alt=""><span class="wm">Advogen<b class="ia">IA</b></span></a><div class="ac"><button data-search aria-label="Buscar"><svg class="i"><use href="#i-search"/></svg></button><button id="mbtn" aria-label="Abrir menu"><svg class="i" viewBox="0 0 24 24"><path d="M4 7h16M4 12h16M4 17h16"/></svg></button></div></header>
@@ -193,9 +193,9 @@ main{margin-left:var(--side);min-height:100vh}
 <section class="view" id="v-inicio" data-v="inicio"><div class="wrap">
  <div class="dh"><div><div class="k">Advogen<span class="ia">IA</span> · Área de membros</div><h1>O que vamos criar hoje?</h1><p>Siga a jornada, uma etapa por vez. O seu progresso fica salvo.</p></div>
   <button class="qs" data-search><svg class="i"><use href="#i-search"/></svg>Buscar comando, modelo ou tema<kbd>Ctrl K</kbd></button></div>
- <div class="lbanner"><div><b>Seu acesso ainda não foi liberado</b><span>Você criou a conta, mas ainda não comprou. Compre uma vez e libere tudo para sempre.</span></div><div style="display:flex;gap:8px;flex-wrap:wrap"><a class="btn small" data-buy href="#">Comprar agora</a><button class="btn small ghost" data-recheck style="background:transparent;color:#fff;border-color:rgba(255,255,255,.3)">Já comprei</button></div></div>
+ <div class="lbanner"><div><b>Seu acesso ainda não foi liberado</b><span>Já comprou? A liberação é automática em até 2 minutos, desde que a conta use o <u>mesmo e-mail da compra</u>. Toque em "Já comprei" para verificar. Ainda não comprou? É pagamento único, com acesso para sempre.</span></div><div style="display:flex;gap:8px;flex-wrap:wrap"><a class="btn small" data-buy href="#">Comprar agora</a><button class="btn small ghost" data-recheck style="background:transparent;color:#fff;border-color:rgba(255,255,255,.3)">Já comprei</button></div></div>
  <div class="top2">
-  <div class="pcard"><div class="ring" id="ring"><b id="rpct">0%</b></div><div class="tx"><small>Seu próximo passo</small><h3 id="nxt">Assistir às aulas 1 e 2</h3><p id="htxt">0 de 8 etapas concluídas</p><a class="btn small" id="nxtgo" href="#comece">Fazer agora</a> <a class="btn small ghost" href="#comece">Ver a jornada</a></div></div>
+  <div class="pcard"><div class="ring" id="ring"><b id="rpct">0%</b></div><div class="tx"><small>Seu próximo passo</small><h3 id="nxt">Ativar o Copiloto e guardar a sua Ficha</h3><p id="htxt">0 de 7 etapas concluídas</p><a class="btn small" id="nxtgo" href="#comece">Fazer agora</a> <a class="btn small ghost" href="#comece">Ver a jornada</a></div></div>
   <div class="acard"><h3>Aulas rápidas <a href="#comece">Ver todas</a></h3><div class="vmini">
    <a href="#comece"><span class="vthumb" style="background-image:url(aulas/capa-1.jpg)"></span>1 · Configurar o Copiloto</a>
    <a href="#comece"><span class="vthumb" style="background-image:url(aulas/capa-2.jpg)"></span>2 · Do comando ao Canva</a>
@@ -234,7 +234,7 @@ main{margin-left:var(--side);min-height:100vh}
    <figure><video controls preload="none" poster="aulas/capa-2.jpg" src="aulas/Aula-2.mp4"></video><figcaption><b>Aula 2 · Do comando ao Canva</b><span>53 s</span></figcaption></figure>
    <figure><video controls preload="none" poster="aulas/capa-3.jpg" src="aulas/Aula-3.mp4"></video><figcaption><b>Aula 3 · Planejando o mês</b><span>50 s</span></figcaption></figure>
   </div></div>
- <div class="blk"><div class="bh"><span class="n">2</span><div><h2>Siga a jornada</h2><p>Oito passos, do primeiro post ao perfil posicionado</p></div></div>
+ <div class="blk"><div class="bh"><span class="n">2</span><div><h2>Siga a jornada</h2><p>Sete etapas, do primeiro post ao perfil posicionado. Marque cada uma ao concluir.</p></div></div>
   <ol class="tl" id="jlist"></ol></div>
 </div></section>
 
@@ -256,12 +256,22 @@ main{margin-left:var(--side);min-height:100vh}
  <div class="blk"><div class="bh"><span class="n">2</span><div><h2>Copie e cole o Copiloto</h2><p>Clique no botão, cole na conversa e envie</p></div></div>
   <div class="code"><div class="cb"><span>Copiloto AdvogenIA · versão 2 · 40 comandos</span><button class="btn small" data-copy="#master"><svg class="i"><use href="#i-copy"/></svg>Copiar Copiloto</button></div><pre id="master"></pre></div></div>
  <div class="blk"><div class="bh"><span class="n">3</span><div><h2>Responda e guarde a sua Ficha</h2><p>Seis perguntas, uma única vez</p></div></div>
-  <div class="two"><div class="callout"><span class="ic"><svg class="i"><use href="#i-check"/></svg></span><div><h3>Guarde a Ficha do Advogado</h3><p>Copie a ficha que a IA entregar e salve no bloco de notas. Num novo chat, cole o Copiloto e depois a Ficha: a IA pula as perguntas.</p></div></div>
+  <div class="fichabox"><label for="ficha"><b>Cole aqui a sua Ficha do Advogado</b><small>Depois de responder as 6 perguntas, a IA entrega a ficha. Cole aqui uma vez: ela fica salva neste aparelho.</small></label>
+   <textarea id="ficha" rows="7" placeholder="FICHA DO ADVOGADO&#10;Nome nos conteúdos: ...&#10;Área(s): ...&#10;Local de atuação: ..."></textarea>
+   <div class="fichabtns"><button class="btn" id="copyboth" type="button"><svg class="i"><use href="#i-copy"/></svg>Copiar Copiloto + minha Ficha</button><span id="fichast">Ainda sem ficha salva</span></div>
+   <p class="fichatip">Num chat novo, use este botão: a IA já começa pelo menu, sem repetir as perguntas.</p></div>
+  <div class="two"><div class="callout"><span class="ic"><svg class="i"><use href="#i-check"/></svg></span><div><h3>Atalho: uma conversa fixa</h3><p>No ChatGPT ou no Gemini, renomeie a conversa para <b>AdvogenIA</b> e volte sempre nela. Assim você não precisa colar o Copiloto de novo. Se a conversa ficar muito longa, abra outra e use o botão acima.</p></div></div>
   <div class="callout"><span class="ic"><svg class="i"><use href="#i-shield"/></svg></span><div><h3>Confira sempre</h3><p>A IA pode errar. Confira a base legal antes de postar: o responsável pelo conteúdo é o advogado. Se a IA "esquecer" as regras, digite <code>/menu</code>.</p></div></div></div></div>
 </div></section>
 
 <!-- ================= MODELOS ================= -->
 <style>
+.fichabox{margin:4px 0 16px;padding:18px;border-radius:16px;background:var(--soft);box-shadow:inset 0 0 0 1px var(--line)}
+.fichabox label b{display:block;font-size:15.5px}.fichabox label small{display:block;color:var(--mute);font-size:13px;margin:4px 0 10px}
+.fichabox textarea{width:100%;border-radius:12px;border:1.5px solid var(--line);padding:12px;font:13.5px/1.45 ui-monospace,Menlo,monospace;resize:vertical;background:#fff;color:var(--ink)}
+.fichabox textarea:focus{outline:none;border-color:var(--ink)}
+.fichabtns{display:flex;gap:12px;align-items:center;flex-wrap:wrap;margin-top:10px}.fichabtns span{font-size:13px;color:var(--mute)}.fichabtns span.ok{color:#1E8F5E;font-weight:600}
+.fichatip{margin:10px 0 0;font-size:13px;color:var(--mute)}
 .cfg{display:grid;gap:0;padding:6px 22px}
 .cfg .row3{display:grid;grid-template-columns:200px minmax(0,1fr);gap:18px;align-items:center;padding:16px 0;border-bottom:1px dashed var(--line)}
 .cfg .row3:last-child{border:0}
@@ -314,7 +324,7 @@ main{margin-left:var(--side);min-height:100vh}
 .sc .chip{font-size:12.5px;min-height:34px}
 </style>
 <section class="view" id="v-modelos" data-v="modelos" data-step="2"><div class="wrap">
- <div class="ph"><div><span class="tag">Etapa 2 de 7</span><h1>Escolha o visual</h1><p>64 modelos para o Canva, em 3 estilos e 6 paletas. Monte a combinação com a cara do seu perfil.</p></div><div class="big"><svg class="i"><use href="#i-grid"/></svg></div></div>
+ <div class="ph"><div><span class="tag">Etapa 2 de 7</span><h1>Escolha o visual</h1><p>64 modelos prontos para o Canva, organizados em 21 formatos: carrosséis de 6 telas, posts, stories e capas. Tudo em 3 estilos e 6 paletas, para você montar a combinação com a cara do seu perfil.</p></div><div class="big"><svg class="i"><use href="#i-grid"/></svg></div></div>
  <div class="rail" data-rail></div>
  <div class="blk"><div class="bh"><span class="n">1</span><div><h2>Monte o seu visual</h2><p>Três escolhas. Elas ficam salvas para a próxima visita.</p></div></div>
   <div class="card cfg">
@@ -340,7 +350,7 @@ main{margin-left:var(--side);min-height:100vh}
   <div id="fams"></div>
   </div>
  <div class="blk"><div class="bh"><span class="n">3</span><div><h2>Edite no Canva</h2><p>Funciona no Canva gratuito</p></div></div>
-  <div class="steps"><div class="step"><div class="sn">A</div>Clique em <strong>Abrir no Canva</strong> no modelo escolhido. O arquivo baixa já no estilo e nas cores que você marcou.</div><div class="step"><div class="sn">B</div>No Canva, clique em <strong>Upload → Upload files</strong> e escolha o arquivo. No celular, abra o arquivo e toque em <strong>Compartilhar → Canva</strong>.</div><div class="step"><div class="sn">C</div>Clique duas vezes em cada texto e cole o campo do Copiloto. Troque logo, foto, nome, OAB e @. Baixe em <strong>Compartilhar → Baixar → PNG</strong>.</div></div></div>
+  <div class="steps"><div class="step"><div class="sn">A</div>Clique em <strong>Abrir no Canva</strong> no modelo escolhido. O arquivo baixa já no estilo e nas cores que você marcou.</div><div class="step"><div class="sn">B</div>Na página inicial do Canva, clique em <strong>Fazer upload</strong> e escolha o arquivo. No celular, abra o arquivo e toque em <strong>Compartilhar → Canva</strong>.</div><div class="step"><div class="sn">C</div>Clique duas vezes em cada texto e cole o campo do Copiloto. Troque logo, foto, nome, OAB e @. Baixe em <strong>Compartilhar → Baixar → PNG</strong>.</div></div></div>
 </div></section>
 
 <!-- ================= TEMAS ================= -->
@@ -464,6 +474,9 @@ main{margin-left:var(--side);min-height:100vh}
 <section class="view faq" id="v-duvidas" data-v="duvidas"><div class="wrap">
  <div class="ph"><div><span class="tag">Ajuda</span><h1>Perguntas frequentes</h1><p>Respostas rápidas e o contato do suporte.</p></div><div class="big"><svg class="i"><use href="#i-help"/></svg></div></div>
  <div style="margin-top:24px">
+ <details><summary>Comprei, mas a área continua trancada. E agora?</summary><p>A liberação é automática e leva até 2 minutos depois da confirmação do pagamento. Confira se a sua conta aqui usa o <b>mesmo e-mail da compra</b> e toque em "Já comprei". Pix e cartão liberam na hora; boleto, só depois da compensação.</p></details>
+ <details><summary>Usei outro e-mail na compra. Como resolvo?</summary><p>Saia da conta (botão <b>Sair</b>, no menu, ao lado do seu e-mail) e crie outra com o e-mail usado na compra. Se não lembrar qual foi, procure o e-mail de confirmação da Applyfy ou escreva para o suporte com o nome usado no pagamento.</p></details>
+ <details><summary>Abri o arquivo e não sei como levar para o Canva</summary><p>No computador: na página inicial do Canva, clique em <b>Fazer upload</b> e escolha o PDF baixado. No celular: abra o PDF baixado, toque em <b>Compartilhar</b> e escolha o app do Canva. O modelo abre com todos os textos editáveis.</p></details>
  <details><summary>Preciso pagar alguma IA ou o Canva?</summary><p>Não. O Copiloto funciona no ChatGPT e no Gemini gratuitos, e os modelos abrem no Canva gratuito. As versões pagas têm limites maiores de uso, mas não são necessárias.</p></details>
  <details><summary>Serve para a minha área do Direito?</summary><p>Sim. O Copiloto se adapta à área informada na sua Ficha, qualquer que seja. O Banco de Temas traz ideias prontas em 18 áreas; para outras, use o comando /ideias e a IA cria temas da sua área.</p></details>
  <details><summary>A IA pode errar?</summary><p>Pode. O Copiloto marca [CONFERIR] quando não tem certeza e indica a base legal. Use /conferir para listar cada afirmação do texto e confira na fonte antes de postar.</p></details>
@@ -569,7 +582,7 @@ body.locked .lbanner{display:flex}
 </style>
 <div class="cvm" id="cv" role="dialog" aria-modal="true" aria-label="Abrir no Canva"><div class="cvb"><button class="x" id="cvx" aria-label="Fechar">✕</button>
  <h3>Seu modelo foi baixado ✓</h3><p class="sub" id="cvn"></p>
- <ol><li>Abra o <strong>Canva</strong> (botão abaixo) e entre na sua conta.</li><li>Clique em <strong>Upload</strong> → <strong>Upload files</strong> e escolha o arquivo que acabou de baixar.<br><small style="color:var(--mute)">No celular: abra o arquivo baixado, toque em <strong>Compartilhar</strong> e escolha o app do <strong>Canva</strong>.</small></li><li>Clique no arquivo para abrir. Os textos já ficam editáveis: é só colar os campos do Copiloto.</li></ol>
+ <ol><li>Abra o <strong>Canva</strong> (botão abaixo) e entre na sua conta.</li><li>Na página inicial do Canva, clique em <strong>Fazer upload</strong> (no computador, fica no canto superior direito) e escolha o arquivo que acabou de baixar.<br><small style="color:var(--mute)">No celular: abra o arquivo baixado, toque em <strong>Compartilhar</strong> e escolha o app do <strong>Canva</strong>.</small></li><li>Clique no arquivo para abrir. Os textos já ficam editáveis: é só colar os campos do Copiloto.</li></ol>
  <a class="btn" href="https://www.canva.com/" target="_blank" rel="noopener">Abrir o Canva</a></div></div>
 <div class="toast" id="toast" role="status"></div>
 
@@ -598,8 +611,8 @@ const MODS=[['inicio','Início','i-home','Visão geral',0],['comece','Comece aqu
  ['duvidas','Dúvidas e suporte','i-help','Perguntas frequentes',0]];
 const ETAPAS=MODS.filter(m=>m[4]);
 // jornada (progresso)
-const J=[['Assistir às aulas 1 e 2','Menos de 2 minutos','comece'],['Ativar o Copiloto e guardar a sua Ficha','Cole no ChatGPT ou Gemini e responda 6 perguntas','copiloto'],['Escolher o estilo e a paleta do seu perfil','3 estilos e 6 paletas','modelos'],['Escolher o tema do primeiro post','Mais de 200 ideias com comando pronto','temas'],['Gerar o texto com o comando do modelo','Copie, cole no Copiloto e troque o tema','comandos'],['Passar no Checklist OAB e publicar','Confira antes de postar','oab'],['Montar a rotina da semana','3 posts e stories diários','rotina'],['Ajustar bio e posts fixados','Prompts estratégicos de posicionamento','estrategicos']];
-let jd=store.get('ecj-j',[]);
+const J=[['Ativar o Copiloto e guardar a sua Ficha','Cole no ChatGPT ou Gemini e responda 6 perguntas','copiloto'],['Escolher o estilo e a paleta do seu perfil','3 estilos e 6 paletas','modelos'],['Escolher o tema do primeiro post','Mais de 200 ideias com comando pronto','temas'],['Gerar o texto com o comando do modelo','Copie, cole no Copiloto e troque o tema','comandos'],['Passar no Checklist OAB e publicar','Confira antes de postar','oab'],['Montar a rotina da semana','3 posts e stories diários','rotina'],['Ajustar bio e posts fixados','Prompts estratégicos de posicionamento','estrategicos']];
+let jd=store.get('ecj-j2',[]);
 const isDone=v=>J.some((s,i)=>s[2]===v&&jd[i]);
 function navHTML(mobile){let h='',g='';
  for(const m of MODS){const grp=m[4]?'Sua jornada':m[0]==='duvidas'?'Ajuda':'';if(!mobile&&grp&&grp!==g){h+=`<div class="grp">${grp}</div>`;g=grp}
@@ -610,7 +623,7 @@ let cur='inicio';
 function markNav(){document.querySelectorAll('[data-nav]').forEach(a=>{if(a.dataset.nav===cur)a.setAttribute('aria-current','page');else a.removeAttribute('aria-current')})}
 function drawRails(){document.querySelectorAll('[data-rail]').forEach(r=>{const v=r.closest('.view').dataset.v;
  r.innerHTML=ETAPAS.map(m=>`<a href="#${m[0]}" class="${m[0]===v?'cur':isDone(m[0])?'done':''}"><span>${isDone(m[0])&&m[0]!==v?ic('i-check'):m[4]}</span>${esc(m[1])}</a>`).join('')})}
-function go(v){if(!MODS.some(m=>m[0]===v))v='inicio';cur=v;
+function go(v){document.querySelectorAll('.cvm.on').forEach(m=>m.classList.remove('on'));document.body.classList.remove('menu');if(!MODS.some(m=>m[0]===v))v='inicio';cur=v;
  document.querySelectorAll('.view').forEach(s=>s.classList.toggle('on',s.dataset.v===v));markNav();
  const i=MODS.findIndex(m=>m[0]===v),p=MODS[i-1],n=MODS[i+1];
  $('#pager').innerHTML=(p?`<a href="#${p[0]}"><small>${ic('i-back')}Anterior</small><b>${esc(p[1])}</b></a>`:'')+(n?`<a class="nx" href="#${n[0]}"><small>${n[4]?'Próxima etapa':'Próximo'}${ic('i-arrow')}</small><b>${esc(n[1])}</b></a>`:'');
@@ -619,9 +632,15 @@ function go(v){if(!MODS.some(m=>m[0]===v))v='inicio';cur=v;
 window.go=go;
 window.__t={get D(){return D},initPrivate:()=>initPrivate(),drawFams:()=>drawFams()};
 $('#mbtn').onclick=()=>document.body.classList.add('menu');$('#scrim').onclick=()=>document.body.classList.remove('menu');
+
+// ficha do advogado salva no aparelho
+{const f=$('#ficha'),st=$('#fichast');const upd=()=>{const ok=f.value.trim().length>20;st.textContent=ok?'✓ Ficha salva neste aparelho':'Ainda sem ficha salva';st.className=ok?'ok':''};
+ f.value=store.get('advg-ficha','');upd();f.addEventListener('input',()=>{store.set('advg-ficha',f.value);upd()});
+ $('#copyboth').onclick=()=>{const m=(D.master||'').trim();if(!m){toast('Aguarde o conteúdo carregar');return}const fi=f.value.trim();
+  copy(fi?m+'\n\n'+fi:m,fi?'Copiloto + Ficha copiados! Cole num chat novo e envie.':'Copiloto copiado. Salve a sua Ficha aqui para a próxima vez.')}}
 // jornada (Comece aqui)
 function drawJ(){$('#jlist').innerHTML=J.map((s,i)=>`<li class="${jd[i]?'ok':''}"><input type="checkbox" data-j="${i}" data-n="${i+1}" ${jd[i]?'checked':''} aria-label="Concluído: ${esc(s[0])}"><div><b>${esc(s[0])}</b><small>${esc(s[1])}</small></div><a href="#${s[2]}">Abrir ${ic('i-arrow')}</a></li>`).join('')}
-$('#jlist').addEventListener('change',e=>{const c=e.target.closest('[data-j]');if(!c)return;jd[+c.dataset.j]=c.checked;store.set('ecj-j',jd);drawJ();prog()});
+$('#jlist').addEventListener('change',e=>{const c=e.target.closest('[data-j]');if(!c)return;jd[+c.dataset.j]=c.checked;store.set('ecj-j2',jd);drawJ();prog()});
 function prog(){const n=J.filter((s,i)=>jd[i]).length,t=J.length,p=Math.round(n/t*100);
  $('#pbar').style.width=p+'%';$('#ptxt').textContent=`Sua jornada: ${n} de ${t}`;$('#htxt').textContent=`${n} de ${t} etapas concluídas`;
  $('#ring').style.setProperty('--p',p);$('#rpct').textContent=p+'%';const k=J.findIndex((s,i)=>!jd[i]);
@@ -687,7 +706,8 @@ let IDX=[];
 function initPrivate(){
 // ---- temas ----
 const AREAS=Object.keys(D.temas);let area='Todas';
-const mono=a=>a.replace(/^(Direito )/,'').split(/[\s,]+/).filter(w=>w.length>2)[0].slice(0,2);
+const MONO={'Trabalhista':'TB','Previdenciário':'PV','Família':'FA','Consumidor':'CO','Criminal':'CR','Cível':'CV','Empresarial':'EM','Imobiliário e Condomínio':'IM','Sucessões e Patrimônio':'SU','Tributário':'TR','Bancário':'BA','Saúde':'SA','Digital e LGPD':'DG','Servidor Público':'SP','Agrário e Rural':'AG','Ambiental':'AM','Trânsito':'TN','Propriedade Intelectual':'PI'};
+const mono=a=>MONO[a]||a.replace(/^(Direito )/,'').split(/[\s,]+/).filter(w=>w.length>2)[0].slice(0,2).toUpperCase();
 function drawAreas(){$('#areas').innerHTML=``+
  AREAS.map(a=>`<button aria-pressed="${a===area}" data-a="${esc(a)}"><span class="mn">${esc(mono(a))}</span><span><b>${esc(a)}</b><small>${D.temas[a].length} temas</small></span></button>`).join('')+
  `<button class="other" data-copy="/ideias 30"><span class="mn">+</span><span><b>Outra área?</b><small>Copie /ideias 30 e a IA cria temas da sua área</small></span></button>`}
