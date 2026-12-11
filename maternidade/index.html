@@ -733,6 +733,14 @@ h2 .soft>span{--fill:0%;background:linear-gradient(90deg,var(--ink) var(--fill),
 /* textura das seções escuras */
 .sec.dark{position:relative;isolation:isolate}
 .sec.dark::after{content:"";position:absolute;inset:0;z-index:-1;pointer-events:none;background-image:url("data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' width='160' height='160'><filter id='n'><feTurbulence type='fractalNoise' baseFrequency='.85' numOctaves='2' stitchTiles='stitch'/><feColorMatrix values='0 0 0 0 1  0 0 0 0 1  0 0 0 0 1  0 0 0 .07 0'/></filter><rect width='100%' height='100%' filter='url(%23n)'/></svg>"),linear-gradient(rgba(255,255,255,.035) 1px,transparent 1px),linear-gradient(90deg,rgba(255,255,255,.035) 1px,transparent 1px);background-size:160px 160px,46px 46px,46px 46px;opacity:.9;-webkit-mask:radial-gradient(80% 60% at 50% 20%,#000,transparent 80%);mask:radial-gradient(80% 60% at 50% 20%,#000,transparent 80%)}
+
+@media (min-width:860px){
+  .stage{height:600px}
+  .por{right:0;height:100%}
+  .f-ck{top:36px;left:0;animation-delay:.6s}
+  .f-wa{top:96px;left:0;animation-delay:.8s}
+  .plate{display:none}
+}
 @media (prefers-reduced-motion:reduce){
   *,*::before,*::after{animation:none!important;transition:none!important}
   .rv,.link .q{opacity:1!important;transform:none!important;filter:none!important}
@@ -959,7 +967,7 @@ h2 .soft>span{--fill:0%;background:linear-gradient(90deg,var(--ink) var(--fill),
   <div class="wrap">
     <p>Victor Hugo Fritz Advocacia. Advogado inscrito na OAB/MG sob o nº 254.499. Atendimento online em todo o Brasil.</p>
     <p>As informações desta página são gerais e seguem a legislação vigente em 2026. As conversas mostradas são ilustrativas. Cada caso precisa ser analisado com os documentos, e não há garantia de resultado.</p>
-    <p>Também atendo auxílio-doença (<a href="../auxilio-doenca/">site.fritzadv.com/auxilio-doenca</a>), BPC/LOAS (<a href="../bpc-loas/">site.fritzadv.com/bpc-loas</a>) e outros casos trabalhistas e do INSS: <a href="../">site.fritzadv.com</a></p>
+    <p>Também atendo auxílio-doença (<a href="../auxilio-doenca/">site.fritzadv.com/auxilio-doenca</a>), auxílio-acidente (<a href="../auxilio-acidente/">site.fritzadv.com/auxilio-acidente</a>), BPC/LOAS (<a href="../bpc-loas/">site.fritzadv.com/bpc-loas</a>) e direitos do trabalhador (<a href="../trabalhista/">site.fritzadv.com/trabalhista</a>). Página principal: <a href="../">site.fritzadv.com</a></p>
   </div>
 </footer>
 

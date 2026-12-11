@@ -1316,7 +1316,7 @@ body.vplay .dock,body.vview .dock{transform:translateY(160%)!important;opacity:0
 .pg-go svg{width:16px;height:16px;transition:transform .3s var(--ease)}
 .pg:hover{transform:translateY(-2px);box-shadow:0 24px 40px -28px rgba(42,28,21,.45)}
 .pg:hover .pg-go svg{transform:translateX(4px)}
-@media (min-width:860px){.pages .wrap{grid-template-columns:minmax(0,.9fr) minmax(0,1.1fr);align-items:start;gap:48px}.pg{padding:22px}}
+@media (min-width:860px){.pages .wrap{grid-template-columns:minmax(0,.8fr) minmax(0,1.2fr);align-items:start;gap:48px}.pg-g{grid-template-columns:1fr 1fr}.pg{padding:22px}}
 .cna{display:inline-block;margin-left:8px;font-size:13px;font-weight:600;color:var(--paisley);text-decoration:underline;text-underline-offset:3px}
 .foot-links{font-size:13.5px;color:var(--on-navy-2);margin:14px 0 10px}.foot-links a{color:var(--on-navy);text-decoration:underline;text-underline-offset:3px}
 </style>
@@ -1435,11 +1435,16 @@ body.vplay .dock,body.vview .dock{transform:translateY(160%)!important;opacity:0
 <section class="pages sheet stone" id="paginas">
   <div class="wrap">
     <div class="head">
-      <span class="kicker rv">Benefícios do INSS</span>
-      <h2 class="rv">Três casos que atendo agora, <em>cada um com a sua página.</em></h2>
-      <p class="sub">Toque no seu e veja, em linguagem simples, se o seu caso se encaixa.</p>
+      <span class="kicker rv">Páginas dedicadas</span>
+      <h2 class="rv">Cada caso tem a sua página, <em>em linguagem simples.</em></h2>
+      <p class="sub">Toque no seu e veja se o seu caso se encaixa.</p>
     </div>
     <div class="pg-g">
+      <a class="pg" href="trabalhista/" style="--c:#7A4A27;--cl:#FAF4EE">
+        <span class="pg-i"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 7h18v13H3z"/><path d="M8 7V5a2 2 0 0 1 2-2h4a2 2 0 0 1 2 2v2M3 12h18"/></svg></span>
+        <span class="pg-t"><b>Direitos do trabalhador</b><small>Foi demitido, trabalhou sem carteira ou ficou sem receber? Você tem 2 anos depois da saída para cobrar.</small></span>
+        <span class="pg-go">Ver a página<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg></span>
+      </a>
       <a class="pg" href="maternidade/" style="--c:#B4235A;--cl:#FCF3F7">
         <span class="pg-i"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 21s-7-4.4-9.3-9.2A5 5 0 0 1 12 6a5 5 0 0 1 9.3 5.8C19 16.6 12 21 12 21z"/></svg></span>
         <span class="pg-t"><b>Salário-maternidade</b><small>Teve bebê nos últimos 5 anos e não recebeu do INSS? Vale também para MEI, autônoma, rural e quem estava sem trabalho.</small></span>
@@ -1453,6 +1458,11 @@ body.vplay .dock,body.vview .dock{transform:translateY(160%)!important;opacity:0
       <a class="pg" href="bpc-loas/" style="--c:#2747C8;--cl:#F3F6FE">
         <span class="pg-i"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 21v-2a4 4 0 0 0-4-4H8a4 4 0 0 0-4 4v2"/><circle cx="12" cy="7" r="4"/></svg></span>
         <span class="pg-t"><b>BPC/LOAS</b><small>Tem 65 anos ou mais, ou cuida de alguém com deficiência? Um salário mínimo por mês, mesmo sem ter pago o INSS.</small></span>
+        <span class="pg-go">Ver a página<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg></span>
+      </a>
+      <a class="pg" href="auxilio-acidente/" style="--c:#B8491A;--cl:#FDF3EC">
+        <span class="pg-i"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 9v4M12 17h.01"/><path d="M10.3 3.9L2.6 17a2 2 0 0 0 1.7 3h15.4a2 2 0 0 0 1.7-3L13.7 3.9a2 2 0 0 0-3.4 0z"/></svg></span>
+        <span class="pg-t"><b>Auxílio-acidente</b><small>Ficou com sequela de um acidente e continua trabalhando? O INSS pode pagar uma indenização todo mês, junto com o salário.</small></span>
         <span class="pg-go">Ver a página<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg></span>
       </a>
     </div>
@@ -1564,7 +1574,7 @@ body.vplay .dock,body.vview .dock{transform:translateY(160%)!important;opacity:0
     </div>
   </div>
   <div class="wrap"><div class="foot-brand"><svg class="vh" aria-hidden="true"><use href="#vf" width="100%" height="100%"/></svg><span class="fb-w"><svg class="vfw" aria-hidden="true"><use href="#vfw" width="100%" height="100%"/></svg><small>Trabalhista e previdenciário · OAB/MG 254.499 · Cataguases, MG · todo o Brasil por vídeo</small></span></div>
-<p class="foot-links">Páginas: <a href="maternidade/">salário-maternidade</a> · <a href="auxilio-doenca/">auxílio-doença</a> · <a href="bpc-loas/">BPC/LOAS</a></p>
+<p class="foot-links">Páginas: <a href="trabalhista/">direitos do trabalhador</a> · <a href="maternidade/">salário-maternidade</a> · <a href="auxilio-doenca/">auxílio-doença</a> · <a href="auxilio-acidente/">auxílio-acidente</a> · <a href="bpc-loas/">BPC/LOAS</a></p>
 <p class="legal"><b>Victor Hugo Fritz Advocacia · OAB/MG 254.499 · Cataguases, MG.</b> Conteúdo exclusivamente informativo, em conformidade com o Código de Ética e Disciplina da OAB e o Provimento nº 205/2021 do CFOAB. A análise desta página é um primeiro mapa automático, de caráter informativo, e não constitui parecer jurídico nem promessa de resultado. © <span id="yr">2026</span></p><details class="priv"><summary>Privacidade</summary><p>Esta página não pede cadastro e não guarda as respostas do questionário: elas só saem do seu aparelho se você decidir enviá-las pelo WhatsApp. Podemos usar ferramentas de medição de anúncios (como o Pixel da Meta) para saber quantas pessoas visitam a página e entram em contato, sem identificar você pessoalmente. Dúvidas sobre seus dados: fale pelo WhatsApp (32) 99903-3101.</p></details></div>
 </section>
 </main>
