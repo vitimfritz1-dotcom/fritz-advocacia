@@ -769,6 +769,15 @@ h2 .soft>span{--fill:0%;background:linear-gradient(90deg,var(--ink) var(--fill),
 @media (min-width:860px){.htrust{grid-template-columns:repeat(3,1fr);gap:18px}}
 .tv-p .ring .fg{transition:stroke-dashoffset .5s var(--ease)}
 .at-l,.at-sig,.at-ok{transition:background .35s,box-shadow .35s}
+
+/* mensagens: enviando, enviada, entregue, lida */
+.m.me .tk{display:inline-grid;place-items:center;width:14px;height:14px}
+.m.me .tk svg{width:14px;height:14px}
+.m.me.sending .tk svg{animation:spinS 1.2s linear infinite;opacity:.7}
+@keyframes spinS{to{rotate:360deg}}
+.m.me.read .tk svg{color:#9FD4FF;opacity:1}
+.m{transform-origin:100% 100%}
+.m.th{transform-origin:0 100%}
 @media (prefers-reduced-motion:reduce){
   *,*::before,*::after{animation:none!important;transition:none!important}
   .rv,.link .q{opacity:1!important;transform:none!important;filter:none!important}
@@ -814,7 +823,6 @@ h2 .soft>span{--fill:0%;background:linear-gradient(90deg,var(--ink) var(--fill),
       <div class="halo" aria-hidden="true"><i></i><i></i><i></i></div>
       <img class="por" src="victor-cut.webp" alt="Dr. Victor Hugo Fritz" width="680" height="885" fetchpriority="high">
       <div class="plate"><b>Dr. Victor Hugo Fritz</b><span>Advogado, OAB/MG 254.499</span></div>
-      <div class="fc f-val" aria-label="Por mês, a partir de R$ 1.621 em 2026"><small>Por mês, a partir de</small><strong data-hcount="1621">R$ 1.621</strong><span class="vc-m vc-3" aria-hidden="true"><i></i><i></i><i></i></span></div>
       <div class="fc f-ck"><span class="fi"><svg><use href="#ck"/></svg></span>Pedido analisado antes do envio</div>
       <div class="fc f-wa"><span class="fi wa"><svg class="wa-i" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M20 3.9A11.8 11.8 0 0 0 1.6 18.2L0 24l6-1.6A11.8 11.8 0 0 0 20 3.9zm-8 18.2a9.9 9.9 0 0 1-5-1.4l-.4-.2-3.6 1 1-3.5-.2-.4A9.9 9.9 0 1 1 12 22.1zm5.4-7.4c-.3-.1-1.8-.9-2-1s-.5-.1-.7.1-.8 1-1 1.2-.3.2-.6.1a8 8 0 0 1-4-3.5c-.3-.5.3-.5.9-1.6.1-.2 0-.4 0-.5l-.9-2.2c-.2-.6-.5-.5-.7-.5h-.6a1.2 1.2 0 0 0-.8.4 3.5 3.5 0 0 0-1.1 2.6 6 6 0 0 0 1.3 3.2 13.8 13.8 0 0 0 5.3 4.7c2 .8 2.7.9 3.7.7a3.1 3.1 0 0 0 2-1.4 2.5 2.5 0 0 0 .2-1.4c-.1-.2-.3-.3-.6-.4z"/></svg></span>Atendimento direto com o advogado</div>
     </div>
@@ -1084,11 +1092,11 @@ document.addEventListener('click',e=>{const a=e.target.closest('a[href*="wa.me"]
     if(y<vh*1.3){
       const k=Math.min(y,700);
       por.style.translate='0 '+(k*.10)+'px';por.style.scale=String(1+k*.00012);
-      halo.style.rotate=(k*.06)+'deg';halo.style.scale=String(1+k*.0004);
-      fv.style.translate=(mx*-14)+'px '+(-k*.16+my*-10)+'px';
-      fk.style.translate=(mx*-22)+'px '+(-k*.26+my*-14)+'px';
-      fw.style.translate=(mx*-30)+'px '+(-k*.34+my*-18)+'px';
-      plate.style.translate=(mx*-8)+'px '+(-k*.06)+'px';
+      if(halo)halo.style.rotate=(k*.06)+'deg';if(halo)halo.style.scale=String(1+k*.0004);
+      if(fv)fv.style.translate=(mx*-14)+'px '+(-k*.16+my*-10)+'px';
+      if(fk)fk.style.translate=(mx*-22)+'px '+(-k*.26+my*-14)+'px';
+      if(fw)fw.style.translate=(mx*-30)+'px '+(-k*.34+my*-18)+'px';
+      if(plate)plate.style.translate=(mx*-8)+'px '+(-k*.06)+'px';
     }
     for(const sp of softs){const r=sp.getBoundingClientRect();if(r.bottom<0||r.top>vh)continue;const p=clamp((vh*.88-r.top)/(vh*.42));sp.style.setProperty('--fill',(p*100).toFixed(1)+'%')}
     if(ph){const r=ph.getBoundingClientRect();if(r.top<vh&&r.bottom>0){const p=clamp((vh-r.top)/(vh*.75));ph.style.rotate='x '+((1-p)*14).toFixed(2)+'deg';ph.style.scale=String(.92+p*.08)}}
@@ -1103,6 +1111,7 @@ document.addEventListener('click',e=>{const a=e.target.closest('a[href*="wa.me"]
 })();
 /* ===== conversa que se escreve sozinha ===== */
 const FILEI='<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M14 3H6a2 2 0 0 0-2 2v14a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V9z"/><path d="M14 3v6h6"/></svg>';
+const CLK='<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="8"/><path d="M12 8v4l2.5 1.5"/></svg>',TK1='<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg>';
 const TICK='<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M2 12.5l4 4 8-9M10 16.5l1 1 9-10"/></svg>';
 async function play(chat,msgs){
   const body=chat.querySelector('[data-body]'),st=chat.querySelector('[data-st]');
@@ -1119,12 +1128,12 @@ async function play(chat,msgs){
     if(!alive())return;
     const m=document.createElement('div');mins+=who==='th'?2:1;
     if(who==='file'){m.className='m me file';m.innerHTML='<span class="fi">'+FILEI+'</span><span class="fm"><span class="fn">'+esc(txt)+'</span><span class="fs">'+esc(extra)+'</span><span class="fb"><i></i></span></span>';setTimeout(()=>m.classList.add('up'),RM?0:1300)}
-    else{m.className='m '+who;m.innerHTML=fmt(txt)+'<span class="mt">09:'+String(mins).padStart(2,'0')+(who==='me'?TICK:'')+'</span>'}
-    if(who==='th')body.querySelectorAll('.m.me:not(.file)').forEach(x=>x.classList.add('read'));
+    else{m.className='m '+who+(who==='me'?' sending':'');m.innerHTML=fmt(txt)+'<span class="mt">09:'+String(mins).padStart(2,'0')+(who==='me'?'<span class="tk">'+CLK+'</span>':'')+'</span>';if(who==='me'){const tk=m.querySelector('.tk');setTimeout(()=>{m.classList.remove('sending');tk.innerHTML=TK1},RM?0:450);setTimeout(()=>{if(!m.classList.contains('read'))tk.innerHTML=TICK},RM?0:900)}}
+    if(who==='th')body.querySelectorAll('.m.me:not(.file)').forEach(x=>{x.classList.add('read');const t=x.querySelector('.tk');if(t)t.innerHTML=TICK});
     body.append(m);
     if(!RM)await wait(380);
   }
-  setTimeout(()=>{body.querySelectorAll('.m.me').forEach(x=>x.classList.add('read'))},700);
+  setTimeout(()=>{body.querySelectorAll('.m.me').forEach(x=>{x.classList.add('read');const t=x.querySelector('.tk');if(t)t.innerHTML=TICK})},700);
   chat.classList.add('done');
 }
 function autoplay(chat,getMsgs){

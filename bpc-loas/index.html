@@ -791,6 +791,49 @@ h2 .soft>span{--fill:0%;background:linear-gradient(90deg,var(--ink) var(--fill),
 .rd-st b{color:var(--ac)}
 .rd.st-mid .rd-st{background:#FFF6E5}.rd.st-mid .rd-st b{color:#9A5B00}
 .rd.st-hi .rd-st{background:#FDEDEC}.rd.st-hi .rd-st b{color:#B3261E}
+
+/* mensagens: enviando, enviada, entregue, lida */
+.m.me .tk{display:inline-grid;place-items:center;width:14px;height:14px}
+.m.me .tk svg{width:14px;height:14px}
+.m.me.sending .tk svg{animation:spinS 1.2s linear infinite;opacity:.7}
+@keyframes spinS{to{rotate:360deg}}
+.m.me.read .tk svg{color:#9FD4FF;opacity:1}
+.m{transform-origin:100% 100%}
+.m.th{transform-origin:0 100%}
+
+/* ===== BPC: topo escuro com cartão de autoridade ===== */
+.hero.hx{background:radial-gradient(85% 55% at 90% 8%,rgba(59,99,224,.42),transparent 62%),radial-gradient(70% 45% at 0% 100%,rgba(151,174,255,.14),transparent 70%),var(--night);color:#fff;isolation:isolate}
+.hero.hx::before{content:"";position:absolute;inset:0;z-index:-1;pointer-events:none;background-image:linear-gradient(rgba(255,255,255,.04) 1px,transparent 1px),linear-gradient(90deg,rgba(255,255,255,.04) 1px,transparent 1px);background-size:46px 46px;-webkit-mask:radial-gradient(90% 70% at 70% 30%,#000,transparent 75%);mask:radial-gradient(90% 70% at 70% 30%,#000,transparent 75%)}
+.hero.hx::after{content:"";position:absolute;inset:0;z-index:-1;pointer-events:none;opacity:.09;mix-blend-mode:overlay;background-image:url("data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' width='160' height='160'><filter id='n'><feTurbulence type='fractalNoise' baseFrequency='.85' numOctaves='2' stitchTiles='stitch'/><feColorMatrix values='0 0 0 0 1  0 0 0 0 1  0 0 0 0 1  0 0 0 .55 0'/></filter><rect width='100%' height='100%' filter='url(%23n)'/></svg>")}
+.hx .hook{color:#fff}.hx .hk-i{background:rgba(151,174,255,.16);color:var(--ac-on-dark)}
+.hx h1{color:#fff}
+.hx h1 .hl{background-image:linear-gradient(transparent 62%,rgba(59,99,224,.62) 62%,rgba(59,99,224,.62) 92%,transparent 92%)}
+.hx .sub{color:rgba(255,255,255,.74)}
+.hx .btn-p{background:#fff;color:var(--ink);box-shadow:0 16px 40px rgba(0,0,0,.35)}
+.hx .btn-s{background:rgba(255,255,255,.06);color:#fff;box-shadow:inset 0 0 0 1px rgba(255,255,255,.26)}
+.hx .htrust{border-top-color:rgba(255,255,255,.12)}
+.hx .htrust b{color:#fff}.hx .htrust span{color:rgba(255,255,255,.6)}.hx .htrust svg{color:var(--ac-on-dark)}
+.auth{position:relative;margin:24px 0 4px;border-radius:30px;overflow:hidden;height:440px;isolation:isolate;background:radial-gradient(60% 55% at 55% 38%,rgba(59,99,224,.6),transparent 72%),linear-gradient(180deg,#1C2552,#0D1124 92%);box-shadow:0 0 0 1px rgba(255,255,255,.1),0 40px 80px rgba(0,0,0,.45);animation:auIn 1s .15s var(--ease) both}
+.auth::before{content:"";position:absolute;left:50%;top:14%;width:330px;height:330px;margin-left:-165px;border-radius:50%;border:1px solid rgba(151,174,255,.22);box-shadow:0 0 0 34px rgba(151,174,255,.04),0 0 0 70px rgba(151,174,255,.025);z-index:-1}
+.auth::after{content:"";position:absolute;inset:auto 0 0 0;height:52%;background:linear-gradient(180deg,transparent,rgba(13,17,36,.94) 78%);z-index:1;pointer-events:none}
+.auth .por{position:absolute;right:auto;left:50%;bottom:0;height:96%;width:auto;transform:translateX(-46%);-webkit-mask:none;mask:none;filter:drop-shadow(0 30px 40px rgba(0,0,0,.4))}
+.au-chip{position:absolute;z-index:2;top:16px;left:16px;display:flex;align-items:center;gap:9px;padding:8px 13px 8px 8px;border-radius:14px;font-size:13.5px;font-weight:600;color:#fff;background:rgba(255,255,255,.1);backdrop-filter:blur(14px);-webkit-backdrop-filter:blur(14px);box-shadow:inset 0 0 0 1px rgba(255,255,255,.16);animation:fcIn .8s .7s var(--ease) both}
+.au-chip .fi{display:grid;place-items:center;width:24px;height:24px;border-radius:8px;background:var(--ac);color:#fff}
+.au-chip .fi svg{width:13px;height:13px}
+.au-id{position:absolute;z-index:2;left:16px;right:16px;bottom:16px;display:grid;gap:12px}
+.au-n{display:flex;align-items:center;gap:12px}
+.au-vf{width:40px;height:40px;flex:none;color:#fff;padding:8px;border-radius:12px;background:rgba(255,255,255,.08);box-shadow:inset 0 0 0 1px rgba(255,255,255,.16)}
+.au-n b{display:block;font-size:20px;font-weight:600;letter-spacing:-.02em;line-height:1.15}
+.au-n small{display:block;font-size:13.5px;color:rgba(255,255,255,.66);margin-top:2px}
+.au-oab{display:grid;grid-template-columns:auto 1fr;grid-template-rows:auto auto;column-gap:12px;align-items:center;padding:11px 14px;border-radius:16px;background:rgba(255,255,255,.08);box-shadow:inset 0 0 0 1px rgba(255,255,255,.14);color:#fff;text-decoration:none;backdrop-filter:blur(14px);-webkit-backdrop-filter:blur(14px)}
+.au-oab small{grid-column:1;font-size:11.5px;color:rgba(255,255,255,.55)}
+.au-oab b{grid-column:1;font-size:15.5px;letter-spacing:-.01em}
+.au-oab span{grid-column:2;grid-row:1/3;justify-self:end;display:inline-flex;align-items:center;gap:6px;font-size:13px;font-weight:600;color:var(--ac-on-dark)}
+.au-oab span svg{width:14px;height:14px}
+@keyframes auIn{from{opacity:0;transform:translateY(26px) scale(.97)}to{opacity:1;transform:none}}
+@keyframes fcIn{from{opacity:0;transform:translateY(10px)}to{opacity:1;transform:none}}
+@media (min-width:860px){.auth{grid-column:2;grid-row:1/3;height:600px;margin:0}.auth::before{width:440px;height:440px;margin-left:-220px}.au-id{left:22px;right:22px;bottom:22px}}
+@media (prefers-reduced-motion:reduce){.auth,.au-chip{animation:none}}
 @media (prefers-reduced-motion:reduce){
   *,*::before,*::after{animation:none!important;transition:none!important}
   .rv,.link .q{opacity:1!important;transform:none!important;filter:none!important}
@@ -825,20 +868,20 @@ h2 .soft>span{--fill:0%;background:linear-gradient(90deg,var(--ink) var(--fill),
 
 <main>
 <!-- 1 -->
-<section class="hero" id="topo" data-ch="Início">
+<section class="hero hx" id="topo" data-ch="Início">
   <div class="wrap hero-g">
     <div class="h-txt">
       <p class="hook"><span class="hk-i"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 21v-2a4 4 0 0 0-4-4H8a4 4 0 0 0-4 4v2"/><circle cx="12" cy="7" r="4"/></svg></span>Tem 65 anos ou mais, ou cuida de alguém com deficiência?</p>
       <h1>Um salário mínimo por mês, <span class="hl">mesmo sem ter pago o INSS.</span></h1>
       <p class="sub">É o BPC/LOAS: um direito de quem tem 65 anos ou mais e de pessoas com deficiência de qualquer idade, inclusive crianças, em famílias de baixa renda. Eu analiso o seu caso antes de qualquer pedido ao INSS.</p>
     </div>
-    <div class="stage" id="stage">
-      <div class="halo" aria-hidden="true"><i></i><i></i><i></i></div>
+    <div class="auth" id="stage">
       <img class="por" src="victor-cut.webp" alt="Dr. Victor Hugo Fritz" width="680" height="885" fetchpriority="high">
-      <div class="plate"><b>Dr. Victor Hugo Fritz</b><span>Advogado, OAB/MG 254.499</span></div>
-      <div class="fc f-val" aria-label="Por mês, R$ 1.621 em 2026"><small>Por mês, em 2026</small><strong data-hcount="1621">R$ 1.621</strong><span class="vc-m vc-3" aria-hidden="true"><i></i><i></i><i></i></span></div>
-      <div class="fc f-ck"><span class="fi"><svg><use href="#ck"/></svg></span>Não exige contribuição ao INSS</div>
-      <div class="fc f-wa"><span class="fi wa"><svg class="wa-i" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M20 3.9A11.8 11.8 0 0 0 1.6 18.2L0 24l6-1.6A11.8 11.8 0 0 0 20 3.9zm-8 18.2a9.9 9.9 0 0 1-5-1.4l-.4-.2-3.6 1 1-3.5-.2-.4A9.9 9.9 0 1 1 12 22.1zm5.4-7.4c-.3-.1-1.8-.9-2-1s-.5-.1-.7.1-.8 1-1 1.2-.3.2-.6.1a8 8 0 0 1-4-3.5c-.3-.5.3-.5.9-1.6.1-.2 0-.4 0-.5l-.9-2.2c-.2-.6-.5-.5-.7-.5h-.6a1.2 1.2 0 0 0-.8.4 3.5 3.5 0 0 0-1.1 2.6 6 6 0 0 0 1.3 3.2 13.8 13.8 0 0 0 5.3 4.7c2 .8 2.7.9 3.7.7a3.1 3.1 0 0 0 2-1.4 2.5 2.5 0 0 0 .2-1.4c-.1-.2-.3-.3-.6-.4z"/></svg></span>Atendimento direto com o advogado</div>
+      <div class="au-chip"><span class="fi"><svg><use href="#ck"/></svg></span>Não exige contribuição ao INSS</div>
+      <div class="au-id">
+        <div class="au-n"><svg class="au-vf" aria-hidden="true"><use href="#vf"/></svg><span><b>Dr. Victor Hugo Fritz</b><small>Advogado previdenciário</small></span></div>
+        <a class="au-oab" href="https://cna.oab.org.br/" target="_blank" rel="noopener"><small>Registro</small><b>OAB/MG 254.499</b><span>Conferir na OAB <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M7 17L17 7M9 7h8v8"/></svg></span></a>
+      </div>
     </div>
     <div class="h-act">
       <div class="cta">
@@ -846,7 +889,7 @@ h2 .soft>span{--fill:0%;background:linear-gradient(90deg,var(--ink) var(--fill),
         <a class="btn btn-s" href="#renda">Fazer a conta da renda</a>
       </div>
       <ul class="htrust">
-        <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3l8 4v5c0 5-3.5 8-8 9-4.5-1-8-4-8-9V7z"/><path d="M9 12l2 2 4-4"/></svg><span><b>Advogado inscrito na OAB</b>Registro OAB/MG 254.499</span></li>
+        <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 15a2 2 0 0 1-2 2H7l-4 4V5a2 2 0 0 1 2-2h14a2 2 0 0 1 2 2z"/></svg><span><b>Resposta no mesmo dia útil</b>Direto comigo, pelo WhatsApp</span></li>
         <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M14 3H7a2 2 0 0 0-2 2v14a2 2 0 0 0 2 2h10a2 2 0 0 0 2-2V8z"/><path d="M14 3v5h5M9 13h6M9 17h4"/></svg><span><b>Tudo combinado por escrito</b>Contrato e honorários antes de começar</span></li>
         <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M3 12h18M12 3a14 14 0 0 1 0 18M12 3a14 14 0 0 0 0 18"/></svg><span><b>Atendimento em todo o Brasil</b>Pelo celular, sem sair de casa</span></li>
       </ul>
@@ -874,33 +917,14 @@ h2 .soft>span{--fill:0%;background:linear-gradient(90deg,var(--ink) var(--fill),
   </div>
 </section>
 
-<div class="link"><span class="rail"></span><span class="q">Então é só pedir?<i><svg><use href="#dn"/></svg></i></span></div>
-
-<!-- 3 -->
-<section class="sec" id="analise" data-ch="Análise do pedido">
-  <div class="wrap">
-    <p class="eyebrow rv"><i></i>Análise do pedido</p>
-    <h2 class="rv"><span class="ln"><span>Parece simples.</span></span><span class="ln soft"><span>Mas o INSS confere cinco pontos.</span></span></h2>
-    <p class="tv-sub rv">No BPC, quem decide é a conta da renda da família, o cadastro e, na deficiência, a avaliação médica e social. Um ponto fora do lugar pode virar negativa, e aí o caminho fica mais longo.</p>
-    <div class="tv-p rv" id="tvP" data-done="Pronto para enviar ao INSS">
-      <div class="tv-h"><span class="tvr"><svg class="ring" viewBox="0 0 120 120" aria-hidden="true"><circle class="bg" cx="60" cy="60" r="52"/><circle class="fg" cx="60" cy="60" r="52"/></svg><b id="atN">0%</b></span><span><b>Análise do seu pedido</b><small id="atMsg">Role a página para acompanhar</small></span></div>
-      <p class="tv-q">O que o INSS confere antes de aprovar</p>
-      <div class="tv" data-m="Conferindo a idade ou a deficiência…"><span class="tv-c"><svg><use href="#ck"/></svg></span><span><b>Idade, ou deficiência de longo prazo</b><small>A partir de 65 anos. Ou uma deficiência, física, intelectual, mental ou sensorial, que dure pelo menos 2 anos e dificulte a vida em igualdade com as outras pessoas.</small><em>Eu analiso laudos e relatórios antes do pedido.</em><i class="tv-l">Lei 8.742/93, art. 20, §§ 2º e 10</i></span></div>
-      <div class="tv" data-m="Conferindo a renda da família…"><span class="tv-c"><svg><use href="#ck"/></svg></span><span><b>Renda por pessoa da família</b><small>O limite é de 1/4 do salário mínimo por pessoa: R$ 405,25 em 2026. A lei diz quem entra nessa conta e quais rendas ficam de fora.</small><em>Eu faço essa conta com você, do jeito que a lei manda.</em><i class="tv-l">Lei 8.742/93, art. 20, §§ 1º, 3º e 14</i></span></div>
-      <div class="tv" data-m="Conferindo o CadÚnico…"><span class="tv-c"><svg><use href="#ck"/></svg></span><span><b>CadÚnico em dia e igual ao pedido</b><small>A inscrição é obrigatória e precisa estar atualizada, com a família certa. Diferença entre o cadastro e o pedido trava a análise.</small><em>Eu confiro o que precisa estar certo antes de enviar.</em><i class="tv-l">Lei 8.742/93, art. 20, § 12</i></span></div>
-      <div class="tv" data-m="Conferindo CPF e biometria…"><span class="tv-c"><svg><use href="#ck"/></svg></span><span><b>CPF regular e biometria</b><small>Pelas regras atuais, o pedido exige CPF regular e cadastro biométrico de quem vai receber, ou do responsável, salvo dispensa.</small><em>Eu vejo se falta algo antes de enviar.</em><i class="tv-l">Lei 15.077/2024</i></span></div>
-      <div class="tv" data-m="Conferindo a avaliação…"><span class="tv-c"><svg><use href="#ck"/></svg></span><span><b>Avaliação médica e social</b><small>Na deficiência, o INSS faz perícia médica e avaliação social, que olham também o dia a dia e as barreiras que a pessoa enfrenta.</small><em>Eu organizo os documentos que mostram isso.</em><i class="tv-l">Lei 8.742/93, art. 20, § 6º</i></span></div>
-    </div>
-  </div>
-</section>
-
 <div class="link"><span class="rail"></span><span class="q">E a renda da minha família?<i><svg><use href="#dn"/></svg></i></span></div>
 
-<!-- 4 -->
-<section class="sec g1" id="renda" data-ch="Valor e renda">
+<!-- 3 -->
+<section class="sec" id="renda" data-ch="Valor e renda">
   <div class="wrap">
     <p class="eyebrow rv"><i></i>Valor e renda</p>
-    <h2 class="rv"><span class="ln"><span>Um salário mínimo por mês.</span></span><span class="ln soft"><span>Faça a conta da renda.</span></span></h2>
+    <h2 class="rv"><span class="ln"><span>A renda da casa</span></span><span class="ln soft"><span>é o ponto principal.</span></span></h2>
+    <p class="tv-sub rv">Faça uma conta rápida. O limite é de R$ 405,25 por pessoa da família, em 2026.</p>
     <div class="sim rd rv">
       <p class="sim-q">Quantas pessoas da família moram na casa?</p>
       <p class="rd-h">Conte também quem vai receber o benefício.</p>
@@ -920,6 +944,26 @@ h2 .soft>span{--fill:0%;background:linear-gradient(90deg,var(--ink) var(--fill),
     </div>
     <p class="sim-disc rv">Estimativa com os valores de 2026. O BPC paga um salário mínimo por mês, R$ 1.621 em 2026; ele não tem 13º e não deixa pensão. Bolsa Família, estágio e aprendiz não entram na conta. Quem entra no cálculo é definido pela lei, e por isso o resultado final depende da análise do seu caso.</p>
     <div class="mid-cta rv"><a class="btn btn-p" href="#ficha">Ver se eu tenho direito<span class="ar"><svg viewBox="0 0 24 24"><use href="#ar"/></svg></span></a></div>
+  </div>
+</section>
+
+<div class="link"><span class="rail"></span><span class="q">Então é só pedir?<i><svg><use href="#dn"/></svg></i></span></div>
+
+<!-- 4 -->
+<section class="sec g1" id="analise" data-ch="Análise do pedido">
+  <div class="wrap">
+    <p class="eyebrow rv"><i></i>Análise do pedido</p>
+    <h2 class="rv"><span class="ln"><span>Parece simples.</span></span><span class="ln soft"><span>Mas o INSS confere cinco pontos.</span></span></h2>
+    <p class="tv-sub rv">No BPC, o resultado depende da conta da renda, do cadastro da família e, na deficiência, da avaliação médica e social. Um ponto fora do lugar pode virar negativa, e aí o caminho fica mais longo.</p>
+    <div class="tv-p rv" id="tvP" data-done="Pronto para enviar ao INSS">
+      <div class="tv-h"><span class="tvr"><svg class="ring" viewBox="0 0 120 120" aria-hidden="true"><circle class="bg" cx="60" cy="60" r="52"/><circle class="fg" cx="60" cy="60" r="52"/></svg><b id="atN">0%</b></span><span><b>Análise do seu pedido</b><small id="atMsg">Role a página para acompanhar</small></span></div>
+      <p class="tv-q">O que o INSS confere antes de aprovar</p>
+      <div class="tv" data-m="Conferindo a idade ou a deficiência…"><span class="tv-c"><svg><use href="#ck"/></svg></span><span><b>Idade, ou deficiência de longo prazo</b><small>Ter 65 anos ou mais. Ou ter uma deficiência, física, intelectual, mental ou sensorial, que dure pelo menos 2 anos e limite o dia a dia, como estudar, trabalhar ou se cuidar.</small><em>Eu analiso laudos e relatórios antes do pedido.</em><i class="tv-l">Lei 8.742/93, art. 20, §§ 2º e 10</i></span></div>
+      <div class="tv" data-m="Conferindo a renda da família…"><span class="tv-c"><svg><use href="#ck"/></svg></span><span><b>Renda por pessoa da família</b><small>O limite é de 1/4 do salário mínimo por pessoa: R$ 405,25 em 2026. A lei diz quem entra nessa conta e quais rendas ficam de fora.</small><em>Eu faço essa conta com você, do jeito que a lei manda.</em><i class="tv-l">Lei 8.742/93, art. 20, §§ 1º, 3º e 14</i></span></div>
+      <div class="tv" data-m="Conferindo o CadÚnico…"><span class="tv-c"><svg><use href="#ck"/></svg></span><span><b>Cadastro Único (CadÚnico) em dia</b><small>É o cadastro das famílias no governo. Precisa estar atualizado nos últimos 2 anos e com as pessoas certas da casa. Se estiver diferente do pedido, a análise trava.</small><em>Eu confiro o que precisa estar certo antes de enviar.</em><i class="tv-l">Lei 8.742/93, art. 20, § 12</i></span></div>
+      <div class="tv" data-m="Conferindo CPF e biometria…"><span class="tv-c"><svg><use href="#ck"/></svg></span><span><b>CPF em dia e biometria</b><small>O pedido exige CPF regular e a biometria de quem vai receber, ou do responsável, já cadastrada em documento oficial, como a CNH, o título de eleitor ou a nova carteira de identidade. Há casos de dispensa.</small><em>Eu vejo se falta algo antes de enviar.</em><i class="tv-l">Lei 15.077/2024</i></span></div>
+      <div class="tv" data-m="Conferindo a avaliação…"><span class="tv-c"><svg><use href="#ck"/></svg></span><span><b>Avaliação médica e social</b><small>Na deficiência, o INSS faz perícia médica e avaliação social, que olham também o dia a dia e as barreiras que a pessoa enfrenta.</small><em>Eu organizo os documentos que mostram isso.</em><i class="tv-l">Lei 8.742/93, art. 20, § 6º</i></span></div>
+    </div>
   </div>
 </section>
 
@@ -1077,12 +1121,12 @@ document.addEventListener('click',e=>{const a=e.target.closest('a[href*="wa.me"]
     tick=false;const y=scrollY,vh=innerHeight;
     if(y<vh*1.3){
       const k=Math.min(y,700);
-      por.style.translate='0 '+(k*.10)+'px';por.style.scale=String(1+k*.00012);
-      halo.style.rotate=(k*.06)+'deg';halo.style.scale=String(1+k*.0004);
-      fv.style.translate=(mx*-14)+'px '+(-k*.16+my*-10)+'px';
-      fk.style.translate=(mx*-22)+'px '+(-k*.26+my*-14)+'px';
-      fw.style.translate=(mx*-30)+'px '+(-k*.34+my*-18)+'px';
-      plate.style.translate=(mx*-8)+'px '+(-k*.06)+'px';
+      por.style.scale=String(1+k*.00018);
+      if(halo)halo.style.rotate=(k*.06)+'deg';if(halo)halo.style.scale=String(1+k*.0004);
+      if(fv)fv.style.translate=(mx*-14)+'px '+(-k*.16+my*-10)+'px';
+      if(fk)fk.style.translate=(mx*-22)+'px '+(-k*.26+my*-14)+'px';
+      if(fw)fw.style.translate=(mx*-30)+'px '+(-k*.34+my*-18)+'px';
+      if(plate)plate.style.translate=(mx*-8)+'px '+(-k*.06)+'px';
     }
     for(const sp of softs){const r=sp.getBoundingClientRect();if(r.bottom<0||r.top>vh)continue;const p=clamp((vh*.88-r.top)/(vh*.42));sp.style.setProperty('--fill',(p*100).toFixed(1)+'%')}
     if(ph){const r=ph.getBoundingClientRect();if(r.top<vh&&r.bottom>0){const p=clamp((vh-r.top)/(vh*.75));ph.style.rotate='x '+((1-p)*14).toFixed(2)+'deg';ph.style.scale=String(.92+p*.08)}}
@@ -1097,6 +1141,7 @@ document.addEventListener('click',e=>{const a=e.target.closest('a[href*="wa.me"]
 })();
 /* ===== conversa que se escreve sozinha ===== */
 const FILEI='<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M14 3H6a2 2 0 0 0-2 2v14a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V9z"/><path d="M14 3v6h6"/></svg>';
+const CLK='<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="8"/><path d="M12 8v4l2.5 1.5"/></svg>',TK1='<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg>';
 const TICK='<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M2 12.5l4 4 8-9M10 16.5l1 1 9-10"/></svg>';
 async function play(chat,msgs){
   const body=chat.querySelector('[data-body]'),st=chat.querySelector('[data-st]');
@@ -1113,12 +1158,12 @@ async function play(chat,msgs){
     if(!alive())return;
     const m=document.createElement('div');mins+=who==='th'?2:1;
     if(who==='file'){m.className='m me file';m.innerHTML='<span class="fi">'+FILEI+'</span><span class="fm"><span class="fn">'+esc(txt)+'</span><span class="fs">'+esc(extra)+'</span><span class="fb"><i></i></span></span>';setTimeout(()=>m.classList.add('up'),RM?0:1300)}
-    else{m.className='m '+who;m.innerHTML=fmt(txt)+'<span class="mt">09:'+String(mins).padStart(2,'0')+(who==='me'?TICK:'')+'</span>'}
-    if(who==='th')body.querySelectorAll('.m.me:not(.file)').forEach(x=>x.classList.add('read'));
+    else{m.className='m '+who+(who==='me'?' sending':'');m.innerHTML=fmt(txt)+'<span class="mt">09:'+String(mins).padStart(2,'0')+(who==='me'?'<span class="tk">'+CLK+'</span>':'')+'</span>';if(who==='me'){const tk=m.querySelector('.tk');setTimeout(()=>{m.classList.remove('sending');tk.innerHTML=TK1},RM?0:450);setTimeout(()=>{if(!m.classList.contains('read'))tk.innerHTML=TICK},RM?0:900)}}
+    if(who==='th')body.querySelectorAll('.m.me:not(.file)').forEach(x=>{x.classList.add('read');const t=x.querySelector('.tk');if(t)t.innerHTML=TICK});
     body.append(m);
     if(!RM)await wait(380);
   }
-  setTimeout(()=>{body.querySelectorAll('.m.me').forEach(x=>x.classList.add('read'))},700);
+  setTimeout(()=>{body.querySelectorAll('.m.me').forEach(x=>{x.classList.add('read');const t=x.querySelector('.tk');if(t)t.innerHTML=TICK})},700);
   chat.classList.add('done');
 }
 function autoplay(chat,getMsgs){
