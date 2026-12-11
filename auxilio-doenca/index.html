@@ -790,6 +790,19 @@ h2 .soft>span{--fill:0%;background:linear-gradient(90deg,var(--ink) var(--fill),
   .f-wa{top:96px;left:0;animation-delay:.8s}
   .plate{display:none}
 }
+
+/* por que comigo */
+.why{margin-top:26px;padding-top:24px;border-top:1px solid rgba(255,255,255,.12)}
+.why-q{font-size:22px;font-weight:600;letter-spacing:-.02em;line-height:1.2;color:#fff}
+.why-a{margin-top:8px;font-size:15.5px;line-height:1.5;color:rgba(255,255,255,.7);max-width:52ch}
+.why-l{list-style:none;margin:18px 0 0;padding:0;display:grid;gap:10px}
+.why-l li{display:flex;gap:13px;align-items:flex-start;padding:14px 15px;border-radius:18px;background:rgba(255,255,255,.055);box-shadow:inset 0 0 0 1px rgba(255,255,255,.09)}
+.why-l .ic{flex:none;width:34px;height:34px;border-radius:11px;display:grid;place-items:center;background:rgba(255,255,255,.08);color:var(--ac-on-dark)}
+.why-l .ic svg{width:18px;height:18px}
+.why-l b{display:block;font-size:15.5px;font-weight:600;color:#fff;line-height:1.3}
+.why-l b+span{display:block;font-size:14px;color:rgba(255,255,255,.66);line-height:1.45;margin-top:3px}
+@media (min-width:860px){.why-l{grid-template-columns:1fr 1fr}.why-l li:last-child{grid-column:1/-1}}
+.cta-note{margin-top:12px;font-size:13.5px;color:var(--ink-3)}.hx .cta-note{color:rgba(255,255,255,.6)}
 @media (prefers-reduced-motion:reduce){
   *,*::before,*::after{animation:none!important;transition:none!important}
   .rv,.link .q{opacity:1!important;transform:none!important;filter:none!important}
@@ -827,9 +840,9 @@ h2 .soft>span{--fill:0%;background:linear-gradient(90deg,var(--ink) var(--fill),
 <section class="hero" id="topo" data-ch="Início">
   <div class="wrap hero-g">
     <div class="h-txt">
-      <p class="hook"><span class="hk-i"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M22 12h-4l-3 9L9 3l-3 9H2"/></svg></span>Afastado pelo médico por mais de 15 dias?</p>
-      <h1>O INSS pode garantir <span class="hl">a sua renda.</span></h1>
-      <p class="sub">Enquanto você se recupera, o auxílio-doença paga uma renda por mês. Antes de aprovar, o INSS confere documentos médicos, contribuições e datas. Eu analiso cada ponto antes de enviar o seu pedido.</p>
+      <p class="hook"><span class="hk-i"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M22 12h-4l-3 9L9 3l-3 9H2"/></svg></span>O médico te afastou por mais de 15 dias?</p>
+      <h1>O INSS pode pagar o seu mês <span class="hl">enquanto você se recupera.</span></h1>
+      <p class="sub">É o auxílio-doença: uma renda por mês para quem não pode trabalhar por um tempo. Antes de aprovar, o INSS confere documentos médicos, contribuições e datas. Eu analiso cada ponto antes de enviar o seu pedido.</p>
     </div>
     <div class="stage" id="stage">
       <div class="halo" aria-hidden="true"><i></i><i></i><i></i></div>
@@ -843,6 +856,7 @@ h2 .soft>span{--fill:0%;background:linear-gradient(90deg,var(--ink) var(--fill),
         <a class="btn btn-p" href="#ficha">Ver se eu tenho direito<span class="ar"><svg><use href="#ar"/></svg></span></a>
         <a class="btn btn-s" href="#valor">Simular quanto eu receberia</a>
       </div>
+      <p class="cta-note">Leva 1 minuto. Você vê o resultado antes de mandar qualquer mensagem.</p>
       <ul class="htrust">
         <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3l8 4v5c0 5-3.5 8-8 9-4.5-1-8-4-8-9V7z"/><path d="M9 12l2 2 4-4"/></svg><span><b>Advogado inscrito na OAB</b>Registro OAB/MG 254.499</span></li>
         <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M14 3H7a2 2 0 0 0-2 2v14a2 2 0 0 0 2 2h10a2 2 0 0 0 2-2V8z"/><path d="M14 3v5h5M9 13h6M9 17h4"/></svg><span><b>Tudo combinado por escrito</b>Contrato e honorários antes de começar</span></li>
@@ -983,10 +997,19 @@ h2 .soft>span{--fill:0%;background:linear-gradient(90deg,var(--ink) var(--fill),
       <p class="sub rv">Sou eu quem lê a sua ficha, conversa com você e cuida do pedido. Atendo pessoas de todo o Brasil pelo WhatsApp.</p>
       <ul class="trust rv d1">
         <li><span class="ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3l8 4v5c0 5-3.5 8-8 9-4.5-1-8-4-8-9V7z"/></svg></span><span><b>OAB/MG 254.499</b><span>Confira no <a class="cna" href="https://cna.oab.org.br/" target="_blank" rel="noopener">Cadastro Nacional da OAB</a>.</span></span></li>
-        <li><span class="ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M21 15a2 2 0 0 1-2 2H7l-4 4V5a2 2 0 0 1 2-2h14a2 2 0 0 1 2 2z"/></svg></span><span><b>Conversa direto comigo</b><span>Pelo WhatsApp, com resposta no mesmo dia útil.</span></span></li>
-        <li><span class="ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M14 3H6a2 2 0 0 0-2 2v14a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V9z"/><path d="M14 3v6h6"/></svg></span><span><b>Honorários por escrito</b><span>Explicados e combinados antes de começar.</span></span></li>
         <li><span class="ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="4" y="10" width="16" height="11" rx="2"/><path d="M8 10V7a4 4 0 0 1 8 0v3"/></svg></span><span><b>Seus dados com cuidado</b><span>Os documentos são usados só no seu pedido, como manda a LGPD.</span></span></li>
       </ul>
+      <div class="why rv d1">
+        <p class="why-q">"Por que fazer isso com ele?"</p>
+        <p class="why-a">É uma pergunta justa. Eu não posso prometer resultado, e não prometo. O que eu posso te dizer é como eu trabalho:</p>
+        <ul class="why-l">
+          <li><span class="ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 15a2 2 0 0 1-2 2H7l-4 4V5a2 2 0 0 1 2-2h14a2 2 0 0 1 2 2z"/><path d="M8 9h8M8 13h5"/></svg></span><span><b>Quem responde sou eu</b><span>Nenhuma atendente, nenhum robô. A pessoa que lê a sua mensagem é a mesma que vai cuidar do seu pedido.</span></span></li>
+          <li><span class="ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M8 12h8"/></svg></span><span><b>Eu te digo quando não há caminho</b><span>Se o seu caso não se encaixa, você fica sabendo na primeira conversa, com o motivo. Prefiro um não claro a uma esperança falsa.</span></span></li>
+          <li><span class="ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 6h16M4 12h10M4 18h7"/></svg></span><span><b>Sem juridiquês</b><span>Antes do Direito, passei sete anos no mundo das vendas e dos negócios. Aprendi a ouvir e a explicar do jeito que a pessoa entende.</span></span></li>
+          <li><span class="ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M14 3H7a2 2 0 0 0-2 2v14a2 2 0 0 0 2 2h10a2 2 0 0 0 2-2V8z"/><path d="M14 3v5h5M9 14l2 2 4-4"/></svg></span><span><b>Tudo por escrito, antes</b><span>Honorários e combinados ficam no papel antes de qualquer passo. Você lê com calma e só segue se concordar.</span></span></li>
+          <li><span class="ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3l8 4v5c0 5-3.5 8-8 9-4.5-1-8-4-8-9V7z"/></svg></span><span><b>Só Trabalho e INSS</b><span>Todo o meu estudo e o meu tempo vão para as duas áreas que decidem o seu pedido.</span></span></li>
+        </ul>
+      </div>
 
     </div>
   </div>
