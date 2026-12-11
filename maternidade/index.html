@@ -754,6 +754,18 @@ h2 .soft>span{--fill:0%;background:linear-gradient(90deg,var(--ink) var(--fill),
 .why-l b+span{display:block;font-size:14px;color:rgba(255,255,255,.66);line-height:1.45;margin-top:3px}
 @media (min-width:860px){.why-l{grid-template-columns:1fr 1fr}.why-l li:last-child{grid-column:1/-1}}
 .cta-note{margin-top:12px;font-size:13.5px;color:var(--ink-3)}.hx .cta-note{color:rgba(255,255,255,.6)}
+
+/* topo: menos texto, mais impacto */
+.hero .hook{font-size:13px;letter-spacing:.02em;text-transform:none;padding:6px 12px 6px 6px;border-radius:999px;background:var(--ac-l);color:var(--ac)}
+.hero .hk-i{width:22px;height:22px;background:var(--ac);color:#fff}.hero .hk-i svg{width:12px;height:12px}
+.hx .hook{background:rgba(255,255,255,.1);color:#fff}.hx .hk-i{background:var(--ac-2)}
+.hero h1{font-size:clamp(44px,12.2vw,84px);line-height:.98;letter-spacing:-.05em;max-width:11ch;margin-top:18px}
+.hero .sub{font-size:18px;line-height:1.4;max-width:30ch;margin-top:16px}
+.hero .htrust{display:none}
+.h-meta{display:flex;flex-wrap:wrap;gap:6px 14px;margin-top:22px;padding-top:16px;border-top:1px solid var(--line);font-size:13px;color:var(--ink-3)}
+.h-meta b{font-weight:600;color:var(--ink)}
+.hx .h-meta{border-top-color:rgba(255,255,255,.12);color:rgba(255,255,255,.6)}.hx .h-meta b{color:#fff}
+@media (min-width:860px){.hero h1{font-size:clamp(56px,5.4vw,84px)}.hero .sub{font-size:19px}}
 @media (prefers-reduced-motion:reduce){
   *,*::before,*::after{animation:none!important;transition:none!important}
   .rv,.link .q{opacity:1!important;transform:none!important;filter:none!important}
@@ -791,9 +803,9 @@ h2 .soft>span{--fill:0%;background:linear-gradient(90deg,var(--ink) var(--fill),
 <section class="hero" id="topo" data-ch="Início">
   <div class="wrap hero-g">
     <div class="h-txt">
-      <p class="hook"><span class="hk-i"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M20.8 5.6a5 5 0 0 0-7.1 0L12 7.3l-1.7-1.7a5 5 0 1 0-7.1 7.1L12 21.5l8.8-8.8a5 5 0 0 0 0-7.1z"/></svg></span>Teve bebê nos últimos 5 anos e não recebeu do INSS?</p>
-      <h1>Você pode ter <span class="hl">4 meses de salário</span> para receber.</h1>
-      <p class="sub">Mesmo sem carteira assinada: se na época do parto você era MEI, autônoma, estava sem trabalho ou trabalhava na roça, o INSS pode te pagar. Eu analiso o seu caso e cuido do pedido do começo ao fim.</p>
+      <p class="hook"><span class="hk-i"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M20.8 5.6a5 5 0 0 0-7.1 0L12 7.3l-1.7-1.7a5 5 0 1 0-7.1 7.1L12 21.5l8.8-8.8a5 5 0 0 0 0-7.1z"/></svg></span>Salário-maternidade</p>
+      <h1>O INSS pode te dever <span class="hl">4 salários.</span></h1>
+      <p class="sub">Teve bebê nos últimos 5 anos? Vale mesmo sem carteira assinada.</p>
     </div>
     <div class="stage" id="stage">
       <div class="halo" aria-hidden="true"><i></i><i></i><i></i></div>
@@ -813,6 +825,7 @@ h2 .soft>span{--fill:0%;background:linear-gradient(90deg,var(--ink) var(--fill),
         <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M14 3H7a2 2 0 0 0-2 2v14a2 2 0 0 0 2 2h10a2 2 0 0 0 2-2V8z"/><path d="M14 3v5h5M9 13h6M9 17h4"/></svg><span><b>Tudo combinado por escrito</b>Contrato e honorários antes de começar</span></li>
         <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M3 12h18M12 3a14 14 0 0 1 0 18M12 3a14 14 0 0 0 0 18"/></svg><span><b>Atendimento em todo o Brasil</b>Pelo celular, sem sair de casa</span></li>
       </ul>
+      <p class="h-meta"><b>OAB/MG 254.499</b><span>Resposta no mesmo dia útil</span><span>Todo o Brasil, pelo celular</span></p>
     </div>
   </div>
 </section>
