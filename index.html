@@ -1301,6 +1301,24 @@ body.vplay .dock,body.vview .dock{transform:translateY(160%)!important;opacity:0
 .m-call .mv-ctl{align-self:center}
 .m-call .mv-stage::after{background:linear-gradient(180deg,transparent 40%,rgba(20,14,10,.3) 58%,rgba(20,14,10,.86) 100%)}
 .mv-nm{font-size:21px}
+
+/* páginas dedicadas */
+.pages .wrap{display:grid;gap:26px}
+.pg-g{display:grid;gap:12px}
+.pg{display:grid;grid-template-columns:auto 1fr;grid-template-rows:auto auto;column-gap:14px;row-gap:12px;padding:18px 18px 16px;border-radius:22px;background:#fff;border:1px solid var(--concrete-2);color:var(--ink);text-decoration:none;position:relative;overflow:hidden;transition:transform .35s var(--ease),box-shadow .35s var(--ease)}
+.pg::before{content:"";position:absolute;inset:0;background:radial-gradient(80% 60% at 100% 0%,var(--cl),transparent 70%);opacity:.9}
+.pg>*{position:relative}
+.pg-i{grid-row:1/3;width:46px;height:46px;border-radius:15px;display:grid;place-items:center;background:var(--cl);color:var(--c);box-shadow:inset 0 0 0 1px color-mix(in srgb,var(--c) 18%,transparent)}
+.pg-i svg{width:22px;height:22px}
+.pg-t b{display:block;font-family:var(--serif);font-weight:400;font-size:24px;line-height:1.1;letter-spacing:-.01em}
+.pg-t small{display:block;font-size:15px;color:var(--ink-2);line-height:1.45;margin-top:6px}
+.pg-go{grid-column:2;display:inline-flex;align-items:center;gap:8px;font-weight:600;font-size:14.5px;color:var(--c)}
+.pg-go svg{width:16px;height:16px;transition:transform .3s var(--ease)}
+.pg:hover{transform:translateY(-2px);box-shadow:0 24px 40px -28px rgba(42,28,21,.45)}
+.pg:hover .pg-go svg{transform:translateX(4px)}
+@media (min-width:860px){.pages .wrap{grid-template-columns:minmax(0,.9fr) minmax(0,1.1fr);align-items:start;gap:48px}.pg{padding:22px}}
+.cna{display:inline-block;margin-left:8px;font-size:13px;font-weight:600;color:var(--paisley);text-decoration:underline;text-underline-offset:3px}
+.foot-links{font-size:13.5px;color:var(--on-navy-2);margin:14px 0 10px}.foot-links a{color:var(--on-navy);text-decoration:underline;text-underline-offset:3px}
 </style>
 </head>
 <body>
@@ -1414,6 +1432,33 @@ body.vplay .dock,body.vview .dock{transform:translateY(160%)!important;opacity:0
 </section>
 
 <!-- 3. CONHECER -->
+<section class="pages sheet stone" id="paginas">
+  <div class="wrap">
+    <div class="head">
+      <span class="kicker rv">Benefícios do INSS</span>
+      <h2 class="rv">Três casos que atendo agora, <em>cada um com a sua página.</em></h2>
+      <p class="sub">Toque no seu e veja, em linguagem simples, se o seu caso se encaixa.</p>
+    </div>
+    <div class="pg-g">
+      <a class="pg" href="maternidade/" style="--c:#B4235A;--cl:#FCF3F7">
+        <span class="pg-i"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 21s-7-4.4-9.3-9.2A5 5 0 0 1 12 6a5 5 0 0 1 9.3 5.8C19 16.6 12 21 12 21z"/></svg></span>
+        <span class="pg-t"><b>Salário-maternidade</b><small>Teve bebê nos últimos 5 anos e não recebeu do INSS? Vale também para MEI, autônoma, rural e quem estava sem trabalho.</small></span>
+        <span class="pg-go">Ver a página<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg></span>
+      </a>
+      <a class="pg" href="auxilio-doenca/" style="--c:#0F766E;--cl:#F1F8F7">
+        <span class="pg-i"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 12h4l2-5 4 10 2-5h6"/></svg></span>
+        <span class="pg-t"><b>Auxílio-doença</b><small>Afastado pelo médico por mais de 15 dias? O INSS pode pagar uma renda por mês enquanto você se recupera.</small></span>
+        <span class="pg-go">Ver a página<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg></span>
+      </a>
+      <a class="pg" href="bpc-loas/" style="--c:#2747C8;--cl:#F3F6FE">
+        <span class="pg-i"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 21v-2a4 4 0 0 0-4-4H8a4 4 0 0 0-4 4v2"/><circle cx="12" cy="7" r="4"/></svg></span>
+        <span class="pg-t"><b>BPC/LOAS</b><small>Tem 65 anos ou mais, ou cuida de alguém com deficiência? Um salário mínimo por mês, mesmo sem ter pago o INSS.</small></span>
+        <span class="pg-go">Ver a página<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg></span>
+      </a>
+    </div>
+  </div>
+</section>
+
 <section class="meet sheet navy" id="conheca" data-lift>
   <div class="wrap mv">
     <header class="mv-head">
@@ -1449,7 +1494,7 @@ body.vplay .dock,body.vview .dock{transform:translateY(160%)!important;opacity:0
         <div><span class="ms-k">Quem vai ler a sua mensagem</span><p>Antes do Direito, passei sete anos no mundo das vendas e dos negócios. Foi lá que aprendi a ouvir de verdade e a explicar de um jeito que a pessoa entenda.</p></div>
       </div>
       <dl class="mv-cred">
-        <div><dt>Inscrição</dt><dd>OAB/MG 254.499</dd></div>
+        <div><dt>Inscrição</dt><dd>OAB/MG 254.499 <a class="cna" href="https://cna.oab.org.br/" target="_blank" rel="noopener">Conferir na OAB</a></dd></div>
         <div><dt>Escritório</dt><dd>Cataguases, MG</dd></div>
         <div><dt>Atendimento</dt><dd>Todo o Brasil, por vídeo</dd></div>
       </dl>
@@ -1462,11 +1507,11 @@ body.vplay .dock,body.vview .dock{transform:translateY(160%)!important;opacity:0
 <section class="why-sec sheet stone" id="porque">
   <div class="wrap">
     <div class="head">
-      <span class="kicker rv">Nossos diferenciais</span>
-      <h2 class="rv">Por que escolher o <em>nosso escritório?</em></h2>
-      <p class="sub">Um escritório dedicado a poucas coisas, feitas com profundidade.</p>
+      <span class="kicker rv">Como eu trabalho</span>
+      <h2 class="rv">Quatro compromissos <em>com o seu caso.</em></h2>
+      <p class="sub">Valem para todos os casos, do primeiro contato ao fim.</p>
     </div>
-    <div class="stack"><article class="wc" style="--n:0"><div class="wc-top"><span class="wc-n">01</span><span class="wc-i"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="9"/><circle cx="12" cy="12" r="5"/><circle cx="12" cy="12" r="1"/></svg></span></div><h3>Só Trabalho e INSS. Nada além disso.</h3><p>Não divido atenção com outras áreas do Direito. Todo o meu estudo e o meu tempo vão para as duas áreas que decidem o seu caso.</p></article><article class="wc" style="--n:1"><div class="wc-top"><span class="wc-n">02</span><span class="wc-i"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M14 3H7a2 2 0 0 0-2 2v14a2 2 0 0 0 2 2h10a2 2 0 0 0 2-2V8z"/><path d="M14 3v5h5M9 13h6M9 17h4"/></svg></span></div><h3>Seu caso é lido por inteiro</h3><p>Cada caso é analisado individualmente: documentos, datas e detalhes. Nada de resposta pronta nem modelo copiado de outro processo.</p></article><article class="wc" style="--n:2"><div class="wc-top"><span class="wc-n">03</span><span class="wc-i"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="13" r="8"/><path d="M12 9v4l2.5 2M9 2h6"/></svg></span></div><h3>O prazo vem em primeiro lugar</h3><p>Antes de qualquer coisa, confiro se o seu direito ainda está no prazo. É o ponto que mais faz as pessoas perderem o que é delas.</p></article><article class="wc" style="--n:3"><div class="wc-top"><span class="wc-n">04</span><span class="wc-i"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M21 15a2 2 0 0 1-2 2H7l-4 4V5a2 2 0 0 1 2-2h14a2 2 0 0 1 2 2z"/><path d="M8 9h8M8 13h5"/></svg></span></div><h3>Você sabe onde o seu caso está</h3><p>Cada passo explicado por mensagem, em linguagem simples. Você não fica sem resposta, nem sem entender o que está acontecendo.</p></article><article class="wc wc-sig" style="--n:4"><p class="q">“Meu compromisso é tratar o seu caso como se fosse o único que eu tenho.”</p><svg class="vh vh-sign" aria-hidden="true"><use href="#vf" width="100%" height="100%"/></svg><div class="sig"><img src="avatar.webp" alt="" width="96" height="96" loading="lazy" decoding="async"><div><b>Victor Hugo Fritz</b><span>Advogado trabalhista e previdenciário · OAB/MG 254.499</span></div></div></article></div>
+    <div class="stack"><article class="wc" style="--n:0"><div class="wc-top"><span class="wc-n">01</span><span class="wc-i"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="9"/><circle cx="12" cy="12" r="5"/><circle cx="12" cy="12" r="1"/></svg></span></div><h3>Só Trabalho e INSS. Nada além disso.</h3><p>Todo o meu estudo e o meu tempo vão para as duas áreas que decidem o seu caso: o Direito do Trabalho e o Direito Previdenciário.</p></article><article class="wc" style="--n:1"><div class="wc-top"><span class="wc-n">02</span><span class="wc-i"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M14 3H7a2 2 0 0 0-2 2v14a2 2 0 0 0 2 2h10a2 2 0 0 0 2-2V8z"/><path d="M14 3v5h5M9 13h6M9 17h4"/></svg></span></div><h3>Seu caso é lido por inteiro</h3><p>Cada caso é analisado individualmente: documentos, datas e detalhes. Antes de responder, eu leio tudo o que você mandou.</p></article><article class="wc" style="--n:2"><div class="wc-top"><span class="wc-n">03</span><span class="wc-i"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="13" r="8"/><path d="M12 9v4l2.5 2M9 2h6"/></svg></span></div><h3>O prazo vem em primeiro lugar</h3><p>Antes de qualquer coisa, confiro se o seu direito ainda está no prazo. É o ponto que mais faz as pessoas perderem o que é delas.</p></article><article class="wc" style="--n:3"><div class="wc-top"><span class="wc-n">04</span><span class="wc-i"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M21 15a2 2 0 0 1-2 2H7l-4 4V5a2 2 0 0 1 2-2h14a2 2 0 0 1 2 2z"/><path d="M8 9h8M8 13h5"/></svg></span></div><h3>Você sabe onde o seu caso está</h3><p>Cada passo explicado por mensagem, em linguagem simples. Você não fica sem resposta, nem sem entender o que está acontecendo.</p></article><article class="wc wc-sig" style="--n:4"><p class="q">“O meu trabalho é explicar o seu caso de um jeito que você entenda e acompanhar cada passo com você.”</p><svg class="vh vh-sign" aria-hidden="true"><use href="#vf" width="100%" height="100%"/></svg><div class="sig"><img src="avatar.webp" alt="" width="96" height="96" loading="lazy" decoding="async"><div><b>Victor Hugo Fritz</b><span>Advogado trabalhista e previdenciário · OAB/MG 254.499</span></div></div></article></div>
   </div>
 </section>
 
@@ -1487,7 +1532,7 @@ body.vplay .dock,body.vview .dock{transform:translateY(160%)!important;opacity:0
   <div class="wrap">
     <div><span class="kicker rv">Antes de começar</span><h2 class="rv">O que me perguntam primeiro.</h2></div>
     <div id="faqg">
-      <details><summary>Quanto custa para ser atendido?<span><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M6 9l6 6 6-6"/></svg></span></summary><p class="a">Ler a sua mensagem e dar a primeira orientação não tem custo. Se o seu caso tiver viabilidade, o próximo passo é uma consulta estratégica por vídeo, que é paga. Eu informo o valor antes de qualquer agendamento, e você decide com calma. Se seguirmos com o caso, os honorários são combinados por escrito.</p></details>
+      <details><summary>Quanto custa para ser atendido?<span><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M6 9l6 6 6-6"/></svg></span></summary><p class="a">Você me conta o caso pelo WhatsApp e eu te digo se faz sentido seguir. Se fizer, o próximo passo é uma consulta estratégica por vídeo, e eu informo o valor antes de qualquer agendamento, para você decidir com calma. Se seguirmos com o caso, os honorários são combinados por escrito.</p></details>
       <details><summary>Quanto tempo tenho depois da demissão?<span><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M6 9l6 6 6-6"/></svg></span></summary><p class="a">Em regra, dois anos a partir do fim do contrato, podendo cobrar os direitos dos últimos cinco anos. Provas somem e testemunhas se perdem, então quanto antes a análise, melhor.</p></details>
       <details><summary>Preciso ter todos os documentos para começar?<span><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M6 9l6 6 6-6"/></svg></span></summary><p class="a">Não. Você pode começar só contando o que aconteceu. Se tiver carteira de trabalho, holerites, carta do INSS ou extrato CNIS, ajudam muito, mas eu oriento você sobre o que buscar e como conseguir cada um.</p></details>
       <details><summary>Como sei se já posso me aposentar?<span><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M6 9l6 6 6-6"/></svg></span></summary><p class="a">Pelo seu extrato do INSS (CNIS) e pelas regras de transição que se aplicam a você. No planejamento, confiro períodos não contados, simulo as alternativas e mostro o impacto de pedir agora ou esperar.</p></details>
@@ -1505,13 +1550,13 @@ body.vplay .dock,body.vview .dock{transform:translateY(160%)!important;opacity:0
       <p class="sub">Responda algumas perguntas simples. No final, você vê os pontos identificados e me envia tudo com um toque.</p>
       <div class="perks">
         <div><i><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 2"/></svg></i><div><b>Cerca de 1 minuto</b><span>Perguntas de múltipla escolha, sem termos jurídicos</span></div></div>
-        <div><i><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="4" y="11" width="16" height="10" rx="2"/><path d="M8 11V7a4 4 0 0 1 8 0v4"/></svg></i><div><b>Valor sempre antes</b><span>Ler a sua mensagem não tem custo. A consulta é paga, e o valor vem antes de agendar.</span></div></div>
+        <div><i><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="4" y="11" width="16" height="10" rx="2"/><path d="M8 11V7a4 4 0 0 1 8 0v4"/></svg></i><div><b>Valor sempre antes</b><span>O valor da consulta é informado antes de agendar, e os honorários ficam por escrito.</span></div></div>
         <div><i><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="8" r="4"/><path d="M4 21a8 8 0 0 1 16 0"/></svg></i><div><b>Lido por mim</b><span>Sua mensagem chega direto no meu WhatsApp</span></div></div>
       </div>
     </div>
 
     <div class="panel" id="panel">
-      <div class="p-trust"><span><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3l7 3v5c0 5-3.5 8.5-7 10-3.5-1.5-7-5-7-10V6z"/><path d="M9 12l2 2 4-4"/></svg>Advogado inscrito na OAB/MG 254.499</span><span><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="4" y="11" width="16" height="10" rx="2"/><path d="M8 11V7a4 4 0 0 1 8 0v4"/></svg>Nada é salvo nesta página</span><span><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="9"/><path d="M12 8v4l3 2"/></svg>Textos revisados em nov/2026</span></div><div class="p-head"><div class="ph-l"><svg class="vh" aria-hidden="true"><use href="#vf" width="100%" height="100%"/></svg><div><b>Ficha de análise</b><small><span id="pNo"></span><span id="pDate"></span></small></div></div><div class="ph-r"><span class="av"><img src="perfil-192.webp" alt="Victor Hugo Fritz" width="96" height="96" loading="lazy" decoding="async"></span><div><b>Dr. Victor Hugo</b><small>Lê pessoalmente</small></div></div></div>
+      <div class="p-trust"><span><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3l7 3v5c0 5-3.5 8.5-7 10-3.5-1.5-7-5-7-10V6z"/><path d="M9 12l2 2 4-4"/></svg>Advogado inscrito na OAB/MG 254.499</span><span><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="4" y="11" width="16" height="10" rx="2"/><path d="M8 11V7a4 4 0 0 1 8 0v4"/></svg>Nada é salvo nesta página</span><span><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="9"/><path d="M12 8v4l3 2"/></svg>Textos revisados em dez/2026</span></div><div class="p-head"><div class="ph-l"><svg class="vh" aria-hidden="true"><use href="#vf" width="100%" height="100%"/></svg><div><b>Ficha de análise</b><small><span id="pNo"></span><span id="pDate"></span></small></div></div><div class="ph-r"><span class="av"><img src="perfil-192.webp" alt="Victor Hugo Fritz" width="96" height="96" loading="lazy" decoding="async"></span><div><b>Dr. Victor Hugo</b><small>Lê pessoalmente</small></div></div></div>
       <div class="stepper" id="stepper"><div><span class="sl">Área</span><b class="sv">—</b><i></i></div><div><span class="sl">Situação</span><b class="sv">—</b><i></i></div><div><span class="sl">Detalhes</span><b class="sv">—</b><i></i></div><div><span class="sl">Envio</span><b class="sv">—</b><i></i></div></div>
       <div class="p-body" id="pbody" aria-live="polite"></div>
       <div class="p-quick" id="pQuick"><span class="pq-t"><b>Prefere falar direto?</b>Respondo no mesmo dia útil</span><a id="pQuickA" href="https://wa.me/5532999033101?text=Ol%C3%A1%2C%20Dr.%20Victor%20Hugo!%20Vim%20pelo%20site%20e%20gostaria%20de%20falar%20sobre%20o%20meu%20caso." target="_blank" rel="noopener"><svg viewBox="0 0 24 24" fill="currentColor"><path d="M20 3.9A11.8 11.8 0 0 0 1.6 18.2L0 24l6-1.6A11.8 11.8 0 0 0 20 3.9zm-8 18.2a9.9 9.9 0 0 1-5-1.4l-.4-.2-3.6 1 1-3.5-.2-.4A9.9 9.9 0 1 1 12 22.1z"/></svg>WhatsApp</a></div>
@@ -1519,6 +1564,7 @@ body.vplay .dock,body.vview .dock{transform:translateY(160%)!important;opacity:0
     </div>
   </div>
   <div class="wrap"><div class="foot-brand"><svg class="vh" aria-hidden="true"><use href="#vf" width="100%" height="100%"/></svg><span class="fb-w"><svg class="vfw" aria-hidden="true"><use href="#vfw" width="100%" height="100%"/></svg><small>Trabalhista e previdenciário · OAB/MG 254.499 · Cataguases, MG · todo o Brasil por vídeo</small></span></div>
+<p class="foot-links">Páginas: <a href="maternidade/">salário-maternidade</a> · <a href="auxilio-doenca/">auxílio-doença</a> · <a href="bpc-loas/">BPC/LOAS</a></p>
 <p class="legal"><b>Victor Hugo Fritz Advocacia · OAB/MG 254.499 · Cataguases, MG.</b> Conteúdo exclusivamente informativo, em conformidade com o Código de Ética e Disciplina da OAB e o Provimento nº 205/2021 do CFOAB. A análise desta página é um primeiro mapa automático, de caráter informativo, e não constitui parecer jurídico nem promessa de resultado. © <span id="yr">2026</span></p><details class="priv"><summary>Privacidade</summary><p>Esta página não pede cadastro e não guarda as respostas do questionário: elas só saem do seu aparelho se você decidir enviá-las pelo WhatsApp. Podemos usar ferramentas de medição de anúncios (como o Pixel da Meta) para saber quantas pessoas visitam a página e entram em contato, sem identificar você pessoalmente. Dúvidas sobre seus dados: fale pelo WhatsApp (32) 99903-3101.</p></details></div>
 </section>
 </main>
