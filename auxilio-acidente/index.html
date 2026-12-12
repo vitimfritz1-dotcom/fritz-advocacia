@@ -970,6 +970,41 @@ h2 .soft>span{--fill:0%;background:linear-gradient(90deg,var(--ink) var(--fill),
 .st-note{margin:12px 0 0;font-size:14px;color:var(--ink-3)}
 @media (min-width:860px){.story .st{grid-template-columns:400px 1fr;gap:56px;align-items:start}.st-pin{top:112px}.st-card{padding:26px 28px 22px;border-radius:28px}.st-card b{font-size:92px}.st-card b.txt{font-size:48px}.st-card span{font-size:18px;padding-bottom:9px}.st-card p{font-size:17px;margin-top:10px}.st-steps{gap:16vh;padding:4vh 0 18vh}.st-steps li{padding:22px 24px 22px 26px}.st-steps h3{font-size:24px}.st-steps p{font-size:17px}}
 @media (prefers-reduced-motion:reduce){.hero .hook,.hero .sub,.hero .me,.hero .cta,.hero .cta-note,.hero .h-meta,.hero h1 .w{animation:none;opacity:1;transform:none;filter:none}.btn-p::after{display:none}.st-card.tick *{animation:none}}
+
+/* ===== primeira tela v2 ===== */
+.hero h1 .rot{display:block;position:relative;height:var(--rh,2.1em);color:var(--ac);transition:height .3s}
+.hero h1 .rt{position:absolute;left:0;top:0;width:100%;opacity:0;transform:translateY(.35em);filter:blur(6px);transition:opacity .55s var(--ease),transform .55s var(--ease),filter .55s var(--ease);will-change:transform,opacity}
+.hero h1 .rt.on{opacity:1;transform:none;filter:none}
+.hero h1 .rt.out{opacity:0;transform:translateY(-.3em);filter:blur(6px)}
+.hero h1 .rot.measure .rt{position:static;display:block;opacity:1;transform:none;filter:none;transition:none}
+.hx h1 .rot{color:var(--ac-on-dark)}
+.hero h1 .fix{display:block;margin-top:.08em}
+.rot-dots{display:flex;gap:5px;margin:10px 0 0}
+.rot-dots i{width:16px;height:3px;border-radius:2px;background:var(--line);overflow:hidden;position:relative}
+.rot-dots i::after{content:"";position:absolute;inset:0;background:var(--ac);transform:scaleX(0);transform-origin:left}
+.rot-dots i.on::after{animation:rdot var(--rt,2.8s) linear forwards}
+.rot-dots i.done::after{transform:none}
+.hx .rot-dots i{background:rgba(255,255,255,.16)}.hx .rot-dots i::after{background:var(--ac-on-dark)}
+@keyframes rdot{to{transform:scaleX(1)}}
+@media (max-width:859px){
+.hero{min-height:calc(100svh - 86px);display:flex;flex-direction:column;padding:12px 0 22px}
+.hero>.wrap{flex:1;display:flex;flex-direction:column}
+.hero-g{display:flex;flex-direction:column;flex:1;gap:0}
+.auth,.stage{flex:1 1 auto;min-height:230px;max-height:440px;height:auto}
+.auth{margin:14px 0 0}
+.stage{margin-top:4px}
+.hero h1{font-size:clamp(34px,9.9vw,44px);margin-top:12px;max-width:12ch;line-height:1}
+.hero .sub{margin-top:10px;font-size:16.5px;max-width:34ch}
+.hero .cta{margin-top:14px;gap:8px}
+.hero .btn-p{min-height:56px}.hero .btn-s{min-height:48px}
+.hero .cta-note{margin-top:10px;font-size:13.5px}
+.hero .h-meta{margin-top:10px}
+}
+@media (max-width:859px) and (max-height:720px){.hero .h-meta{display:none}.hero h1{font-size:clamp(30px,8.6vw,38px)}.auth,.stage{min-height:190px}.hero .cta-note{display:none}}
+@media (prefers-reduced-motion:reduce){.hero h1 .rt{transition:none}.rot-dots i.on::after{animation:none;transform:none}}
+
+@media (max-width:859px){.hero .h-meta{display:none}.auth .au-n{display:none}.au-id{right:auto;width:64%;left:14px;bottom:14px}.au-oab{grid-template-columns:1fr;padding:10px 12px}.au-oab span{grid-column:1;grid-row:3;justify-self:start;margin-top:5px}.auth .por{left:auto;right:-12%;transform:none;height:100%}.au-chip{top:14px;left:14px}.auth::after{height:62%}}
+@media (min-width:860px){.hero h1{max-width:16ch;font-size:clamp(50px,4.6vw,66px)}}
 </style>
 </head>
 <body>
@@ -996,9 +1031,9 @@ h2 .soft>span{--fill:0%;background:linear-gradient(90deg,var(--ink) var(--fill),
   <div class="wrap hero-g">
     <div class="h-txt">
       <p class="hook"><span class="hk-i"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 9v4M12 17h.01"/><path d="M10.3 3.9L2.6 17a2 2 0 0 0 1.7 3h15.4a2 2 0 0 0 1.7-3L13.7 3.9a2 2 0 0 0-3.4 0z"/></svg></span>Auxílio-acidente</p>
-      <h1>Ficou sequela? O INSS pode <span class="hl">pagar todo mês.</span></h1>
-      <p class="sub">Junto com o seu salário, até a aposentadoria.</p>
-      <div class="me" id="me"><p>É para você se…</p><div class="me-c"><button type="button" data-tab="trab" data-say="Acidente de trabalho com sequela pode gerar auxílio-acidente, e eu confiro o seu."><i><svg viewBox="0 0 24 24"><path d="M5 12l5 5L20 7"/></svg></i>Me machuquei no trabalho</button><button type="button" data-tab="moto" data-say="Vale para acidente fora do trabalho também, inclusive de trânsito."><i><svg viewBox="0 0 24 24"><path d="M5 12l5 5L20 7"/></svg></i>Acidente de trânsito</button><button type="button" data-tab="alta" data-say="Se ficou sequela, o auxílio-acidente começa no dia seguinte à alta."><i><svg viewBox="0 0 24 24"><path d="M5 12l5 5L20 7"/></svg></i>O auxílio-doença acabou</button><button type="button" data-tab="neg" data-say="Negado não é o fim: eu leio o motivo e vejo o caminho."><i><svg viewBox="0 0 24 24"><path d="M5 12l5 5L20 7"/></svg></i>O INSS negou</button></div><div class="me-r"><div><p></p></div></div></div>
+      <h1><span class="rot"><span class="rt">Ficou sequela do acidente?</span><span class="rt">O auxílio-doença acabou?</span><span class="rt">Perdeu parte da audição?</span><span class="rt">O INSS negou?</span></span><span class="fix"><span class="hl">Um benefício a mais, todo mês.</span></span></h1>
+      <p class="sub">Pago junto com o salário, até a aposentadoria. Eu confiro se o seu caso entra.</p>
+      <div class="rot-dots" aria-hidden="true"><i></i><i></i><i></i><i></i></div>
     </div>
     <div class="auth" id="stage">
       <img class="por" src="victor-cut.webp" alt="Dr. Victor Hugo Fritz" width="680" height="885" fetchpriority="high">
@@ -1023,7 +1058,7 @@ h2 .soft>span{--fill:0%;background:linear-gradient(90deg,var(--ink) var(--fill),
     </div>
   </div>
 </section>
-<script>(()=>{if(matchMedia('(prefers-reduced-motion: reduce)').matches)return;const h=document.querySelector('.hero h1');if(!h)return;let i=0;const walk=n=>{[...n.childNodes].forEach(c=>{if(c.nodeType===3){const f=document.createDocumentFragment();c.textContent.split(/(\s+)/).forEach(p=>{if(!p)return;if(/^\s+$/.test(p)){f.appendChild(document.createTextNode(p));return}const s=document.createElement('span');s.className='w';s.style.animationDelay=(.1+i*.075)+'s';s.textContent=p;f.appendChild(s);i++});n.replaceChild(f,c)}else if(c.nodeType===1)walk(c)})};walk(h)})();</script>
+<script>(()=>{if(matchMedia('(prefers-reduced-motion: reduce)').matches)return;const h=document.querySelector('.hero h1');if(!h)return;let i=0;const walk=n=>{[...n.childNodes].forEach(c=>{if(c.nodeType===3){const f=document.createDocumentFragment();c.textContent.split(/(\s+)/).forEach(p=>{if(!p)return;if(/^\s+$/.test(p)){f.appendChild(document.createTextNode(p));return}const s=document.createElement('span');s.className='w';s.style.animationDelay=(.1+i*.075)+'s';s.textContent=p;f.appendChild(s);i++});n.replaceChild(f,c)}else if(c.nodeType===1&&!c.classList.contains('rot'))walk(c)})};walk(h)})();</script>
 
 <div class="link"><span class="rail"></span><span class="q">Será que é o meu caso?<i><svg><use href="#dn"/></svg></i></span></div>
 
@@ -1421,6 +1456,15 @@ dks.forEach(b=>b.addEventListener('click',()=>{b.setAttribute('aria-pressed',b.g
 function setN(t){cancelAnimationFrame(raf);const m=/^([+-]?)(\d+)(.*)$/.exec(t);N.classList.toggle('txt',!m);if(!m||rm){N.textContent=t;N.dataset.v='';return}const sg=m[1],end=+m[2],suf=m[3],from=+(N.dataset.v||0),t0=performance.now(),dur=650;(function f(n){const p=Math.min(1,(n-t0)/dur),e=1-Math.pow(1-p,3);N.textContent=sg+Math.round(from+(end-from)*e)+suf;if(p<1)raf=requestAnimationFrame(f)})(t0);N.dataset.v=end}
 function go(i){if(i===cur)return;cur=i;const l=li[i];li.forEach((x,j)=>{x.classList.toggle('on',j===i);x.classList.toggle('done',j<i)});setN(l.dataset.n);U.textContent=l.dataset.u;K.textContent=l.dataset.k;D.textContent=l.dataset.d;card.classList.remove('tick');void card.offsetWidth;card.classList.add('tick');bar.style.width=((i+1)/li.length*100)+'%'}
 const io=new IntersectionObserver(es=>{es.forEach(e=>{if(e.isIntersecting)go(li.indexOf(e.target))})},{rootMargin:'-38% 0px -46% 0px',threshold:0});li.forEach(l=>io.observe(l));go(0)})();
+
+
+/* gancho rotativo */
+(()=>{const r=document.querySelector('.hero h1 .rot');if(!r)return;const rt=[...r.querySelectorAll('.rt')],dots=document.querySelector('.rot-dots'),ds=dots?[...dots.children]:[],rm=matchMedia('(prefers-reduced-motion: reduce)').matches,T=2800;
+function measure(){r.classList.add('measure');let h=0;rt.forEach(x=>h=Math.max(h,x.offsetHeight));r.classList.remove('measure');r.style.setProperty('--rh',h+'px')}
+measure();addEventListener('resize',measure);if(document.fonts)document.fonts.ready.then(measure);
+let i=0;rt[0].classList.add('on');ds.forEach((d,j)=>d.classList.toggle('on',j===0));if(rm||rt.length<2)return;
+let tm;function next(){const a=rt[i];a.classList.remove('on');a.classList.add('out');ds[i]&&ds[i].classList.replace('on','done');i=(i+1)%rt.length;if(i===0)ds.forEach(d=>d.classList.remove('done'));const b=rt[i];setTimeout(()=>{a.classList.remove('out')},600);b.classList.add('on');ds[i]&&ds[i].classList.add('on');tm=setTimeout(next,T)}
+tm=setTimeout(next,T);document.addEventListener('visibilitychange',()=>{clearTimeout(tm);if(!document.hidden)tm=setTimeout(next,T)})})();
 
 /* ===== FICHA ===== */
 let A={},H=[],cur='tipo',PRE={};

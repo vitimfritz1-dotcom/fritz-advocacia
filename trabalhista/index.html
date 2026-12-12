@@ -979,6 +979,67 @@ h2 .soft>span{--fill:0%;background:linear-gradient(90deg,var(--ink) var(--fill),
 .st-note{margin:12px 0 0;font-size:14px;color:var(--ink-3)}
 @media (min-width:860px){.story .st{grid-template-columns:400px 1fr;gap:56px;align-items:start}.st-pin{top:112px}.st-card{padding:26px 28px 22px;border-radius:28px}.st-card b{font-size:92px}.st-card b.txt{font-size:48px}.st-card span{font-size:18px;padding-bottom:9px}.st-card p{font-size:17px;margin-top:10px}.st-steps{gap:16vh;padding:4vh 0 18vh}.st-steps li{padding:22px 24px 22px 26px}.st-steps h3{font-size:24px}.st-steps p{font-size:17px}}
 @media (prefers-reduced-motion:reduce){.hero .hook,.hero .sub,.hero .me,.hero .cta,.hero .cta-note,.hero .h-meta,.hero h1 .w{animation:none;opacity:1;transform:none;filter:none}.btn-p::after{display:none}.st-card.tick *{animation:none}}
+
+/* ===== primeira tela v2 ===== */
+.hero h1 .rot{display:block;position:relative;height:var(--rh,2.1em);color:var(--ac);transition:height .3s}
+.hero h1 .rt{position:absolute;left:0;top:0;width:100%;opacity:0;transform:translateY(.35em);filter:blur(6px);transition:opacity .55s var(--ease),transform .55s var(--ease),filter .55s var(--ease);will-change:transform,opacity}
+.hero h1 .rt.on{opacity:1;transform:none;filter:none}
+.hero h1 .rt.out{opacity:0;transform:translateY(-.3em);filter:blur(6px)}
+.hero h1 .rot.measure .rt{position:static;display:block;opacity:1;transform:none;filter:none;transition:none}
+.hx h1 .rot{color:var(--ac-on-dark)}
+.hero h1 .fix{display:block;margin-top:.08em}
+.rot-dots{display:flex;gap:5px;margin:10px 0 0}
+.rot-dots i{width:16px;height:3px;border-radius:2px;background:var(--line);overflow:hidden;position:relative}
+.rot-dots i::after{content:"";position:absolute;inset:0;background:var(--ac);transform:scaleX(0);transform-origin:left}
+.rot-dots i.on::after{animation:rdot var(--rt,2.8s) linear forwards}
+.rot-dots i.done::after{transform:none}
+.hx .rot-dots i{background:rgba(255,255,255,.16)}.hx .rot-dots i::after{background:var(--ac-on-dark)}
+@keyframes rdot{to{transform:scaleX(1)}}
+@media (max-width:859px){
+.hero{min-height:calc(100svh - 86px);display:flex;flex-direction:column;padding:12px 0 22px}
+.hero>.wrap{flex:1;display:flex;flex-direction:column}
+.hero-g{display:flex;flex-direction:column;flex:1;gap:0}
+.auth,.stage{flex:1 1 auto;min-height:230px;max-height:440px;height:auto}
+.auth{margin:14px 0 0}
+.stage{margin-top:4px}
+.hero h1{font-size:clamp(34px,9.9vw,44px);margin-top:12px;max-width:12ch;line-height:1}
+.hero .sub{margin-top:10px;font-size:16.5px;max-width:34ch}
+.hero .cta{margin-top:14px;gap:8px}
+.hero .btn-p{min-height:56px}.hero .btn-s{min-height:48px}
+.hero .cta-note{margin-top:10px;font-size:13.5px}
+.hero .h-meta{margin-top:10px}
+}
+@media (max-width:859px) and (max-height:720px){.hero .h-meta{display:none}.hero h1{font-size:clamp(30px,8.6vw,38px)}.auth,.stage{min-height:190px}.hero .cta-note{display:none}}
+@media (prefers-reduced-motion:reduce){.hero h1 .rt{transition:none}.rot-dots i.on::after{animation:none;transform:none}}
+
+/* o acerto que parece certo */
+.tr{position:relative;margin-top:22px;display:grid;gap:16px}
+.tr-doc{position:relative;background:#fff;border-radius:18px;padding:18px 18px 16px;box-shadow:0 0 0 1px var(--line),0 30px 60px -30px rgba(31,23,18,.35);transform:rotate(-.6deg);background-image:repeating-linear-gradient(0deg,transparent 0 31px,rgba(31,23,18,.035) 31px 32px);background-position:0 70px}
+.tr-h{display:flex;justify-content:space-between;align-items:flex-start;padding-bottom:12px;border-bottom:1.5px solid var(--ink)}
+.tr-h b{display:block;font-size:17px;letter-spacing:-.01em}.tr-h small{display:block;font-size:12px;color:var(--ink-3);margin-top:2px}
+.tr-tag{font-size:11.5px;font-weight:700;letter-spacing:.04em;text-transform:uppercase;color:#2F7D4F;border:1.5px solid #2F7D4F;border-radius:6px;padding:4px 7px;transform:rotate(4deg);opacity:.85}
+.tr-l{list-style:none;margin:10px 0 0;padding:0}
+.tr-l li{display:flex;align-items:baseline;gap:8px;font-size:14.5px;height:32px;line-height:32px;color:var(--ink-2)}
+.tr-l li i{flex:1;border-bottom:1px dotted var(--ink-3);opacity:.5;transform:translateY(-6px)}
+.tr-l li em{font-style:normal;font-variant-numeric:tabular-nums;color:var(--ink);letter-spacing:.06em}
+.tr-l li.tot{font-weight:700;color:var(--ink);border-top:1.5px solid var(--ink);margin-top:4px}
+.tr-sig{display:flex;align-items:center;gap:10px;margin-top:14px;font-size:12px;color:var(--ink-3)}
+.tr-sig i{width:120px;height:22px;border-bottom:1px solid var(--ink-3);background:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 120 22'%3E%3Cpath d='M4 16c10-14 16-10 20-2s8 6 14-4 10-8 16 0 10 6 18-2 10-6 18 0 12 6 22 0' fill='none' stroke='%231F1712' stroke-width='1.4' stroke-linecap='round' opacity='.8'/%3E%3C/svg%3E") no-repeat center/100% 100%}
+.tr-m{list-style:none;margin:0;padding:0;display:grid;gap:10px}
+.tr-m li{display:grid;grid-template-columns:auto 1fr;gap:4px 12px;align-items:center;padding:12px 14px;border-radius:14px;background:var(--ac-ll);border-left:3px solid var(--ac);opacity:0;transform:translateX(-10px)}
+.tr-m li::before{content:"";width:10px;height:10px;border-radius:50%;background:var(--ac);box-shadow:0 0 0 4px var(--ac-l);grid-row:1/3}
+.tr-m li b{font-size:15px;letter-spacing:-.01em}.tr-m li b::after{content:" · não entrou";font-weight:600;color:var(--ac);font-size:13px}
+.tr-m li span{grid-column:2;font-size:14px;color:var(--ink-2);line-height:1.4}
+.tr.in .tr-m li{animation:trm .7s var(--ease) var(--d) forwards}
+@keyframes trm{to{opacity:1;transform:none}}
+.tr.in .tr-doc{animation:trdoc .9s var(--ease) both}
+@keyframes trdoc{from{opacity:0;transform:translateY(14px) rotate(-.6deg)}to{opacity:1;transform:rotate(-.6deg)}}
+.tr-note{margin:14px 0 0;font-size:14.5px;color:var(--ink-2)}
+@media (min-width:860px){.tr{grid-template-columns:minmax(0,.9fr) minmax(0,1.1fr);gap:40px;align-items:center}.tr-doc{padding:26px 26px 22px;border-radius:22px}.tr-l li{font-size:16px;height:36px;line-height:36px}.tr-m{gap:12px}.tr-m li{padding:16px 18px}.tr-m li b{font-size:17px}.tr-m li span{font-size:15px}}
+@media (prefers-reduced-motion:reduce){.tr-m li{opacity:1;transform:none;animation:none!important}}
+
+@media (max-width:859px){.hero .h-meta{display:none}.auth .au-n{display:none}.au-id{right:auto;width:64%;left:14px;bottom:14px}.au-oab{grid-template-columns:1fr;padding:10px 12px}.au-oab span{grid-column:1;grid-row:3;justify-self:start;margin-top:5px}.auth .por{left:auto;right:-12%;transform:none;height:100%}.au-chip{top:14px;left:14px}.auth::after{height:62%}}
+@media (min-width:860px){.hero h1{max-width:16ch;font-size:clamp(50px,4.6vw,66px)}}
 </style>
 </head>
 <body>
@@ -1005,9 +1066,9 @@ h2 .soft>span{--fill:0%;background:linear-gradient(90deg,var(--ink) var(--fill),
   <div class="wrap hero-g">
     <div class="h-txt">
       <p class="hook"><span class="hk-i"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 7h18v13H3z"/><path d="M8 7V5a2 2 0 0 1 2-2h4a2 2 0 0 1 2 2v2M3 12h18"/></svg></span>Direitos do trabalhador</p>
-      <h1>Saiu da empresa? <span class="hl">Você tem 2 anos.</span></h1>
-      <p class="sub">Para cobrar demissão errada, sem carteira, horas extras ou justa causa.</p>
-      <div class="me" id="me"><p>É para você se…</p><div class="me-c"><button type="button" data-tab="dem" data-say="Na demissão eu confiro aviso, férias, 13º, FGTS e a multa, item por item."><i><svg viewBox="0 0 24 24"><path d="M5 12l5 5L20 7"/></svg></i>Fui demitido</button><button type="button" data-tab="cart" data-say="Sem carteira, o vínculo pode ser reconhecido e todos os direitos do período entram."><i><svg viewBox="0 0 24 24"><path d="M5 12l5 5L20 7"/></svg></i>Trabalhei sem carteira</button><button type="button" data-tab="hx" data-say="Horas extras podem ser cobradas dos últimos 5 anos, com reflexos."><i><svg viewBox="0 0 24 24"><path d="M5 12l5 5L20 7"/></svg></i>Horas extras não pagas</button><button type="button" data-tab="ped" data-say="Quem pede demissão também tem direitos, e às vezes o caso vira rescisão indireta."><i><svg viewBox="0 0 24 24"><path d="M5 12l5 5L20 7"/></svg></i>Pedi demissão</button></div><div class="me-r"><div><p></p></div></div></div>
+      <h1><span class="rot"><span class="rt">Demitido sem receber?</span><span class="rt">Trabalhou sem carteira?</span><span class="rt">Hora extra não paga?</span><span class="rt">Justa causa injusta?</span><span class="rt">Pediu demissão?</span></span><span class="fix"><span class="hl">Você tem 2 anos para cobrar.</span></span></h1>
+      <p class="sub">Eu confiro, item por item, o que a empresa deixou de pagar.</p>
+      <div class="rot-dots" aria-hidden="true"><i></i><i></i><i></i><i></i><i></i></div>
     </div>
     <div class="auth" id="stage">
       <img class="por" src="victor-cut.webp" alt="Dr. Victor Hugo Fritz" width="680" height="885" fetchpriority="high">
@@ -1032,7 +1093,7 @@ h2 .soft>span{--fill:0%;background:linear-gradient(90deg,var(--ink) var(--fill),
     </div>
   </div>
 </section>
-<script>(()=>{if(matchMedia('(prefers-reduced-motion: reduce)').matches)return;const h=document.querySelector('.hero h1');if(!h)return;let i=0;const walk=n=>{[...n.childNodes].forEach(c=>{if(c.nodeType===3){const f=document.createDocumentFragment();c.textContent.split(/(\s+)/).forEach(p=>{if(!p)return;if(/^\s+$/.test(p)){f.appendChild(document.createTextNode(p));return}const s=document.createElement('span');s.className='w';s.style.animationDelay=(.1+i*.075)+'s';s.textContent=p;f.appendChild(s);i++});n.replaceChild(f,c)}else if(c.nodeType===1)walk(c)})};walk(h)})();</script>
+<script>(()=>{if(matchMedia('(prefers-reduced-motion: reduce)').matches)return;const h=document.querySelector('.hero h1');if(!h)return;let i=0;const walk=n=>{[...n.childNodes].forEach(c=>{if(c.nodeType===3){const f=document.createDocumentFragment();c.textContent.split(/(\s+)/).forEach(p=>{if(!p)return;if(/^\s+$/.test(p)){f.appendChild(document.createTextNode(p));return}const s=document.createElement('span');s.className='w';s.style.animationDelay=(.1+i*.075)+'s';s.textContent=p;f.appendChild(s);i++});n.replaceChild(f,c)}else if(c.nodeType===1&&!c.classList.contains('rot'))walk(c)})};walk(h)})();</script>
 
 <div class="link"><span class="rail"></span><span class="q">Será que é o meu caso?<i><svg><use href="#dn"/></svg></i></span></div>
 
@@ -1054,19 +1115,35 @@ h2 .soft>span{--fill:0%;background:linear-gradient(90deg,var(--ink) var(--fill),
   </div>
 </section>
 
-<div class="link"><span class="rail"></span><span class="q">E o tempo, conta contra mim?<i><svg><use href="#dn"/></svg></i></span></div>
+<div class="link"><span class="rail"></span><span class="q">O acerto que eu recebi está certo?<i><svg><use href="#dn"/></svg></i></span></div>
 
-<!-- tempo -->
-<section class="sec story" id="tempo" data-ch="O relógio">
+<!-- termo -->
+<section class="sec" id="termo" data-ch="O acerto">
   <div class="wrap">
-    <p class="eyebrow rv"><i></i>O relógio do seu caso</p>
-    <h2 class="rv"><span class="ln"><span>Cada mês que passa</span></span><span class="ln soft"><span>muda a sua conta.</span></span></h2>
-    <p class="sub rv">Os prazos não esperam. Veja o que acontece desde o dia em que você saiu.</p>
-    <div class="st">
-      <div class="st-pin"><div class="st-card" aria-live="polite"><small data-k>O último dia</small><b data-n>0</b><span data-u>dia</span><p data-d>Começa a contagem de tudo.</p><i class="st-bar"><i></i></i></div></div>
-      <ol class="st-steps"><li data-n="0" data-u="dia" data-k="O último dia" data-d="Começa a contagem de tudo."><h3>O dia em que você saiu</h3><p>Aqui começa a contagem de tudo. Guarde carteira, holerites, mensagens e o termo de rescisão, se houver.</p><em>CF, art. 7º, XXIX</em></li><li data-n="10" data-u="dias" data-k="O acerto" data-d="Atrasou, gera multa a seu favor."><h3>A empresa tem 10 dias para pagar</h3><p>Passou disso, entra multa de um salário a seu favor. Muita gente nem sabe que o acerto atrasou.</p><em>CLT, art. 477, §§ 6º e 8º</em></li><li data-n="2" data-u="anos" data-k="Prazo para entrar" data-d="Depois disso, não dá mais."><h3>Depois de 2 anos, o direito de cobrar acaba</h3><p>Não importa quanto a empresa deve: passado o prazo, a Justiça não aceita mais a ação.</p><em>CF, art. 7º, XXIX</em></li><li data-n="5" data-u="anos" data-k="O que pode ser cobrado" data-d="Cada mês de espera sai da conta."><h3>A ação alcança os últimos 5 anos</h3><p>Horas extras, diferenças e verbas dos últimos 5 anos entram. Cada mês de espera é um mês que sai da conta.</p><em>CF, art. 7º, XXIX</em></li></ol>
+    <p class="eyebrow rv"><i></i>O acerto</p>
+    <h2 class="rv"><span class="ln"><span>O acerto parece certo.</span></span><span class="ln soft"><span>O que falta não aparece nele.</span></span></h2>
+    <p class="sub rv">Quase sempre o papel vem bonito. O problema está no que não aparece nele.</p>
+    <div class="tr rv" id="termo-doc">
+      <div class="tr-doc">
+        <div class="tr-h"><span><b>Termo de rescisão</b><small>Exemplo ilustrativo</small></span><span class="tr-tag">Conferido</span></div>
+        <ul class="tr-l">
+          <li><span>Saldo de salário</span><i></i><em>R$ •••</em></li>
+          <li><span>Aviso prévio</span><i></i><em>R$ •••</em></li>
+          <li><span>Férias + 1/3</span><i></i><em>R$ •••</em></li>
+          <li><span>13º proporcional</span><i></i><em>R$ •••</em></li>
+          <li><span>FGTS + multa de 40%</span><i></i><em>R$ •••</em></li>
+          <li class="tot"><span>Total líquido</span><i></i><em>R$ •••</em></li>
+        </ul>
+        <div class="tr-sig"><i></i><span>Assinatura do empregado</span></div>
+      </div>
+      <ul class="tr-m">
+        <li style="--d:.2s"><b>Horas extras</b><span>Não entraram. Podem ser cobradas dos últimos 5 anos.</span></li>
+        <li style="--d:.9s"><b>Reflexos</b><span>Hora extra muda férias, 13º e FGTS. Aqui, nada foi recalculado.</span></li>
+        <li style="--d:1.6s"><b>Salário-base</b><span>Calculado sobre um valor menor do que o salário real.</span></li>
+        <li style="--d:2.3s"><b>Multa do art. 477</b><span>Pagou fora do prazo de 10 dias e não pagou a multa.</span></li>
+      </ul>
     </div>
-    <p class="st-note rv">Os prazos são os da lei. Eu confiro as datas do seu caso antes de qualquer passo.</p>
+    <p class="tr-note rv">Assinar o termo não impede de cobrar o que faltou. O seu eu confiro linha por linha, com os seus documentos.</p>
   </div>
 </section>
 
@@ -1087,6 +1164,22 @@ h2 .soft>span{--fill:0%;background:linear-gradient(90deg,var(--ink) var(--fill),
     </div>
     <p class="sim-disc rv">Resumo da regra geral da CLT para quem tem carteira assinada. Cada caso tem detalhes, como o tempo de casa, o salário real e o que já foi pago, e por isso o valor só sai com a análise dos documentos. Horas extras, adicionais e diferenças salariais entram em separado, dos últimos 5 anos.</p>
     <div class="mid-cta rv"><a class="btn btn-p" href="#ficha">Ver se o meu caso se encaixa<span class="ar"><svg viewBox="0 0 24 24"><use href="#ar"/></svg></span></a></div>
+  </div>
+</section>
+
+<div class="link"><span class="rail"></span><span class="q">E o tempo, conta contra mim?<i><svg><use href="#dn"/></svg></i></span></div>
+
+<!-- tempo -->
+<section class="sec story" id="tempo" data-ch="O relógio">
+  <div class="wrap">
+    <p class="eyebrow rv"><i></i>O relógio do seu caso</p>
+    <h2 class="rv"><span class="ln"><span>Cada mês que passa</span></span><span class="ln soft"><span>muda a sua conta.</span></span></h2>
+    <p class="sub rv">Os prazos não esperam. Veja o que acontece desde o dia em que você saiu.</p>
+    <div class="st">
+      <div class="st-pin"><div class="st-card" aria-live="polite"><small data-k>O último dia</small><b data-n>0</b><span data-u>dia</span><p data-d>Começa a contagem de tudo.</p><i class="st-bar"><i></i></i></div></div>
+      <ol class="st-steps"><li data-n="0" data-u="dia" data-k="O último dia" data-d="Começa a contagem de tudo."><h3>O dia em que você saiu</h3><p>Aqui começa a contagem de tudo. Guarde carteira, holerites, mensagens e o termo de rescisão, se houver.</p><em>CF, art. 7º, XXIX</em></li><li data-n="10" data-u="dias" data-k="O acerto" data-d="Atrasou, gera multa a seu favor."><h3>A empresa tem 10 dias para pagar</h3><p>Passou disso, entra multa de um salário a seu favor. Muita gente nem sabe que o acerto atrasou.</p><em>CLT, art. 477, §§ 6º e 8º</em></li><li data-n="2" data-u="anos" data-k="Prazo para entrar" data-d="Depois disso, não dá mais."><h3>Depois de 2 anos, o direito de cobrar acaba</h3><p>Não importa quanto a empresa deve: passado o prazo, a Justiça não aceita mais a ação.</p><em>CF, art. 7º, XXIX</em></li><li data-n="5" data-u="anos" data-k="O que pode ser cobrado" data-d="Cada mês de espera sai da conta."><h3>A ação alcança os últimos 5 anos</h3><p>Horas extras, diferenças e verbas dos últimos 5 anos entram. Cada mês de espera é um mês que sai da conta.</p><em>CF, art. 7º, XXIX</em></li></ol>
+    </div>
+    <p class="st-note rv">Os prazos são os da lei. Eu confiro as datas do seu caso antes de qualquer passo.</p>
   </div>
 </section>
 
@@ -1419,6 +1512,15 @@ dks.forEach(b=>b.addEventListener('click',()=>{b.setAttribute('aria-pressed',b.g
 function setN(t){cancelAnimationFrame(raf);const m=/^([+-]?)(\d+)(.*)$/.exec(t);N.classList.toggle('txt',!m);if(!m||rm){N.textContent=t;N.dataset.v='';return}const sg=m[1],end=+m[2],suf=m[3],from=+(N.dataset.v||0),t0=performance.now(),dur=650;(function f(n){const p=Math.min(1,(n-t0)/dur),e=1-Math.pow(1-p,3);N.textContent=sg+Math.round(from+(end-from)*e)+suf;if(p<1)raf=requestAnimationFrame(f)})(t0);N.dataset.v=end}
 function go(i){if(i===cur)return;cur=i;const l=li[i];li.forEach((x,j)=>{x.classList.toggle('on',j===i);x.classList.toggle('done',j<i)});setN(l.dataset.n);U.textContent=l.dataset.u;K.textContent=l.dataset.k;D.textContent=l.dataset.d;card.classList.remove('tick');void card.offsetWidth;card.classList.add('tick');bar.style.width=((i+1)/li.length*100)+'%'}
 const io=new IntersectionObserver(es=>{es.forEach(e=>{if(e.isIntersecting)go(li.indexOf(e.target))})},{rootMargin:'-38% 0px -46% 0px',threshold:0});li.forEach(l=>io.observe(l));go(0)})();
+
+
+/* gancho rotativo */
+(()=>{const r=document.querySelector('.hero h1 .rot');if(!r)return;const rt=[...r.querySelectorAll('.rt')],dots=document.querySelector('.rot-dots'),ds=dots?[...dots.children]:[],rm=matchMedia('(prefers-reduced-motion: reduce)').matches,T=2800;
+function measure(){r.classList.add('measure');let h=0;rt.forEach(x=>h=Math.max(h,x.offsetHeight));r.classList.remove('measure');r.style.setProperty('--rh',h+'px')}
+measure();addEventListener('resize',measure);if(document.fonts)document.fonts.ready.then(measure);
+let i=0;rt[0].classList.add('on');ds.forEach((d,j)=>d.classList.toggle('on',j===0));if(rm||rt.length<2)return;
+let tm;function next(){const a=rt[i];a.classList.remove('on');a.classList.add('out');ds[i]&&ds[i].classList.replace('on','done');i=(i+1)%rt.length;if(i===0)ds.forEach(d=>d.classList.remove('done'));const b=rt[i];setTimeout(()=>{a.classList.remove('out')},600);b.classList.add('on');ds[i]&&ds[i].classList.add('on');tm=setTimeout(next,T)}
+tm=setTimeout(next,T);document.addEventListener('visibilitychange',()=>{clearTimeout(tm);if(!document.hidden)tm=setTimeout(next,T)})})();
 
 /* ===== FICHA ===== */
 let A={},H=[],cur='sit',PRE={};
