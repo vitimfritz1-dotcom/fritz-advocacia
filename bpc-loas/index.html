@@ -896,6 +896,76 @@ h2 .soft>span{--fill:0%;background:linear-gradient(90deg,var(--ink) var(--fill),
   .vc-m i::before{transform:none!important}
   .mo i::before{transform:none!important}
 }
+
+/* ===== nível: hero orquestrado ===== */
+@keyframes hin{from{opacity:0;transform:translateY(14px)}to{opacity:1;transform:none}}
+@keyframes hw{to{opacity:1;transform:none;filter:none}}
+.hero .hook{animation:hin .7s var(--ease) both}
+.hero .sub{animation:hin .8s .5s var(--ease) both}
+.hero .me{animation:hin .8s .62s var(--ease) both}
+.hero .cta{animation:hin .8s .55s var(--ease) both}
+.hero .cta-note{animation:hin .8s .7s var(--ease) both}
+.hero .h-meta{animation:hin .8s .85s var(--ease) both}
+.hero h1 .w{display:inline-block;opacity:0;transform:translateY(.45em) rotate(.6deg);filter:blur(5px);animation:hw .75s var(--ease) forwards}
+/* é para você se… */
+.me{margin-top:16px}
+.me>p{margin:0 0 8px;font-size:13px;font-weight:600;letter-spacing:.01em;color:var(--ink-3)}
+.me-c{display:flex;gap:8px;overflow-x:auto;scrollbar-width:none;margin:0 calc(var(--pad)*-1);padding:2px var(--pad) 6px;-webkit-mask:linear-gradient(90deg,transparent,#000 var(--pad),#000 calc(100% - var(--pad)),transparent);mask:linear-gradient(90deg,transparent,#000 var(--pad),#000 calc(100% - var(--pad)),transparent)}
+.me-c::-webkit-scrollbar{display:none}
+.me-c button{flex:none;display:inline-flex;align-items:center;gap:8px;height:42px;padding:0 15px 0 12px;border-radius:999px;background:#fff;border:1.5px solid var(--line);font:inherit;font-size:14px;font-weight:600;color:var(--ink);cursor:pointer;transition:background .25s,border-color .25s,color .25s,transform .3s var(--spring),box-shadow .3s;box-shadow:0 2px 6px rgba(0,0,0,.04)}
+.me-c button i{width:16px;height:16px;border-radius:50%;border:1.5px solid var(--ink-3);display:grid;place-items:center;transition:.25s}
+.me-c button i svg{width:10px;height:10px;opacity:0;transform:scale(.6);transition:.25s;stroke:#fff;stroke-width:3;fill:none;stroke-linecap:round;stroke-linejoin:round}
+.me-c button:active{transform:scale(.96)}
+.me-c button.on{background:var(--ac);border-color:var(--ac);color:#fff;box-shadow:0 10px 22px -8px var(--ac)}
+.me-c button.on i{border-color:rgba(255,255,255,.6);background:rgba(255,255,255,.18)}
+.me-c button.on i svg{opacity:1;transform:none}
+.me-r{display:grid;grid-template-rows:0fr;transition:grid-template-rows .5s var(--ease)}
+.me-r>div{overflow:hidden}
+.me-r p{margin:10px 0 0;font-size:15px;line-height:1.45;color:var(--ink-2);padding:12px 14px;border-radius:14px;background:var(--ac-ll);border-left:3px solid var(--ac);opacity:0;transform:translateY(6px);transition:.5s .1s var(--ease)}
+.me-r p b{color:var(--ink)}
+.me-go{display:inline-flex;align-items:center;gap:6px;margin-top:8px;font-weight:700;color:var(--ac);text-decoration:none;border-bottom:1.5px solid currentColor;padding-bottom:1px}.me-go svg{width:16px;height:16px;transition:transform .3s}.me-go:hover svg{transform:translateX(3px)}
+.hx .me-go{color:var(--ac-on-dark)}
+.me-r.on{grid-template-rows:1fr}.me-r.on p{opacity:1;transform:none}
+.hx .me>p{color:rgba(255,255,255,.62)}
+.hx .me-c button{background:rgba(255,255,255,.08);border-color:rgba(255,255,255,.18);color:#fff;box-shadow:none}
+.hx .me-c button i{border-color:rgba(255,255,255,.5)}
+.hx .me-c button.on{background:#fff;border-color:#fff;color:var(--ink);box-shadow:0 12px 26px -10px rgba(0,0,0,.6)}
+.hx .me-c button.on i{border-color:var(--ac);background:var(--ac)}
+.hx .me-r p{background:rgba(255,255,255,.08);color:rgba(255,255,255,.86);border-color:var(--ac-on-dark)}
+.hx .me-r p b{color:#fff}
+@media (min-width:860px){.me-c{flex-wrap:wrap;overflow:visible;margin:0;padding:0;-webkit-mask:none;mask:none}}
+/* brilho do botão principal */
+.btn-p{position:relative;overflow:hidden}
+.btn-p::after{content:"";position:absolute;inset:-2px;background:linear-gradient(105deg,transparent 42%,rgba(255,255,255,.32) 50%,transparent 58%);transform:translateX(-130%);animation:shine 5.5s 1.8s infinite;pointer-events:none}
+.hx .btn-p::after,.final .btn-p::after{background:linear-gradient(105deg,transparent 42%,rgba(0,0,0,.08) 50%,transparent 58%)}
+@keyframes shine{0%{transform:translateX(-130%)}28%{transform:translateX(130%)}100%{transform:translateX(130%)}}
+/* seções escuras como folhas */
+.sec.dark{clip-path:inset(0 round 28px 28px 0 0)}
+/* ===== o relógio do caso (storytelling) ===== */
+.story{background:var(--ac-ll)}
+.story .st{display:grid;gap:14px;margin-top:22px}
+.st-pin{position:sticky;top:66px;z-index:4}
+.st-card{position:relative;background:var(--ink);color:#fff;border-radius:22px;padding:16px 18px 14px;box-shadow:0 26px 50px -22px rgba(0,0,0,.55),0 2px 0 rgba(255,255,255,.06) inset;display:grid;grid-template-columns:auto 1fr;gap:2px 14px;align-items:end;overflow:hidden}
+.st-card::before{content:"";position:absolute;right:-40px;top:-60px;width:180px;height:180px;border-radius:50%;background:radial-gradient(circle,var(--ac-2) 0%,transparent 65%);opacity:.35;pointer-events:none}
+.st-card small{grid-column:1/-1;font-size:12.5px;font-weight:600;letter-spacing:.02em;color:rgba(255,255,255,.58);min-height:1.2em}
+.st-card b{font-size:54px;line-height:.95;letter-spacing:-.045em;font-variant-numeric:tabular-nums;min-width:1.2ch}
+.st-card b.txt{font-size:34px;letter-spacing:-.02em;line-height:1.2}
+.st-card span{font-size:15px;font-weight:650;color:var(--ac-on-dark);padding-bottom:5px;line-height:1.2}
+.st-card p{grid-column:1/-1;margin:6px 0 0;font-size:14.5px;line-height:1.4;color:rgba(255,255,255,.8);min-height:1.4em}
+.st-bar{grid-column:1/-1;display:block;height:3px;border-radius:2px;background:rgba(255,255,255,.14);overflow:hidden;margin-top:12px}
+.st-bar i{display:block;height:100%;width:0;background:var(--ac-on-dark);transition:width .7s var(--ease)}
+.st-card.tick b,.st-card.tick p,.st-card.tick small,.st-card.tick span{animation:stk .45s var(--ease)}
+@keyframes stk{0%{opacity:.2;transform:translateY(6px)}100%{opacity:1;transform:none}}
+.st-steps{list-style:none;margin:0;padding:3vh 0 6vh;display:grid;gap:9vh;counter-reset:st}
+.st-steps li{position:relative;padding:16px 16px 16px 20px;border-left:3px solid var(--line);border-radius:0 18px 18px 0;background:transparent;opacity:.55;transform:translateX(0);transition:opacity .5s,background .5s,border-color .5s,transform .5s var(--ease),box-shadow .5s}
+.st-steps li.on{opacity:1;border-color:var(--ac);background:#fff;box-shadow:0 18px 40px -22px rgba(0,0,0,.25);transform:translateX(4px)}
+.st-steps li.done{opacity:.7}
+.st-steps h3{margin:0 0 6px;font-size:19px;line-height:1.2;letter-spacing:-.02em}
+.st-steps p{margin:0;font-size:15.5px;line-height:1.5;color:var(--ink-2)}
+.st-steps em{display:block;font-style:normal;font-size:12.5px;color:var(--ink-3);margin-top:8px}
+.st-note{margin:12px 0 0;font-size:14px;color:var(--ink-3)}
+@media (min-width:860px){.story .st{grid-template-columns:400px 1fr;gap:56px;align-items:start}.st-pin{top:112px}.st-card{padding:26px 28px 22px;border-radius:28px}.st-card b{font-size:92px}.st-card b.txt{font-size:48px}.st-card span{font-size:18px;padding-bottom:9px}.st-card p{font-size:17px;margin-top:10px}.st-steps{gap:16vh;padding:4vh 0 18vh}.st-steps li{padding:22px 24px 22px 26px}.st-steps h3{font-size:24px}.st-steps p{font-size:17px}}
+@media (prefers-reduced-motion:reduce){.hero .hook,.hero .sub,.hero .me,.hero .cta,.hero .cta-note,.hero .h-meta,.hero h1 .w{animation:none;opacity:1;transform:none;filter:none}.btn-p::after{display:none}.st-card.tick *{animation:none}}
 </style>
 </head>
 <body>
@@ -924,6 +994,7 @@ h2 .soft>span{--fill:0%;background:linear-gradient(90deg,var(--ink) var(--fill),
       <p class="hook"><span class="hk-i"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 21v-2a4 4 0 0 0-4-4H8a4 4 0 0 0-4 4v2"/><circle cx="12" cy="7" r="4"/></svg></span>BPC/LOAS</p>
       <h1>Um salário por mês, <span class="hl">sem ter pago o INSS.</span></h1>
       <p class="sub">BPC: para quem tem 65 anos ou mais, ou deficiência, em família de baixa renda.</p>
+      <div class="me" id="me"><p>É para você se…</p><div class="me-c"><button type="button" data-tab="idoso" data-say="Com 65 anos e renda baixa na casa, o BPC pode ser seu, e eu monto o pedido."><i><svg viewBox="0 0 24 24"><path d="M5 12l5 5L20 7"/></svg></i>Tenho 65 anos ou mais</button><button type="button" data-tab="crianca" data-say="Para criança com deficiência, a avaliação do INSS tem um jeito certo de ser preparada."><i><svg viewBox="0 0 24 24"><path d="M5 12l5 5L20 7"/></svg></i>Meu filho tem deficiência</button><button type="button" data-tab="pcd" data-say="A deficiência precisa ser mostrada do jeito que o INSS avalia, e eu cuido disso."><i><svg viewBox="0 0 24 24"><path d="M5 12l5 5L20 7"/></svg></i>Tenho uma deficiência</button><button type="button" data-tab="neg" data-say="Negado não é o fim: eu leio o motivo e vejo o caminho."><i><svg viewBox="0 0 24 24"><path d="M5 12l5 5L20 7"/></svg></i>O INSS negou</button></div><div class="me-r"><div><p></p></div></div></div>
     </div>
     <div class="auth" id="stage">
       <img class="por" src="victor-cut.webp" alt="Dr. Victor Hugo Fritz" width="680" height="885" fetchpriority="high">
@@ -948,6 +1019,7 @@ h2 .soft>span{--fill:0%;background:linear-gradient(90deg,var(--ink) var(--fill),
     </div>
   </div>
 </section>
+<script>(()=>{if(matchMedia('(prefers-reduced-motion: reduce)').matches)return;const h=document.querySelector('.hero h1');if(!h)return;let i=0;const walk=n=>{[...n.childNodes].forEach(c=>{if(c.nodeType===3){const f=document.createDocumentFragment();c.textContent.split(/(\s+)/).forEach(p=>{if(!p)return;if(/^\s+$/.test(p)){f.appendChild(document.createTextNode(p));return}const s=document.createElement('span');s.className='w';s.style.animationDelay=(.1+i*.075)+'s';s.textContent=p;f.appendChild(s);i++});n.replaceChild(f,c)}else if(c.nodeType===1)walk(c)})};walk(h)})();</script>
 
 <div class="link"><span class="rail"></span><span class="q">Será que vale para o meu caso?<i><svg><use href="#dn"/></svg></i></span></div>
 
@@ -966,6 +1038,22 @@ h2 .soft>span{--fill:0%;background:linear-gradient(90deg,var(--ink) var(--fill),
       </div><p class="ill">Conversa ilustrativa</p></div>
       <div class="facts rv d1" id="facts"></div>
     </div>
+  </div>
+</section>
+
+<div class="link"><span class="rail"></span><span class="q">Como é o caminho até receber?<i><svg><use href="#dn"/></svg></i></span></div>
+
+<!-- tempo -->
+<section class="sec story" id="tempo" data-ch="O caminho">
+  <div class="wrap">
+    <p class="eyebrow rv"><i></i>O caminho do pedido</p>
+    <h2 class="rv"><span class="ln"><span>Do cadastro à resposta do INSS.</span></span><span class="ln soft"><span>Passo por passo.</span></span></h2>
+    <p class="sub rv">Cada etapa tem um número que decide se o pedido anda ou volta.</p>
+    <div class="st">
+      <div class="st-pin"><div class="st-card" aria-live="polite"><small data-k>Cadastro Único</small><b data-n>24</b><span data-u>meses</span><p data-d>Atualizado e completo.</p><i class="st-bar"><i></i></i></div></div>
+      <ol class="st-steps"><li data-n="24" data-u="meses" data-k="Cadastro Único" data-d="Atualizado e completo."><h3>O CadÚnico precisa estar atualizado</h3><p>Cadastro feito ou atualizado há menos de 24 meses, com todas as pessoas da casa. Sem isso, o INSS nem analisa.</p><em>Decreto 6.214/2007, art. 12</em></li><li data-n="¼" data-u="do salário mínimo" data-k="Renda por pessoa" data-d="R$ 405,25 por pessoa."><h3>A renda da casa dividida por todos</h3><p>Até ¼ do salário mínimo por pessoa: R$ 405,25 em 2026. Alguns gastos e rendas não entram na conta, e isso muda tudo.</p><em>Lei 8.742, art. 20, § 3º</em></li><li data-n="45" data-u="dias" data-k="A resposta" data-d="Prazo do INSS."><h3>O INSS tem 45 dias para responder</h3><p>Com o pedido bem instruído, a análise corre dentro do prazo. Pedido incompleto volta e começa de novo.</p><em>Lei 8.213, art. 41-A, § 5º</em></li><li data-n="2" data-u="anos" data-k="Depois de conceder" data-d="Mantém, se tudo continuar igual."><h3>Revisão a cada 2 anos</h3><p>O benefício é revisto a cada 2 anos para conferir se as condições continuam. Eu te oriento sobre o que manter em dia.</p><em>Lei 8.742, art. 21</em></li></ol>
+    </div>
+    <p class="st-note rv">Os valores e prazos são os da lei em 2026. Eu confiro cada um no seu caso antes de qualquer passo.</p>
   </div>
 </section>
 
@@ -1256,7 +1344,7 @@ const SIT={
 const sitChat=document.getElementById('sitChat'),facts=document.getElementById('facts'),tabs=[...document.querySelectorAll('.tab')];
 let curSit='idoso';
 function renderFacts(s){facts.innerHTML='<div class="fade-sw"><h3>'+esc(s.h)+'</h3><ul>'+s.l.map(x=>'<li><i>'+CHK+'</i>'+esc(x)+'</li>').join('')+'</ul><button class="btn btn-p" id="sitGo">Começar a ficha por aqui'+ARR+'</button></div>';document.getElementById('sitGo').onclick=()=>startPre(s.pre)}
-const sitStarted=autoplay(sitChat,()=>SIT[curSit].c);
+window.__showSit=showSit;const sitStarted=autoplay(sitChat,()=>SIT[curSit].c);
 function showSit(k){
   curSit=k;tabs.forEach(t=>t.setAttribute('aria-selected',t.dataset.tab===k));renderFacts(SIT[k]);
   if(sitStarted())play(sitChat,SIT[k].c);
@@ -1322,6 +1410,15 @@ document.querySelectorAll('.flip').forEach(f=>f.addEventListener('click',()=>{co
 /* documentos */
 const dks=[...document.querySelectorAll('.dk')],dC=document.getElementById('dCount'),mFg=document.getElementById('mFg');
 dks.forEach(b=>b.addEventListener('click',()=>{b.setAttribute('aria-pressed',b.getAttribute('aria-pressed')==='true'?'false':'true');const n=dks.filter(x=>x.getAttribute('aria-pressed')==='true').length;dC.textContent=n===6?'Tudo pronto':n+' de 6';mFg.style.strokeDashoffset=62.8*(1-n/6)}));
+
+
+/* é para você se… */
+(()=>{const m=document.getElementById('me');if(!m)return;const r=m.querySelector('.me-r'),rp=r.querySelector('p'),bs=[...m.querySelectorAll('button')],sec=document.querySelector('.hero .btn-s');bs.forEach(b=>b.addEventListener('click',()=>{const on=b.classList.contains('on');bs.forEach(x=>x.classList.remove('on'));if(on){r.classList.remove('on');return}b.classList.add('on');rp.innerHTML='<b>Entendi.</b> '+b.dataset.say+' <a class="me-go" href="#ficha">Começar a análise <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14M13 6l6 6-6 6"/></svg></a>';r.classList.add('on');if(window.__showSit)try{__showSit(b.dataset.tab)}catch(e){}if(sec){sec.setAttribute('href','#situacoes');sec.textContent='Ver a conversa do meu caso'}if(window.fbq)fbq('trackCustom','SelfSelect',{content_name:b.textContent.trim()})}))})();
+/* o relógio do caso */
+(()=>{const s=document.getElementById('tempo');if(!s)return;const rm=matchMedia('(prefers-reduced-motion: reduce)').matches,card=s.querySelector('.st-card'),N=card.querySelector('[data-n]'),U=card.querySelector('[data-u]'),K=card.querySelector('[data-k]'),D=card.querySelector('[data-d]'),bar=card.querySelector('.st-bar i'),li=[...s.querySelectorAll('.st-steps li')];let cur=-1,raf;
+function setN(t){cancelAnimationFrame(raf);const m=/^([+-]?)(\d+)(.*)$/.exec(t);N.classList.toggle('txt',!m);if(!m||rm){N.textContent=t;N.dataset.v='';return}const sg=m[1],end=+m[2],suf=m[3],from=+(N.dataset.v||0),t0=performance.now(),dur=650;(function f(n){const p=Math.min(1,(n-t0)/dur),e=1-Math.pow(1-p,3);N.textContent=sg+Math.round(from+(end-from)*e)+suf;if(p<1)raf=requestAnimationFrame(f)})(t0);N.dataset.v=end}
+function go(i){if(i===cur)return;cur=i;const l=li[i];li.forEach((x,j)=>{x.classList.toggle('on',j===i);x.classList.toggle('done',j<i)});setN(l.dataset.n);U.textContent=l.dataset.u;K.textContent=l.dataset.k;D.textContent=l.dataset.d;card.classList.remove('tick');void card.offsetWidth;card.classList.add('tick');bar.style.width=((i+1)/li.length*100)+'%'}
+const io=new IntersectionObserver(es=>{es.forEach(e=>{if(e.isIntersecting)go(li.indexOf(e.target))})},{rootMargin:'-38% 0px -46% 0px',threshold:0});li.forEach(l=>io.observe(l));go(0)})();
 
 /* ===== FICHA ===== */
 let A={},H=[],cur='quem',PRE={};

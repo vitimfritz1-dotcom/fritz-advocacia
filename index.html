@@ -1319,6 +1319,13 @@ body.vplay .dock,body.vview .dock{transform:translateY(160%)!important;opacity:0
 @media (min-width:860px){.pages .wrap{grid-template-columns:minmax(0,.8fr) minmax(0,1.2fr);align-items:start;gap:48px}.pg-g{grid-template-columns:1fr 1fr}.pg{padding:22px}}
 .cna{display:inline-block;margin-left:8px;font-size:13px;font-weight:600;color:var(--paisley);text-decoration:underline;text-underline-offset:3px}
 .foot-links{font-size:13.5px;color:var(--on-navy-2);margin:14px 0 10px}.foot-links a{color:var(--on-navy);text-decoration:underline;text-underline-offset:3px}
+
+/* nível */
+@keyframes hw{to{opacity:1;transform:none;filter:none}}
+.hero h1 .w{display:inline-block;opacity:0;transform:translateY(.45em);filter:blur(5px);animation:hw .75s var(--ease) forwards}
+.btn-navy::after{content:"";position:absolute;inset:-2px;background:linear-gradient(105deg,transparent 42%,rgba(255,255,255,.26) 50%,transparent 58%);transform:translateX(-130%);animation:shine 5.5s 1.8s infinite;pointer-events:none;z-index:1}
+@keyframes shine{0%{transform:translateX(-130%)}28%{transform:translateX(130%)}100%{transform:translateX(130%)}}
+@media (prefers-reduced-motion:reduce){.hero h1 .w{animation:none;opacity:1;transform:none;filter:none}.btn-navy::after{display:none}}
 </style>
 </head>
 <body>
@@ -1476,6 +1483,7 @@ body.vplay .dock,body.vview .dock{transform:translateY(160%)!important;opacity:0
       <h2 class="rv">Tem coisa que a gente só percebe o valor <em>quando precisa.</em></h2>
       <p class="mv-sub">É assim que começa a minha apresentação. Dê o play e veja para quem é o meu trabalho e quem vai cuidar do seu caso.</p>
     </header>
+<script>(()=>{if(matchMedia('(prefers-reduced-motion: reduce)').matches)return;const h=document.querySelector('.hero h1');if(!h)return;let i=0;const walk=n=>{[...n.childNodes].forEach(c=>{if(c.nodeType===3){const f=document.createDocumentFragment();c.textContent.split(/(\s+)/).forEach(p=>{if(!p)return;if(/^\s+$/.test(p)){f.appendChild(document.createTextNode(p));return}const s=document.createElement('span');s.className='w';s.style.animationDelay=(.1+i*.075)+'s';s.textContent=p;f.appendChild(s);i++});n.replaceChild(f,c)}else if(c.nodeType===1)walk(c)})};walk(h)})();</script>
     <figure class="vcard">
       <span class="v-glow" aria-hidden="true"></span>
       <div class="player" id="player">
