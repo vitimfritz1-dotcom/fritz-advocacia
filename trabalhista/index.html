@@ -1040,6 +1040,58 @@ h2 .soft>span{--fill:0%;background:linear-gradient(90deg,var(--ink) var(--fill),
 
 @media (max-width:859px){.hero .h-meta{display:none}.auth .au-n{display:none}.au-id{right:auto;width:64%;left:14px;bottom:14px}.au-oab{grid-template-columns:1fr;padding:10px 12px}.au-oab span{grid-column:1;grid-row:3;justify-self:start;margin-top:5px}.auth .por{left:auto;right:-12%;transform:none;height:100%}.au-chip{top:14px;left:14px}.auth::after{height:62%}}
 @media (min-width:860px){.hero h1{max-width:16ch;font-size:clamp(50px,4.6vw,66px)}}
+
+/* ===== relógio v2 (instrumento) ===== */
+.rl{position:relative;margin-top:22px;border-radius:26px;padding:20px 18px 18px;color:#fff;background:radial-gradient(120% 70% at 100% 0%,rgba(154,98,54,.55),transparent 60%),linear-gradient(180deg,#33221A,#1F1712);box-shadow:0 0 0 1px rgba(255,255,255,.08) inset,0 40px 80px -36px rgba(31,23,18,.7);overflow:hidden;isolation:isolate}
+.rl::before{content:"";position:absolute;inset:0;z-index:-1;background-image:linear-gradient(rgba(255,255,255,.035) 1px,transparent 1px),linear-gradient(90deg,rgba(255,255,255,.035) 1px,transparent 1px);background-size:28px 28px;-webkit-mask:radial-gradient(90% 70% at 80% 0%,#000,transparent);mask:radial-gradient(90% 70% at 80% 0%,#000,transparent)}
+.rl-q{display:flex;flex-direction:column;gap:2px}
+.rl-q label{font-size:14.5px;font-weight:600;color:rgba(255,255,255,.7)}
+.rl-q output{font-size:38px;font-weight:650;letter-spacing:-.045em;line-height:1.05;font-variant-numeric:tabular-nums}
+.rl-s{margin-top:14px}
+.rl input[type=range]{--p:0%;-webkit-appearance:none;appearance:none;width:100%;height:36px;background:none;margin:0;touch-action:pan-y;cursor:grab}
+.rl input[type=range]::-webkit-slider-runnable-track{height:8px;border-radius:8px;background:linear-gradient(90deg,var(--ac-on-dark) var(--p),rgba(255,255,255,.16) var(--p))}
+.rl input[type=range]::-moz-range-track{height:8px;border-radius:8px;background:linear-gradient(90deg,var(--ac-on-dark) var(--p),rgba(255,255,255,.16) var(--p))}
+.rl input[type=range]::-webkit-slider-thumb{-webkit-appearance:none;width:30px;height:30px;margin-top:-11px;border-radius:50%;background:#fff;border:0;box-shadow:0 0 0 6px rgba(230,205,172,.22),0 6px 16px rgba(0,0,0,.45);transition:box-shadow .25s}
+.rl input[type=range]::-moz-range-thumb{width:30px;height:30px;border-radius:50%;background:#fff;border:0;box-shadow:0 0 0 6px rgba(230,205,172,.22),0 6px 16px rgba(0,0,0,.45)}
+.rl input[type=range]:active::-webkit-slider-thumb{box-shadow:0 0 0 10px rgba(230,205,172,.28),0 6px 16px rgba(0,0,0,.45)}
+.rl input[type=range]:focus-visible{outline:2px solid var(--ac-on-dark);outline-offset:4px;border-radius:10px}
+.rl-sc{position:relative;height:18px;font-size:12px;color:rgba(255,255,255,.5);margin:0 15px}
+.rl-sc span{position:absolute;top:0;transform:translateX(-50%);white-space:nowrap}
+.rl-sc span:nth-child(1){left:0;transform:translateX(-15px)}.rl-sc span:nth-child(2){left:40%}.rl-sc span:nth-child(3){left:80%}.rl-sc span:nth-child(4){left:100%;transform:translateX(calc(-100% + 15px))}
+.rl-sc .lim{color:var(--ac-on-dark);font-weight:700}
+.rl-g{display:grid;gap:12px;margin-top:18px}
+.rl-a,.rl-b{border-radius:18px;padding:14px;background:rgba(255,255,255,.06);box-shadow:inset 0 0 0 1px rgba(255,255,255,.09)}
+.rl-a{display:grid;grid-template-columns:104px 1fr;gap:14px;align-items:center}
+.rl-ring{position:relative;width:104px;height:104px}
+.rl-ring svg{width:100%;height:100%;transform:rotate(-90deg)}
+.rl-ring circle{fill:none;stroke-width:9}
+.rl-ring .bg{stroke:rgba(255,255,255,.12)}
+.rl-ring .fg{stroke:var(--ac-on-dark);stroke-linecap:round;stroke-dasharray:326.73;stroke-dashoffset:0;transition:stroke-dashoffset .5s var(--ease),stroke .4s}
+.rl-ring div{position:absolute;inset:0;display:grid;place-content:center;text-align:center}
+.rl-ring b{font-size:34px;line-height:1;letter-spacing:-.04em;font-variant-numeric:tabular-nums}
+.rl-ring small{font-size:11.5px;color:rgba(255,255,255,.6);margin-top:2px}
+.rl-t small,.rl-bh small{display:block;font-size:12px;font-weight:600;color:rgba(255,255,255,.55)}
+.rl-t b,.rl-bh b{display:block;font-size:18px;letter-spacing:-.02em;line-height:1.2;margin-top:2px}
+.rl-t p,.rl-b p{margin:6px 0 0;font-size:13.5px;line-height:1.4;color:rgba(255,255,255,.72)}
+.rl-t em{display:block;font-style:normal;font-size:11.5px;color:rgba(255,255,255,.42);margin-top:6px}
+.rl-grid{display:grid;grid-template-columns:repeat(12,1fr);gap:4px;margin-top:12px}
+.rl-grid i{aspect-ratio:1;border-radius:4px;background:var(--ac-on-dark);transition:background .35s,opacity .35s,transform .35s var(--spring),box-shadow .35s}
+.rl-grid i.off{background:transparent;box-shadow:inset 0 0 0 1px rgba(255,255,255,.22);transform:scale(.82);background-image:linear-gradient(135deg,transparent 46%,rgba(255,255,255,.3) 46% 54%,transparent 54%)}
+.rl-grid.end i:not(.off){opacity:.28}
+.rl-ax{display:flex;justify-content:space-between;font-size:11.5px;color:rgba(255,255,255,.45);margin-top:6px}
+.rl-f{display:grid;gap:12px;margin-top:16px}
+.rl-f p{margin:0;display:flex;gap:10px;align-items:flex-start;font-size:15px;line-height:1.4;color:rgba(255,255,255,.88)}
+.rl-f p i{flex:none;width:10px;height:10px;border-radius:50%;margin-top:6px;background:#7BD49B;box-shadow:0 0 0 4px rgba(123,212,155,.18);transition:.4s}
+.rl[data-st="w"] .rl-f p i{background:#F2C14E;box-shadow:0 0 0 4px rgba(242,193,78,.2)}
+.rl[data-st="e"] .rl-f p i{background:#F0806A;box-shadow:0 0 0 4px rgba(240,128,106,.22)}
+.rl[data-st="w"] .rl-ring .fg{stroke:#F2C14E}.rl[data-st="e"] .rl-ring .fg{stroke:#F0806A}
+.rl .btn-p{background:#fff;color:var(--ink);box-shadow:0 14px 34px rgba(0,0,0,.35);justify-content:center}
+.rl-x{list-style:none;margin:16px 0 0;padding:0;display:grid;gap:10px}
+.rl-x li{display:grid;grid-template-columns:86px 1fr;gap:2px 12px;align-items:baseline;padding:14px 16px;border-radius:16px;background:#fff;box-shadow:0 0 0 1px var(--line),0 14px 30px -22px rgba(31,23,18,.3)}
+.rl-x b{font-size:22px;letter-spacing:-.03em;color:var(--ac);grid-row:1/3;align-self:center}
+.rl-x span{font-size:14.5px;line-height:1.4;color:var(--ink-2)}
+.rl-x em{font-style:normal;font-size:12px;color:var(--ink-3)}
+@media (min-width:860px){.rl{padding:34px 36px 30px;border-radius:32px}.rl-q{flex-direction:row;justify-content:space-between;align-items:flex-end}.rl-q label{font-size:18px}.rl-q output{font-size:64px}.rl-g{grid-template-columns:1fr 1fr;gap:18px;margin-top:26px}.rl-a,.rl-b{padding:22px}.rl-a{grid-template-columns:150px 1fr;gap:22px}.rl-ring{width:150px;height:150px}.rl-ring b{font-size:50px}.rl-t b,.rl-bh b{font-size:22px}.rl-t p,.rl-b p{font-size:15px}.rl-grid{gap:5px}.rl-grid i{aspect-ratio:auto;height:20px}.rl-f{grid-template-columns:1fr auto;align-items:center;margin-top:22px}.rl-f p{font-size:17px}.rl-x{grid-template-columns:repeat(3,1fr);gap:14px}.rl-x li{grid-template-columns:1fr;padding:20px}.rl-x b{grid-row:auto;font-size:30px}}
 </style>
 </head>
 <body>
@@ -1075,7 +1127,7 @@ h2 .soft>span{--fill:0%;background:linear-gradient(90deg,var(--ink) var(--fill),
       <div class="au-chip"><span class="fi"><svg><use href="#ck"/></svg></span>Prazo: 2 anos depois da saída</div>
       <div class="au-id">
         <div class="au-n"><svg class="au-vf" aria-hidden="true"><use href="#vf"/></svg><span><b>Dr. Victor Hugo Fritz</b><small>Advogado trabalhista</small></span></div>
-        <a class="au-oab" href="https://cna.oab.org.br/" target="_blank" rel="noopener"><small>Registro</small><b>OAB/MG 254.499</b><span>Conferir na OAB <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M7 17L17 7M9 7h8v8"/></svg></span></a>
+        <div class="au-oab"><small>Registro</small><b>OAB/MG 254.499</b><span>Advogado inscrito</span></div>
       </div>
     </div>
     <div class="h-act">
@@ -1170,16 +1222,43 @@ h2 .soft>span{--fill:0%;background:linear-gradient(90deg,var(--ink) var(--fill),
 <div class="link"><span class="rail"></span><span class="q">E o tempo, conta contra mim?<i><svg><use href="#dn"/></svg></i></span></div>
 
 <!-- tempo -->
-<section class="sec story" id="tempo" data-ch="O relógio">
+<section class="sec story" id="relogio" data-ch="O relógio">
   <div class="wrap">
     <p class="eyebrow rv"><i></i>O relógio do seu caso</p>
     <h2 class="rv"><span class="ln"><span>Cada mês que passa</span></span><span class="ln soft"><span>muda a sua conta.</span></span></h2>
-    <p class="sub rv">Os prazos não esperam. Veja o que acontece desde o dia em que você saiu.</p>
-    <div class="st">
-      <div class="st-pin"><div class="st-card" aria-live="polite"><small data-k>O último dia</small><b data-n>0</b><span data-u>dia</span><p data-d>Começa a contagem de tudo.</p><i class="st-bar"><i></i></i></div></div>
-      <ol class="st-steps"><li data-n="0" data-u="dia" data-k="O último dia" data-d="Começa a contagem de tudo."><h3>O dia em que você saiu</h3><p>Aqui começa a contagem de tudo. Guarde carteira, holerites, mensagens e o termo de rescisão, se houver.</p><em>CF, art. 7º, XXIX</em></li><li data-n="10" data-u="dias" data-k="O acerto" data-d="Atrasou, gera multa a seu favor."><h3>A empresa tem 10 dias para pagar</h3><p>Passou disso, entra multa de um salário a seu favor. Muita gente nem sabe que o acerto atrasou.</p><em>CLT, art. 477, §§ 6º e 8º</em></li><li data-n="2" data-u="anos" data-k="Prazo para entrar" data-d="Depois disso, não dá mais."><h3>Depois de 2 anos, o direito de cobrar acaba</h3><p>Não importa quanto a empresa deve: passado o prazo, a Justiça não aceita mais a ação.</p><em>CF, art. 7º, XXIX</em></li><li data-n="5" data-u="anos" data-k="O que pode ser cobrado" data-d="Cada mês de espera sai da conta."><h3>A ação alcança os últimos 5 anos</h3><p>Horas extras, diferenças e verbas dos últimos 5 anos entram. Cada mês de espera é um mês que sai da conta.</p><em>CF, art. 7º, XXIX</em></li></ol>
+    <p class="sub rv">Arraste e veja como os prazos correm para você.</p>
+    <div class="rl rv" id="rl">
+      <div class="rl-q">
+        <label for="rlR">Há quanto tempo você saiu da empresa?</label>
+        <output id="rlV" for="rlR">6 meses</output>
+      </div>
+      <div class="rl-s">
+        <input type="range" id="rlR" min="0" max="30" step="1" value="0" aria-label="Meses desde a saída">
+        <div class="rl-sc" aria-hidden="true"><span>Saí agora</span><span>1 ano</span><span class="lim">2 anos</span><span>Mais</span></div>
+      </div>
+      <div class="rl-g">
+        <div class="rl-a">
+          <div class="rl-ring"><svg viewBox="0 0 120 120" aria-hidden="true"><circle cx="60" cy="60" r="52" class="bg"/><circle cx="60" cy="60" r="52" class="fg" id="rlC"/></svg><div><b id="rlN">24</b><small id="rlU">meses</small></div></div>
+          <div class="rl-t"><small>Prazo para entrar com a ação</small><b id="rlH">Restam 24 meses</b><p>Depois de 2 anos da saída, a Justiça não aceita mais a ação.</p><em>Constituição, art. 7º, XXIX</em></div>
+        </div>
+        <div class="rl-b">
+          <div class="rl-bh"><small>O que a ação alcança</small><b id="rlL">Os últimos 5 anos inteiros</b></div>
+          <div class="rl-grid" id="rlG" aria-hidden="true"></div>
+          <div class="rl-ax" aria-hidden="true"><span>5 anos atrás</span><span>Dia da saída</span></div>
+          <p>A ação cobra os 5 anos anteriores à data em que ela é aberta. Cada mês de espera pode tirar um mês do começo.</p>
+        </div>
+      </div>
+      <div class="rl-f">
+        <p id="rlS"><i></i><span>O prazo começa a contar no dia da saída.</span></p>
+        <a class="btn btn-p" href="#ficha">Analisar o meu caso<span class="ar"><svg><use href="#ar"/></svg></span></a>
+      </div>
     </div>
-    <p class="st-note rv">Os prazos são os da lei. Eu confiro as datas do seu caso antes de qualquer passo.</p>
+    <ul class="rl-x rv">
+      <li><b>10 dias</b><span>é o prazo da empresa para pagar o acerto. Atrasou, entra multa de um salário a seu favor.</span><em>CLT, art. 477</em></li>
+      <li><b>2 anos</b><span>é o prazo para entrar com a ação, contado da saída.</span><em>CF, art. 7º, XXIX</em></li>
+      <li><b>5 anos</b><span>é até onde a cobrança volta no tempo.</span><em>CF, art. 7º, XXIX</em></li>
+    </ul>
+    <p class="st-note rv">Exemplo para quem trabalhou 5 anos ou mais. Aviso prévio e outras situações mudam a contagem: eu confiro as datas do seu caso antes de qualquer passo.</p>
   </div>
 </section>
 
@@ -1236,7 +1315,7 @@ h2 .soft>span{--fill:0%;background:linear-gradient(90deg,var(--ink) var(--fill),
       <h2 class="rv"><span class="ln"><span>O mesmo advogado,</span></span><span class="ln soft"><span>do começo ao fim.</span></span></h2>
       <p class="sub rv">Sou eu quem lê a sua ficha, conversa com você e cuida do seu caso. Atendo trabalhadores de todo o Brasil pelo WhatsApp e por vídeo.</p>
       <ul class="trust rv d1">
-        <li><span class="ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3l8 4v5c0 5-3.5 8-8 9-4.5-1-8-4-8-9V7z"/></svg></span><span><b>OAB/MG 254.499</b><span>Confira no <a class="cna" href="https://cna.oab.org.br/" target="_blank" rel="noopener">Cadastro Nacional da OAB</a>.</span></span></li>
+        <li><span class="ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3l8 4v5c0 5-3.5 8-8 9-4.5-1-8-4-8-9V7z"/></svg></span><span><b>OAB/MG 254.499</b><span>Advogado inscrito na OAB de Minas Gerais.</span></span></li>
         <li><span class="ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="4" y="10" width="16" height="11" rx="2"/><path d="M8 10V7a4 4 0 0 1 8 0v3"/></svg></span><span><b>Seus dados com cuidado</b><span>Os documentos são usados só no seu pedido, como manda a LGPD.</span></span></li>
       </ul>
       <div class="why rv d1">
@@ -1521,6 +1600,19 @@ measure();addEventListener('resize',measure);if(document.fonts)document.fonts.re
 let i=0;rt[0].classList.add('on');ds.forEach((d,j)=>d.classList.toggle('on',j===0));if(rm||rt.length<2)return;
 let tm;function next(){const a=rt[i];a.classList.remove('on');a.classList.add('out');ds[i]&&ds[i].classList.replace('on','done');i=(i+1)%rt.length;if(i===0)ds.forEach(d=>d.classList.remove('done'));const b=rt[i];setTimeout(()=>{a.classList.remove('out')},600);b.classList.add('on');ds[i]&&ds[i].classList.add('on');tm=setTimeout(next,T)}
 tm=setTimeout(next,T);document.addEventListener('visibilitychange',()=>{clearTimeout(tm);if(!document.hidden)tm=setTimeout(next,T)})})();
+
+
+/* relógio v2 */
+(()=>{const el=document.getElementById('rl');if(!el)return;const R=document.getElementById('rlR'),V=document.getElementById('rlV'),C=document.getElementById('rlC'),N=document.getElementById('rlN'),U=document.getElementById('rlU'),Hd=document.getElementById('rlH'),L=document.getElementById('rlL'),G=document.getElementById('rlG'),S=document.querySelector('#rlS span'),rm=matchMedia('(prefers-reduced-motion: reduce)').matches,CI=326.73;
+for(let i=0;i<60;i++)G.appendChild(document.createElement('i'));const cells=[...G.children];
+const pl=(n,a,b)=>n+' '+(n===1?a:b);
+function tx(m){if(m===0)return'Hoje';if(m>24)return'Mais de 2 anos';if(m===12)return'1 ano';if(m===24)return'2 anos';if(m>12)return'1 ano e '+pl(m-12,'mês','meses');return pl(m,'mês','meses')}
+function set(m){R.style.setProperty('--p',(m/30*100)+'%');V.textContent=tx(m);const left=Math.max(0,24-m),end=m>=24;C.style.strokeDashoffset=CI*(1-left/24);N.textContent=left;U.textContent=left===1?'mês':'meses';Hd.textContent=end?'Prazo geral encerrado':'Restam '+pl(left,'mês','meses');const lost=Math.min(m,24);cells.forEach((c,i)=>c.classList.toggle('off',i<lost));G.classList.toggle('end',end);L.textContent=end?'Pelo prazo geral, nada mais':m===0?'Os últimos 5 anos inteiros':pl(lost,'mês já ficou','meses já ficaram')+' de fora';
+el.dataset.st=end?'e':m>=18?'w':'k';S.textContent=end?'Pelo prazo geral, o tempo para entrar com a ação terminou. Existem situações que mudam essa contagem: me conte o seu caso e eu confiro as datas.':m>=18?'O prazo está perto do fim. Quanto antes eu conferir as suas datas, melhor.':m===0?'O prazo começa a contar no dia da saída.':'Ainda há tempo. Mas cada mês de espera pode encurtar o período que entra na cobrança.'}
+let touched=false;R.addEventListener('input',()=>{touched=true;set(+R.value)});['pointerdown','keydown'].forEach(e=>R.addEventListener(e,()=>touched=true));
+set(0);
+if(rm){R.value=6;set(6);return}
+new IntersectionObserver((es,o)=>{if(!es[0].isIntersecting)return;o.disconnect();const t0=performance.now(),to=6,d=1400;(function f(n){if(touched)return;const p=Math.min(1,(n-t0)/d),e=1-Math.pow(1-p,3),v=Math.round(to*e);R.value=v;set(v);if(p<1)requestAnimationFrame(f)})(t0)},{threshold:.45}).observe(el)})();
 
 /* ===== FICHA ===== */
 let A={},H=[],cur='sit',PRE={};
