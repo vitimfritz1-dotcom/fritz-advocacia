@@ -1041,57 +1041,40 @@ h2 .soft>span{--fill:0%;background:linear-gradient(90deg,var(--ink) var(--fill),
 @media (max-width:859px){.hero .h-meta{display:none}.auth .au-n{display:none}.au-id{right:auto;width:64%;left:14px;bottom:14px}.au-oab{grid-template-columns:1fr;padding:10px 12px}.au-oab span{grid-column:1;grid-row:3;justify-self:start;margin-top:5px}.auth .por{left:auto;right:-12%;transform:none;height:100%}.au-chip{top:14px;left:14px}.auth::after{height:62%}}
 @media (min-width:860px){.hero h1{max-width:16ch;font-size:clamp(50px,4.6vw,66px)}}
 
-/* ===== relógio v2 (instrumento) ===== */
-.rl{position:relative;margin-top:22px;border-radius:26px;padding:20px 18px 18px;color:#fff;background:radial-gradient(120% 70% at 100% 0%,rgba(154,98,54,.55),transparent 60%),linear-gradient(180deg,#33221A,#1F1712);box-shadow:0 0 0 1px rgba(255,255,255,.08) inset,0 40px 80px -36px rgba(31,23,18,.7);overflow:hidden;isolation:isolate}
-.rl::before{content:"";position:absolute;inset:0;z-index:-1;background-image:linear-gradient(rgba(255,255,255,.035) 1px,transparent 1px),linear-gradient(90deg,rgba(255,255,255,.035) 1px,transparent 1px);background-size:28px 28px;-webkit-mask:radial-gradient(90% 70% at 80% 0%,#000,transparent);mask:radial-gradient(90% 70% at 80% 0%,#000,transparent)}
-.rl-q{display:flex;flex-direction:column;gap:2px}
-.rl-q label{font-size:14.5px;font-weight:600;color:rgba(255,255,255,.7)}
-.rl-q output{font-size:38px;font-weight:650;letter-spacing:-.045em;line-height:1.05;font-variant-numeric:tabular-nums}
-.rl-s{margin-top:14px}
-.rl input[type=range]{--p:0%;-webkit-appearance:none;appearance:none;width:100%;height:36px;background:none;margin:0;touch-action:pan-y;cursor:grab}
-.rl input[type=range]::-webkit-slider-runnable-track{height:8px;border-radius:8px;background:linear-gradient(90deg,var(--ac-on-dark) var(--p),rgba(255,255,255,.16) var(--p))}
-.rl input[type=range]::-moz-range-track{height:8px;border-radius:8px;background:linear-gradient(90deg,var(--ac-on-dark) var(--p),rgba(255,255,255,.16) var(--p))}
-.rl input[type=range]::-webkit-slider-thumb{-webkit-appearance:none;width:30px;height:30px;margin-top:-11px;border-radius:50%;background:#fff;border:0;box-shadow:0 0 0 6px rgba(230,205,172,.22),0 6px 16px rgba(0,0,0,.45);transition:box-shadow .25s}
-.rl input[type=range]::-moz-range-thumb{width:30px;height:30px;border-radius:50%;background:#fff;border:0;box-shadow:0 0 0 6px rgba(230,205,172,.22),0 6px 16px rgba(0,0,0,.45)}
-.rl input[type=range]:active::-webkit-slider-thumb{box-shadow:0 0 0 10px rgba(230,205,172,.28),0 6px 16px rgba(0,0,0,.45)}
-.rl input[type=range]:focus-visible{outline:2px solid var(--ac-on-dark);outline-offset:4px;border-radius:10px}
-.rl-sc{position:relative;height:18px;font-size:12px;color:rgba(255,255,255,.5);margin:0 15px}
-.rl-sc span{position:absolute;top:0;transform:translateX(-50%);white-space:nowrap}
-.rl-sc span:nth-child(1){left:0;transform:translateX(-15px)}.rl-sc span:nth-child(2){left:40%}.rl-sc span:nth-child(3){left:80%}.rl-sc span:nth-child(4){left:100%;transform:translateX(calc(-100% + 15px))}
-.rl-sc .lim{color:var(--ac-on-dark);font-weight:700}
-.rl-g{display:grid;gap:12px;margin-top:18px}
-.rl-a,.rl-b{border-radius:18px;padding:14px;background:rgba(255,255,255,.06);box-shadow:inset 0 0 0 1px rgba(255,255,255,.09)}
-.rl-a{display:grid;grid-template-columns:104px 1fr;gap:14px;align-items:center}
-.rl-ring{position:relative;width:104px;height:104px}
-.rl-ring svg{width:100%;height:100%;transform:rotate(-90deg)}
-.rl-ring circle{fill:none;stroke-width:9}
-.rl-ring .bg{stroke:rgba(255,255,255,.12)}
-.rl-ring .fg{stroke:var(--ac-on-dark);stroke-linecap:round;stroke-dasharray:326.73;stroke-dashoffset:0;transition:stroke-dashoffset .5s var(--ease),stroke .4s}
-.rl-ring div{position:absolute;inset:0;display:grid;place-content:center;text-align:center}
-.rl-ring b{font-size:34px;line-height:1;letter-spacing:-.04em;font-variant-numeric:tabular-nums}
-.rl-ring small{font-size:11.5px;color:rgba(255,255,255,.6);margin-top:2px}
-.rl-t small,.rl-bh small{display:block;font-size:12px;font-weight:600;color:rgba(255,255,255,.55)}
-.rl-t b,.rl-bh b{display:block;font-size:18px;letter-spacing:-.02em;line-height:1.2;margin-top:2px}
-.rl-t p,.rl-b p{margin:6px 0 0;font-size:13.5px;line-height:1.4;color:rgba(255,255,255,.72)}
-.rl-t em{display:block;font-style:normal;font-size:11.5px;color:rgba(255,255,255,.42);margin-top:6px}
-.rl-grid{display:grid;grid-template-columns:repeat(12,1fr);gap:4px;margin-top:12px}
-.rl-grid i{aspect-ratio:1;border-radius:4px;background:var(--ac-on-dark);transition:background .35s,opacity .35s,transform .35s var(--spring),box-shadow .35s}
-.rl-grid i.off{background:transparent;box-shadow:inset 0 0 0 1px rgba(255,255,255,.22);transform:scale(.82);background-image:linear-gradient(135deg,transparent 46%,rgba(255,255,255,.3) 46% 54%,transparent 54%)}
-.rl-grid.end i:not(.off){opacity:.28}
-.rl-ax{display:flex;justify-content:space-between;font-size:11.5px;color:rgba(255,255,255,.45);margin-top:6px}
-.rl-f{display:grid;gap:12px;margin-top:16px}
-.rl-f p{margin:0;display:flex;gap:10px;align-items:flex-start;font-size:15px;line-height:1.4;color:rgba(255,255,255,.88)}
-.rl-f p i{flex:none;width:10px;height:10px;border-radius:50%;margin-top:6px;background:#7BD49B;box-shadow:0 0 0 4px rgba(123,212,155,.18);transition:.4s}
-.rl[data-st="w"] .rl-f p i{background:#F2C14E;box-shadow:0 0 0 4px rgba(242,193,78,.2)}
-.rl[data-st="e"] .rl-f p i{background:#F0806A;box-shadow:0 0 0 4px rgba(240,128,106,.22)}
-.rl[data-st="w"] .rl-ring .fg{stroke:#F2C14E}.rl[data-st="e"] .rl-ring .fg{stroke:#F0806A}
-.rl .btn-p{background:#fff;color:var(--ink);box-shadow:0 14px 34px rgba(0,0,0,.35);justify-content:center}
-.rl-x{list-style:none;margin:16px 0 0;padding:0;display:grid;gap:10px}
-.rl-x li{display:grid;grid-template-columns:86px 1fr;gap:2px 12px;align-items:baseline;padding:14px 16px;border-radius:16px;background:#fff;box-shadow:0 0 0 1px var(--line),0 14px 30px -22px rgba(31,23,18,.3)}
-.rl-x b{font-size:22px;letter-spacing:-.03em;color:var(--ac);grid-row:1/3;align-self:center}
-.rl-x span{font-size:14.5px;line-height:1.4;color:var(--ink-2)}
-.rl-x em{font-style:normal;font-size:12px;color:var(--ink-3)}
-@media (min-width:860px){.rl{padding:34px 36px 30px;border-radius:32px}.rl-q{flex-direction:row;justify-content:space-between;align-items:flex-end}.rl-q label{font-size:18px}.rl-q output{font-size:64px}.rl-g{grid-template-columns:1fr 1fr;gap:18px;margin-top:26px}.rl-a,.rl-b{padding:22px}.rl-a{grid-template-columns:150px 1fr;gap:22px}.rl-ring{width:150px;height:150px}.rl-ring b{font-size:50px}.rl-t b,.rl-bh b{font-size:22px}.rl-t p,.rl-b p{font-size:15px}.rl-grid{gap:5px}.rl-grid i{aspect-ratio:auto;height:20px}.rl-f{grid-template-columns:1fr auto;align-items:center;margin-top:22px}.rl-f p{font-size:17px}.rl-x{grid-template-columns:repeat(3,1fr);gap:14px}.rl-x li{grid-template-columns:1fr;padding:20px}.rl-x b{grid-row:auto;font-size:30px}}
+/* ===== prazo v3 (objetivo) ===== */
+.rk{margin-top:22px;border-radius:26px;padding:22px 18px 18px;color:#fff;background:radial-gradient(110% 60% at 100% 0%,rgba(154,98,54,.5),transparent 62%),linear-gradient(180deg,#33221A,#1F1712);box-shadow:inset 0 0 0 1px rgba(255,255,255,.08),0 40px 80px -36px rgba(31,23,18,.7)}
+.rk-q{display:block;font-size:15px;font-weight:600;color:rgba(255,255,255,.68)}
+.rk-v{display:block;font-size:40px;font-weight:650;letter-spacing:-.045em;line-height:1.1;margin-top:2px;font-variant-numeric:tabular-nums}
+.rk-s{position:relative;margin-top:12px}
+.rk input[type=range]{--p:0%;-webkit-appearance:none;appearance:none;display:block;width:100%;height:40px;background:none;margin:0;touch-action:pan-y;cursor:grab}
+.rk input[type=range]::-webkit-slider-runnable-track{height:10px;border-radius:10px;background:linear-gradient(90deg,var(--ac-on-dark) var(--p),rgba(255,255,255,.16) var(--p))}
+.rk input[type=range]::-moz-range-track{height:10px;border-radius:10px;background:linear-gradient(90deg,var(--ac-on-dark) var(--p),rgba(255,255,255,.16) var(--p))}
+.rk input[type=range]::-webkit-slider-thumb{-webkit-appearance:none;width:34px;height:34px;margin-top:-12px;border-radius:50%;background:#fff;border:0;box-shadow:0 0 0 7px rgba(230,205,172,.22),0 6px 16px rgba(0,0,0,.45)}
+.rk input[type=range]::-moz-range-thumb{width:34px;height:34px;border-radius:50%;background:#fff;border:0;box-shadow:0 0 0 7px rgba(230,205,172,.22),0 6px 16px rgba(0,0,0,.45)}
+.rk input[type=range]:focus-visible{outline:2px solid var(--ac-on-dark);outline-offset:4px;border-radius:10px}
+.rk-s::after{content:"";position:absolute;left:calc(17px + (100% - 34px)*.8);top:6px;width:2px;height:28px;margin-left:-1px;background:#fff;opacity:.55;border-radius:2px;pointer-events:none}
+.rk-sc{position:relative;height:18px;margin:2px 17px 0;font-size:12.5px;color:rgba(255,255,255,.55)}
+.rk-sc span{position:absolute;top:0;transform:translateX(-50%);white-space:nowrap}
+.rk-sc span:nth-child(1){left:0;transform:translateX(-17px)}.rk-sc span:nth-child(2){left:40%}.rk-sc span:nth-child(3){left:80%}
+.rk-sc .lim{color:#fff;font-weight:700}
+.rk-hint{display:flex;align-items:center;justify-content:center;gap:6px;margin:10px 0 0;font-size:13px;font-weight:600;color:var(--ac-on-dark);transition:opacity .4s,max-height .4s,margin .4s;max-height:24px;overflow:hidden}
+.rk-hint svg{width:16px;height:16px;animation:rkh 1.6s ease-in-out infinite}
+@keyframes rkh{0%,100%{transform:translateX(-3px)}50%{transform:translateX(3px)}}
+.rk.used .rk-hint{opacity:0;max-height:0;margin:0}
+.rk-t{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin-top:16px}
+.rk-t>div{border-radius:18px;padding:14px 14px 13px;background:rgba(255,255,255,.07);box-shadow:inset 0 0 0 1px rgba(255,255,255,.1)}
+.rk-t small{display:block;font-size:12.5px;font-weight:600;color:rgba(255,255,255,.6)}
+.rk-t b{display:block;white-space:nowrap;font-size:26px;line-height:1.1;letter-spacing:-.04em;margin:4px 0;font-variant-numeric:tabular-nums;transition:color .4s}
+.rk-t span{display:block;font-size:13px;line-height:1.35;color:rgba(255,255,255,.7)}
+.rk-t>div:last-child b{color:var(--ac-on-dark)}
+.rk[data-st="w"] .rk-t>div:first-child b{color:#F2C14E}.rk[data-st="e"] .rk-t>div:first-child b{color:#F0806A}.rk-t>div{transition:opacity .4s}.rk[data-st="e"] .rk-t>div:last-child{opacity:.35}
+.rk-m{margin:14px 0 14px;display:flex;gap:10px;align-items:flex-start;font-size:15px;line-height:1.4;color:rgba(255,255,255,.88)}
+.rk-m i{flex:none;width:10px;height:10px;border-radius:50%;margin-top:6px;background:#7BD49B;box-shadow:0 0 0 4px rgba(123,212,155,.18);transition:.4s}
+.rk[data-st="w"] .rk-m i{background:#F2C14E;box-shadow:0 0 0 4px rgba(242,193,78,.2)}
+.rk[data-st="e"] .rk-m i{background:#F0806A;box-shadow:0 0 0 4px rgba(240,128,106,.22)}
+.rk .btn-p{width:100%;justify-content:center;background:#fff;color:var(--ink);box-shadow:0 14px 34px rgba(0,0,0,.35)}
+@media (min-width:860px){.rk{max-width:760px;padding:36px 38px 32px;border-radius:32px}.rk-q{font-size:18px}.rk-v{font-size:60px}.rk-t{gap:16px;margin-top:22px}.rk-t>div{padding:22px}.rk-t small{font-size:14px}.rk-t b{font-size:46px}.rk-t span{font-size:15px}.rk-m{font-size:17px;margin:20px 0}.rk .btn-p{width:auto}}
+@media (prefers-reduced-motion:reduce){.rk-hint svg{animation:none}}
 </style>
 </head>
 <body>
@@ -1224,41 +1207,24 @@ h2 .soft>span{--fill:0%;background:linear-gradient(90deg,var(--ink) var(--fill),
 <!-- tempo -->
 <section class="sec story" id="relogio" data-ch="O relógio">
   <div class="wrap">
-    <p class="eyebrow rv"><i></i>O relógio do seu caso</p>
+    <p class="eyebrow rv"><i></i>O seu prazo</p>
     <h2 class="rv"><span class="ln"><span>Cada mês que passa</span></span><span class="ln soft"><span>muda a sua conta.</span></span></h2>
-    <p class="sub rv">Arraste e veja como os prazos correm para você.</p>
-    <div class="rl rv" id="rl">
-      <div class="rl-q">
-        <label for="rlR">Há quanto tempo você saiu da empresa?</label>
-        <output id="rlV" for="rlR">6 meses</output>
+    <div class="rk rv" id="rk">
+      <label class="rk-q" for="rkR">Há quanto tempo você saiu da empresa?</label>
+      <output class="rk-v" id="rkV" for="rkR">Hoje</output>
+      <div class="rk-s">
+        <input type="range" id="rkR" min="0" max="30" step="1" value="0" aria-label="Meses desde a saída">
+        <div class="rk-sc" aria-hidden="true"><span>Hoje</span><span>1 ano</span><span class="lim">2 anos</span></div>
       </div>
-      <div class="rl-s">
-        <input type="range" id="rlR" min="0" max="30" step="1" value="0" aria-label="Meses desde a saída">
-        <div class="rl-sc" aria-hidden="true"><span>Saí agora</span><span>1 ano</span><span class="lim">2 anos</span><span>Mais</span></div>
+      <p class="rk-hint" id="rkHint"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M8 7l-5 5 5 5M16 7l5 5-5 5"/></svg>Arraste a bolinha</p>
+      <div class="rk-t">
+        <div><small>Você ainda tem</small><b id="rkA">24 meses</b><span>para entrar com a ação</span></div>
+        <div><small>Já saíram da conta</small><b id="rkB">0 meses</b><span>dos 5 anos que podem ser cobrados</span></div>
       </div>
-      <div class="rl-g">
-        <div class="rl-a">
-          <div class="rl-ring"><svg viewBox="0 0 120 120" aria-hidden="true"><circle cx="60" cy="60" r="52" class="bg"/><circle cx="60" cy="60" r="52" class="fg" id="rlC"/></svg><div><b id="rlN">24</b><small id="rlU">meses</small></div></div>
-          <div class="rl-t"><small>Prazo para entrar com a ação</small><b id="rlH">Restam 24 meses</b><p>Depois de 2 anos da saída, a Justiça não aceita mais a ação.</p><em>Constituição, art. 7º, XXIX</em></div>
-        </div>
-        <div class="rl-b">
-          <div class="rl-bh"><small>O que a ação alcança</small><b id="rlL">Os últimos 5 anos inteiros</b></div>
-          <div class="rl-grid" id="rlG" aria-hidden="true"></div>
-          <div class="rl-ax" aria-hidden="true"><span>5 anos atrás</span><span>Dia da saída</span></div>
-          <p>A ação cobra os 5 anos anteriores à data em que ela é aberta. Cada mês de espera pode tirar um mês do começo.</p>
-        </div>
-      </div>
-      <div class="rl-f">
-        <p id="rlS"><i></i><span>O prazo começa a contar no dia da saída.</span></p>
-        <a class="btn btn-p" href="#ficha">Analisar o meu caso<span class="ar"><svg><use href="#ar"/></svg></span></a>
-      </div>
+      <p class="rk-m" id="rkS"><i></i><span>O prazo começa a contar no dia da saída.</span></p>
+      <a class="btn btn-p" href="#ficha">Analisar o meu caso<span class="ar"><svg><use href="#ar"/></svg></span></a>
     </div>
-    <ul class="rl-x rv">
-      <li><b>10 dias</b><span>é o prazo da empresa para pagar o acerto. Atrasou, entra multa de um salário a seu favor.</span><em>CLT, art. 477</em></li>
-      <li><b>2 anos</b><span>é o prazo para entrar com a ação, contado da saída.</span><em>CF, art. 7º, XXIX</em></li>
-      <li><b>5 anos</b><span>é até onde a cobrança volta no tempo.</span><em>CF, art. 7º, XXIX</em></li>
-    </ul>
-    <p class="st-note rv">Exemplo para quem trabalhou 5 anos ou mais. Aviso prévio e outras situações mudam a contagem: eu confiro as datas do seu caso antes de qualquer passo.</p>
+    <p class="st-note rv">Prazos da Constituição, art. 7º, XXIX. Aviso prévio e outras situações mudam a contagem: eu confiro as datas do seu caso.</p>
   </div>
 </section>
 
@@ -1602,17 +1568,15 @@ let tm;function next(){const a=rt[i];a.classList.remove('on');a.classList.add('o
 tm=setTimeout(next,T);document.addEventListener('visibilitychange',()=>{clearTimeout(tm);if(!document.hidden)tm=setTimeout(next,T)})})();
 
 
-/* relógio v2 */
-(()=>{const el=document.getElementById('rl');if(!el)return;const R=document.getElementById('rlR'),V=document.getElementById('rlV'),C=document.getElementById('rlC'),N=document.getElementById('rlN'),U=document.getElementById('rlU'),Hd=document.getElementById('rlH'),L=document.getElementById('rlL'),G=document.getElementById('rlG'),S=document.querySelector('#rlS span'),rm=matchMedia('(prefers-reduced-motion: reduce)').matches,CI=326.73;
-for(let i=0;i<60;i++)G.appendChild(document.createElement('i'));const cells=[...G.children];
-const pl=(n,a,b)=>n+' '+(n===1?a:b);
-function tx(m){if(m===0)return'Hoje';if(m>24)return'Mais de 2 anos';if(m===12)return'1 ano';if(m===24)return'2 anos';if(m>12)return'1 ano e '+pl(m-12,'mês','meses');return pl(m,'mês','meses')}
-function set(m){R.style.setProperty('--p',(m/30*100)+'%');V.textContent=tx(m);const left=Math.max(0,24-m),end=m>=24;C.style.strokeDashoffset=CI*(1-left/24);N.textContent=left;U.textContent=left===1?'mês':'meses';Hd.textContent=end?'Prazo geral encerrado':'Restam '+pl(left,'mês','meses');const lost=Math.min(m,24);cells.forEach((c,i)=>c.classList.toggle('off',i<lost));G.classList.toggle('end',end);L.textContent=end?'Pelo prazo geral, nada mais':m===0?'Os últimos 5 anos inteiros':pl(lost,'mês já ficou','meses já ficaram')+' de fora';
-el.dataset.st=end?'e':m>=18?'w':'k';S.textContent=end?'Pelo prazo geral, o tempo para entrar com a ação terminou. Existem situações que mudam essa contagem: me conte o seu caso e eu confiro as datas.':m>=18?'O prazo está perto do fim. Quanto antes eu conferir as suas datas, melhor.':m===0?'O prazo começa a contar no dia da saída.':'Ainda há tempo. Mas cada mês de espera pode encurtar o período que entra na cobrança.'}
-let touched=false;R.addEventListener('input',()=>{touched=true;set(+R.value)});['pointerdown','keydown'].forEach(e=>R.addEventListener(e,()=>touched=true));
-set(0);
-if(rm){R.value=6;set(6);return}
-new IntersectionObserver((es,o)=>{if(!es[0].isIntersecting)return;o.disconnect();const t0=performance.now(),to=6,d=1400;(function f(n){if(touched)return;const p=Math.min(1,(n-t0)/d),e=1-Math.pow(1-p,3),v=Math.round(to*e);R.value=v;set(v);if(p<1)requestAnimationFrame(f)})(t0)},{threshold:.45}).observe(el)})();
+/* prazo v3 */
+(()=>{const el=document.getElementById('rk');if(!el)return;const $=i=>document.getElementById(i),R=$('rkR'),V=$('rkV'),A=$('rkA'),B=$('rkB'),S=document.querySelector('#rkS span'),rm=matchMedia('(prefers-reduced-motion: reduce)').matches;
+const pl=(n,a,b)=>n+' '+(n===1?a:b),ms=n=>pl(n,'mês','meses');
+function tx(m){if(m===0)return'Hoje';if(m>24)return'Mais de 2 anos';if(m===12)return'1 ano';if(m===24)return'2 anos';if(m>12)return'1 ano e '+ms(m-12);return ms(m)}
+function set(m){R.style.setProperty('--p',(m/30*100)+'%');V.textContent=tx(m);const left=Math.max(0,24-m),end=m>=24;A.textContent=end?'Encerrado':ms(left);A.previousElementSibling.textContent=end?'Prazo geral':'Você ainda tem';B.textContent=ms(Math.min(m,24));el.dataset.st=end?'e':m>=18?'w':'k';
+S.textContent=end?'Pelo prazo geral, o tempo terminou. Mas existem situações que mudam essa contagem: me conte o seu caso.':m>=18?'O prazo está perto do fim. Quanto antes eu conferir as suas datas, melhor.':m===0?'O prazo começa a contar no dia da saída.':'Ainda há tempo. Mas cada mês de espera pode tirar um mês da cobrança.'}
+let touched=false;const use=()=>{touched=true;el.classList.add('used')};R.addEventListener('input',()=>{use();set(+R.value)});['pointerdown','keydown'].forEach(e=>R.addEventListener(e,use));
+set(0);if(rm){R.value=6;set(6);return}
+new IntersectionObserver((es,o)=>{if(!es[0].isIntersecting)return;o.disconnect();const t0=performance.now(),to=6,d=1400;(function f(n){if(touched)return;const p=Math.min(1,(n-t0)/d),e=1-Math.pow(1-p,3),v=Math.round(to*e);R.value=v;set(v);if(p<1)requestAnimationFrame(f)})(t0)},{threshold:.5}).observe(el)})();
 
 /* ===== FICHA ===== */
 let A={},H=[],cur='sit',PRE={};
